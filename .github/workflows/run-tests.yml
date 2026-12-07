@@ -22,7 +22,7 @@ jobs:
             python-version: 'latest'
             build-type: 'no-gil'
 
-    name: ${{ matrix.os}}, ${{ matrix.python-version }} Python
+    name: ${{ matrix.os}}, ${{ matrix.python-version }} Python, ${{ matrix.build-type }}
     steps:
       - uses: actions/checkout@v7
 

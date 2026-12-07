@@ -69,6 +69,7 @@ execute_process(
     OUTPUT_VARIABLE IGRAPH_INSTALL_DIR
     OUTPUT_STRIP_TRAILING_WHITESPACE
 )
+message(${IGRAPH_INSTALL_DIR})
 set(igraph_DIR ${IGRAPH_INSTALL_DIR})
 find_package(igraph CONFIG REQUIRED PATHS ${IGRAPH_INSTALL_DIR} NO_DEFAULT_PATH)
 target_link_libraries(_lib_scranpy PRIVATE igraph::igraph)
