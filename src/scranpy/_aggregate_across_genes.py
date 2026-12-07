@@ -32,6 +32,8 @@ def aggregate_across_genes(
             - A sequence of strings, specifying the row names of the genes in that set.
               If any strings are present, ``row_names`` should also be supplied.
               Strings not present in ``row_names`` are ignored.
+            - A sequence of booleans of length equal to the number of rows of ``x``.
+              Each entry indicates whether the corresponding row of ``x`` belongs to the set.
             - A tuple of length 2, containing a sequence of strings/integers (row names/indices) and a numeric array (weights).
             - A :py:class:`~biocframe.BiocFrame.BiocFrame` where each row corresponds to a gene.
               The first column contains the row names/indices and the second column contains the weights.

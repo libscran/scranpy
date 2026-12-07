@@ -43,6 +43,12 @@ def test_aggregate_across_genes_se_basic():
     out2 = scranpy.aggregate_across_genes_se(se, sets, assay_type=0, output_name="FOO")
     assert out2.get_assay_names() == ["FOO"]
 
+    # Respect row names.
+    named = se.set_row_names(["gene-" + str(i) for i in range(se.shape[0])])
+    nsets = [biocutils.subset(named.get_row_names(), x) for x in sets]
+    nout = scranpy.aggregate_across_genes_se(named, nsets)
+    assert (out.get_assay(0) == nout.get_assay(0)).all()
+
     # Works with empty inputs.
     zeroed = scranpy.aggregate_across_genes_se(se, [])
     assert zeroed.shape[0] == 0

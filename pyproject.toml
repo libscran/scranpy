@@ -27,7 +27,6 @@ extra = [
    "singlecellexperiment",
    "summarizedexperiment",
    "scrnaseq",
-   "orgdb",
    "scipy"
 ]
 
