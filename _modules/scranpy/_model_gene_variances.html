@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.1.2 and Furo 2025.12.19 -->
-        <title>scranpy._model_gene_variances - scranpy 0.3.1 documentation</title>
+        <title>scranpy._model_gene_variances - scranpy 0.4.0.dev1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">scranpy 0.3.1 documentation</div></a>
+      <a href="../../index.html"><div class="brand">scranpy 0.4.0.dev1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">scranpy 0.3.1 documentation</span>
+  <span class="sidebar-brand-text">scranpy 0.4.0.dev1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -245,8 +245,8 @@
 <div class="viewcode-block" id="model_gene_variances"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.model_gene_variances">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">model_gene_variances</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="n">block</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">block_average_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;quantile&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;mean&quot;</span><span class="p">,</span>
-    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="s2">&quot;equal&quot;</span><span class="p">,</span> <span class="s2">&quot;none&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;variable&quot;</span><span class="p">,</span>
+    <span class="n">block_average_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"quantile"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">,</span>
+    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"equal"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"variable"</span><span class="p">,</span>
     <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span>
     <span class="n">block_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span>
     <span class="n">mean_filter</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
@@ -258,7 +258,7 @@
     <span class="n">min_window_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
     <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocframe</span><span class="o">.</span><span class="n">BiocFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compute the variance in (log-)expression values for each gene, and model the trend in the variances with respect to the mean.</span>
 
 <span class="sd">    Args:</span>
@@ -276,17 +276,17 @@
 
 <span class="sd">        block_weight_policy:</span>
 <span class="sd">            Policy for weighting different blocks when computing the weighted mean across blocks for each statistic.</span>
-<span class="sd">            Only used if ``block`` is provided and ``block_average_policy = &quot;mean&quot;``.</span>
+<span class="sd">            Only used if ``block`` is provided and ``block_average_policy = "mean"``.</span>
 
 <span class="sd">        variable_block_weight:</span>
 <span class="sd">            Parameters for variable block weighting.</span>
 <span class="sd">            This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.</span>
-<span class="sd">            Only used if ``block`` is provided, ``block_average_policy = &quot;mean&quot;``, and ``block_weight_policy = &quot;variable&quot;``.</span>
+<span class="sd">            Only used if ``block`` is provided, ``block_average_policy = "mean"``, and ``block_weight_policy = "variable"``.</span>
 
 <span class="sd">        block_quantile:</span>
 <span class="sd">            Probability for computing the quantile across blocks.</span>
 <span class="sd">            Defaults to 0.5, i.e., the median of per-block statistics.</span>
-<span class="sd">            Only used if ``block`` is provided and ``block_average_policy = &quot;quantile&quot;``.</span>
+<span class="sd">            Only used if ``block`` is provided and ``block_average_policy = "quantile"``.</span>
 
 <span class="sd">        mean_filter:</span>
 <span class="sd">            Whether to filter on the means before trend fitting.</span>
@@ -342,20 +342,21 @@
 <span class="sd">        &gt;&gt;&gt; </span>
 <span class="sd">        &gt;&gt;&gt; import scranpy</span>
 <span class="sd">        &gt;&gt;&gt; res = scranpy.model_gene_variances(normed)</span>
-<span class="sd">        &gt;&gt;&gt; print(res[&quot;statistics&quot;])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        &gt;&gt;&gt; print(res["statistics"])</span>
+<span class="sd">    """</span>
 
-    <span class="k">if</span> <span class="n">block</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">blocklev</span> <span class="o">=</span> <span class="p">[]</span> 
-        <span class="n">blockind</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">else</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">blocklev</span><span class="p">,</span> <span class="n">blockind</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">sort_levels</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">uint32</span><span class="p">,</span> <span class="n">fail_missing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">nblocks</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">blocklev</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">blockind</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">nblocks</span> <span class="o">=</span> <span class="kc">None</span> 
 
     <span class="n">ptr</span> <span class="o">=</span> <span class="n">mattress</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">model_gene_variances</span><span class="p">(</span>
         <span class="n">ptr</span><span class="o">.</span><span class="n">ptr</span><span class="p">,</span>
         <span class="n">blockind</span><span class="p">,</span>
-        <span class="nb">len</span><span class="p">(</span><span class="n">blocklev</span><span class="p">),</span>
+        <span class="n">nblocks</span><span class="p">,</span>
         <span class="n">block_average_policy</span><span class="p">,</span>
         <span class="n">block_weight_policy</span><span class="p">,</span>
         <span class="n">variable_block_weight</span><span class="p">,</span>
@@ -370,15 +371,15 @@
         <span class="n">num_threads</span>
     <span class="p">)</span>
 
-    <span class="n">output</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">([</span> <span class="n">biocframe</span><span class="o">.</span><span class="n">BiocFrame</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">&quot;statistics&quot;</span><span class="p">])</span> <span class="p">],</span> <span class="p">[</span> <span class="s2">&quot;statistics&quot;</span> <span class="p">])</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">([</span> <span class="n">biocframe</span><span class="o">.</span><span class="n">BiocFrame</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"statistics"</span><span class="p">])</span> <span class="p">],</span> <span class="p">[</span> <span class="s2">"statistics"</span> <span class="p">])</span>
 
-    <span class="k">if</span> <span class="s2">&quot;per_block&quot;</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">pb</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">binfo</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">&quot;per_block&quot;</span><span class="p">]):</span>
-            <span class="n">bdf</span> <span class="o">=</span> <span class="n">biocframe</span><span class="o">.</span><span class="n">BiocFrame</span><span class="p">({</span> <span class="s2">&quot;mean&quot;</span><span class="p">:</span> <span class="n">binfo</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;variance&quot;</span><span class="p">:</span> <span class="n">binfo</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;fitted&quot;</span><span class="p">:</span> <span class="n">binfo</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">&quot;residual&quot;</span><span class="p">:</span> <span class="n">binfo</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="p">})</span>
+        <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">binfo</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"per_block"</span><span class="p">]):</span>
+            <span class="n">bdf</span> <span class="o">=</span> <span class="n">biocframe</span><span class="o">.</span><span class="n">BiocFrame</span><span class="p">({</span> <span class="s2">"mean"</span><span class="p">:</span> <span class="n">binfo</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"variance"</span><span class="p">:</span> <span class="n">binfo</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"fitted"</span><span class="p">:</span> <span class="n">binfo</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">"residual"</span><span class="p">:</span> <span class="n">binfo</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="p">})</span>
             <span class="n">pb</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">blocklev</span><span class="p">[</span><span class="n">b</span><span class="p">])]</span> <span class="o">=</span> <span class="n">bdf</span>
-        <span class="n">output</span><span class="p">[</span><span class="s2">&quot;per_block&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pb</span>
-        <span class="n">output</span><span class="p">[</span><span class="s2">&quot;block_ids&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">blocklev</span>
+        <span class="n">output</span><span class="p">[</span><span class="s2">"per_block"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pb</span>
+        <span class="n">output</span><span class="p">[</span><span class="s2">"block_ids"</span><span class="p">]</span> <span class="o">=</span> <span class="n">blocklev</span>
 
     <span class="k">return</span> <span class="n">output</span></div>
 </pre></div>
@@ -393,7 +394,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2023, Jayaram Kancherla
+                Copyright &#169; 
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -413,7 +414,7 @@
       
     </aside>
   </div>
-</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=645b84c4"></script>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=f3c070b0"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

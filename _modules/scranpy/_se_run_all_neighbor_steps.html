@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.1.2 and Furo 2025.12.19 -->
-        <title>scranpy._se_run_all_neighbor_steps - scranpy 0.3.1 documentation</title>
+        <title>scranpy._se_run_all_neighbor_steps - scranpy 0.4.0.dev1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">scranpy 0.3.1 documentation</div></a>
+      <a href="../../index.html"><div class="brand">scranpy 0.4.0.dev1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">scranpy 0.3.1 documentation</span>
+  <span class="sidebar-brand-text">scranpy 0.4.0.dev1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -248,21 +248,21 @@
 
 <div class="viewcode-block" id="run_all_neighbor_steps_se"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.run_all_neighbor_steps_se">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">run_all_neighbor_steps_se</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">SingleCellExperiment</span><span class="p">,</span>
-    <span class="n">umap_output_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;UMAP&quot;</span><span class="p">,</span>
+    <span class="n">umap_output_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"UMAP"</span><span class="p">,</span>
     <span class="n">more_umap_args</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">{},</span>
-    <span class="n">tsne_output_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;TSNE&quot;</span><span class="p">,</span>
+    <span class="n">tsne_output_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"TSNE"</span><span class="p">,</span>
     <span class="n">more_tsne_args</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">{},</span>
     <span class="n">build_graph_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">more_build_graph_args</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">{},</span>
-    <span class="n">cluster_output_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;clusters&quot;</span><span class="p">,</span>
+    <span class="n">cluster_output_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"clusters"</span><span class="p">,</span>
     <span class="n">cluster_meta_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">more_cluster_graph_args</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">{},</span>
     <span class="n">nn_parameters</span><span class="p">:</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Parameters</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">AnnoyParameters</span><span class="p">(),</span>
     <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
     <span class="n">more_neighbor_args</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{},</span>
-    <span class="n">reddim_type</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;PCA&quot;</span>
+    <span class="n">reddim_type</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"PCA"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">SingleCellExperiment</span><span class="p">:</span> 
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Concurrently run all steps involving a nearest-neighbor search, using the same nearest-neighbor search index built from an existing embedding.</span>
 <span class="sd">    This includes the t-SNE, UMAP and graph-based clustering.</span>
 <span class="sd">    Internally, this uses :py:func:`~scranpy.run_all_neighbor_steps` on a reduced dimension entry in :py:class:`~singlecellexperiment.SingleCellExperiment.SingleCellExperiment`.</span>
@@ -327,16 +327,16 @@
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; import scranpy</span>
-<span class="sd">        &gt;&gt;&gt; sce = scranpy.get_test_rna_data_se(&quot;pca&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; sce = scranpy.get_test_rna_data_se("pca")</span>
 <span class="sd">        &gt;&gt;&gt; sce = scranpy.run_all_neighbor_steps_se(</span>
 <span class="sd">        &gt;&gt;&gt;     sce,</span>
-<span class="sd">        &gt;&gt;&gt;     more_tsne_args={ &quot;max_iterations&quot;: 50 }, # turned down for brevity</span>
-<span class="sd">        &gt;&gt;&gt;     more_umap_args={ &quot;num_epochs&quot;: 50 }</span>
+<span class="sd">        &gt;&gt;&gt;     more_tsne_args={ "max_iterations": 50 }, # turned down for brevity</span>
+<span class="sd">        &gt;&gt;&gt;     more_umap_args={ "num_epochs": 50 }</span>
 <span class="sd">        &gt;&gt;&gt; )</span>
 <span class="sd">        &gt;&gt;&gt; sce.get_reduced_dimension_names()</span>
 <span class="sd">        &gt;&gt;&gt; import biocutils</span>
-<span class="sd">        &gt;&gt;&gt; print(biocutils.table(sce.get_column_data()[&quot;clusters&quot;]))</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        &gt;&gt;&gt; print(biocutils.table(sce.get_column_data()["clusters"]))</span>
+<span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">umap_output_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">more_umap_args</span> <span class="o">=</span> <span class="kc">None</span>
@@ -356,13 +356,13 @@
         <span class="o">**</span><span class="n">more_neighbor_args</span>
     <span class="p">)</span>
 
-    <span class="k">if</span> <span class="s2">&quot;run_tsne&quot;</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">get_names</span><span class="p">():</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">_add_tsne_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tsne_output_name</span><span class="p">,</span> <span class="n">outputs</span><span class="p">[</span><span class="s2">&quot;run_tsne&quot;</span><span class="p">])</span>
-    <span class="k">if</span> <span class="s2">&quot;run_umap&quot;</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">get_names</span><span class="p">():</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">_add_umap_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">umap_output_name</span><span class="p">,</span> <span class="n">outputs</span><span class="p">[</span><span class="s2">&quot;run_umap&quot;</span><span class="p">])</span>
-    <span class="k">if</span> <span class="s2">&quot;cluster_graph&quot;</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">get_names</span><span class="p">():</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">_add_build_graph_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">outputs</span><span class="p">[</span><span class="s2">&quot;build_snn_graph&quot;</span><span class="p">],</span> <span class="n">graph_name</span><span class="o">=</span><span class="n">build_graph_name</span><span class="p">)</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">_add_cluster_graph_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">outputs</span><span class="p">[</span><span class="s2">&quot;cluster_graph&quot;</span><span class="p">],</span> <span class="n">output_name</span><span class="o">=</span><span class="n">cluster_output_name</span><span class="p">,</span> <span class="n">meta_name</span><span class="o">=</span><span class="n">cluster_meta_name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"run_tsne"</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">get_names</span><span class="p">():</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">_add_tsne_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tsne_output_name</span><span class="p">,</span> <span class="n">outputs</span><span class="p">[</span><span class="s2">"run_tsne"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="s2">"run_umap"</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">get_names</span><span class="p">():</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">_add_umap_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">umap_output_name</span><span class="p">,</span> <span class="n">outputs</span><span class="p">[</span><span class="s2">"run_umap"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="s2">"cluster_graph"</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">get_names</span><span class="p">():</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">_add_build_graph_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">outputs</span><span class="p">[</span><span class="s2">"build_snn_graph"</span><span class="p">],</span> <span class="n">graph_name</span><span class="o">=</span><span class="n">build_graph_name</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">_add_cluster_graph_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">outputs</span><span class="p">[</span><span class="s2">"cluster_graph"</span><span class="p">],</span> <span class="n">output_name</span><span class="o">=</span><span class="n">cluster_output_name</span><span class="p">,</span> <span class="n">meta_name</span><span class="o">=</span><span class="n">cluster_meta_name</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">x</span></div>
 </pre></div>
@@ -377,7 +377,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2023, Jayaram Kancherla
+                Copyright &#169; 
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -397,7 +397,7 @@
       
     </aside>
   </div>
-</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=645b84c4"></script>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=f3c070b0"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

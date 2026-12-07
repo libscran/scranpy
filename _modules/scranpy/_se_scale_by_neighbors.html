@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.1.2 and Furo 2025.12.19 -->
-        <title>scranpy._se_scale_by_neighbors - scranpy 0.3.1 documentation</title>
+        <title>scranpy._se_scale_by_neighbors - scranpy 0.4.0.dev1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">scranpy 0.3.1 documentation</div></a>
+      <a href="../../index.html"><div class="brand">scranpy 0.4.0.dev1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">scranpy 0.3.1 documentation</span>
+  <span class="sidebar-brand-text">scranpy 0.4.0.dev1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -246,16 +246,16 @@
 <div class="viewcode-block" id="scale_by_neighbors_se"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.scale_by_neighbors_se">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">scale_by_neighbors_se</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">SingleCellExperiment</span><span class="p">,</span>
     <span class="n">altexp_reddims</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">dict</span><span class="p">,</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">],</span>
-    <span class="n">main_reddims</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;PCA&quot;</span><span class="p">,</span> 
+    <span class="n">main_reddims</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"PCA"</span><span class="p">,</span> 
     <span class="n">num_neighbors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
     <span class="n">block</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">nn_parameters</span><span class="p">:</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Parameters</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">AnnoyParameters</span><span class="p">(),</span>
     <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">more_scale_args</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{},</span>
-    <span class="n">output_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;combined&quot;</span><span class="p">,</span>
-    <span class="n">meta_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;combined&quot;</span>
+    <span class="n">output_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"combined"</span><span class="p">,</span>
+    <span class="n">meta_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"combined"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">SingleCellExperiment</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Scale embeddings for different modalities to equalize their intra-population variance, and then combine them into a single embedding for downstream analysis.</span>
 <span class="sd">    This calls :py:func:`~scranpy.scale_by_neighbors` on the main/alternative experiments of a :py:class:`~singlecellexperiment.SingleCellExperiment.SingleCellExperiment`.</span>
 
@@ -309,11 +309,11 @@
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; import scranpy </span>
-<span class="sd">        &gt;&gt;&gt; sce = scranpy.get_test_adt_data_se(&quot;pca&quot;)</span>
-<span class="sd">        &gt;&gt;&gt; sce = scranpy.scale_by_neighbors_se(sce, altexp_reddims={ &quot;ADT&quot;: &quot;PCA&quot; })</span>
+<span class="sd">        &gt;&gt;&gt; sce = scranpy.get_test_adt_data_se("pca")</span>
+<span class="sd">        &gt;&gt;&gt; sce = scranpy.scale_by_neighbors_se(sce, altexp_reddims={ "ADT": "PCA" })</span>
 <span class="sd">        &gt;&gt;&gt; sce.get_reduced_dimension_names()</span>
-<span class="sd">        &gt;&gt;&gt; sce.get_metadata()[&quot;combined&quot;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        &gt;&gt;&gt; sce.get_metadata()["combined"]</span>
+<span class="sd">    """</span>
 
     <span class="n">all_embeddings</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">main_reddims</span> <span class="o">=</span> <span class="n">_sanitize_reddims</span><span class="p">(</span><span class="n">main_reddims</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">get_reduced_dimension_names</span><span class="p">())</span>
@@ -322,7 +322,7 @@
 
     <span class="n">altexp_reddims</span> <span class="o">=</span> <span class="n">gutils</span><span class="o">.</span><span class="n">to_NamedList</span><span class="p">(</span><span class="n">altexp_reddims</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">altexp_reddims</span><span class="o">.</span><span class="n">get_names</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&#39;altexp_reddims&#39; should be a dictionary or a NamedList&quot;</span><span class="p">)</span> 
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'altexp_reddims' should be a dictionary or a NamedList"</span><span class="p">)</span> 
 
     <span class="n">ae_names</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">ae_sanitized</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
@@ -345,25 +345,25 @@
         <span class="o">**</span><span class="n">more_scale_args</span>
     <span class="p">)</span>
 
-    <span class="n">x</span> <span class="o">=</span> <span class="n">seutils</span><span class="o">.</span><span class="n">add_transposed_reddim</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">output_name</span><span class="p">,</span> <span class="n">out</span><span class="p">[</span><span class="s2">&quot;combined&quot;</span><span class="p">])</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">seutils</span><span class="o">.</span><span class="n">add_transposed_reddim</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">output_name</span><span class="p">,</span> <span class="n">out</span><span class="p">[</span><span class="s2">"combined"</span><span class="p">])</span>
 
     <span class="k">if</span> <span class="n">meta_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1"># Formatting it in the same manner as the arguments.</span>
         <span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">main_scaling</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">FloatList</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">main_reddims</span><span class="p">:</span>
-            <span class="n">main_scaling</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">&quot;scaling&quot;</span><span class="p">][</span><span class="n">counter</span><span class="p">]</span>
+            <span class="n">main_scaling</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"scaling"</span><span class="p">][</span><span class="n">counter</span><span class="p">]</span>
             <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
 
         <span class="n">altexp_scaling</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">()</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">ae</span><span class="p">,</span> <span class="n">ae_reddims</span><span class="p">)</span> <span class="ow">in</span> <span class="n">ae_names</span><span class="p">:</span>
             <span class="n">current_scaling</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">FloatList</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">rd</span> <span class="ow">in</span> <span class="n">ae_reddims</span><span class="p">:</span>
-                <span class="n">current_scaling</span><span class="p">[</span><span class="n">rd</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">&quot;scaling&quot;</span><span class="p">][</span><span class="n">counter</span><span class="p">]</span>
+                <span class="n">current_scaling</span><span class="p">[</span><span class="n">rd</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"scaling"</span><span class="p">][</span><span class="n">counter</span><span class="p">]</span>
                 <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="n">altexp_scaling</span><span class="p">[</span><span class="n">ae</span><span class="p">]</span> <span class="o">=</span> <span class="n">current_scaling</span>
 
-        <span class="n">new_meta</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">get_metadata</span><span class="p">()</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="n">meta_name</span><span class="p">,</span> <span class="p">{</span> <span class="s2">&quot;main_scaling&quot;</span><span class="p">:</span> <span class="n">main_scaling</span><span class="p">,</span> <span class="s2">&quot;altexp_scaling&quot;</span><span class="p">:</span> <span class="n">altexp_scaling</span> <span class="p">})</span>
+        <span class="n">new_meta</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">get_metadata</span><span class="p">()</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="n">meta_name</span><span class="p">,</span> <span class="p">{</span> <span class="s2">"main_scaling"</span><span class="p">:</span> <span class="n">main_scaling</span><span class="p">,</span> <span class="s2">"altexp_scaling"</span><span class="p">:</span> <span class="n">altexp_scaling</span> <span class="p">})</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="n">new_meta</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">x</span></div>
@@ -399,7 +399,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2023, Jayaram Kancherla
+                Copyright &#169; 
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -419,7 +419,7 @@
       
     </aside>
   </div>
-</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=645b84c4"></script>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=f3c070b0"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Contributing" href="contributing.html"><link rel="prev" title="Contents" href="index.html">
 
     <!-- Generated with Sphinx 7.1.2 and Furo 2025.12.19 -->
-        <title>scran, in Python - scranpy 0.3.1 documentation</title>
+        <title>scran, in Python - scranpy 0.4.0.dev1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">scranpy 0.3.1 documentation</div></a>
+      <a href="index.html"><div class="brand">scranpy 0.4.0.dev1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">scranpy 0.3.1 documentation</span>
+  <span class="sidebar-brand-text">scranpy 0.4.0.dev1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -264,18 +264,18 @@ which are based on the same underlying C++ libraries and concepts.</p>
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Permalink to this heading">¶</a></h2>
 <p>Let’s fetch a dataset from the <a class="reference external" href="https://github.com/BiocPy/scrnaseq"><strong>scrnaseq</strong></a> package:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scrnaseq</span> 
-<span class="n">sce</span> <span class="o">=</span> <span class="n">scrnaseq</span><span class="o">.</span><span class="n">fetch_dataset</span><span class="p">(</span><span class="s2">&quot;zeisel-brain-2015&quot;</span><span class="p">,</span> <span class="s2">&quot;2023-12-14&quot;</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">sce</span> <span class="o">=</span> <span class="n">scrnaseq</span><span class="o">.</span><span class="n">fetch_dataset</span><span class="p">(</span><span class="s2">"zeisel-brain-2015"</span><span class="p">,</span> <span class="s2">"2023-12-14"</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sce</span><span class="p">)</span>
 <span class="c1">## class: SingleCellExperiment</span>
 <span class="c1">## dimensions: (20006, 3005)</span>
-<span class="c1">## assays(1): [&#39;counts&#39;]</span>
-<span class="c1">## row_data columns(1): [&#39;featureType&#39;]</span>
-<span class="c1">## row_names(20006): [&#39;Tspan12&#39;, &#39;Tshz1&#39;, &#39;Fnbp1l&#39;, ..., &#39;mt-Rnr2&#39;, &#39;mt-Rnr1&#39;, &#39;mt-Nd4l&#39;]</span>
-<span class="c1">## column_data columns(9): [&#39;tissue&#39;, &#39;group #&#39;, &#39;total mRNA mol&#39;, &#39;well&#39;, &#39;sex&#39;, &#39;age&#39;, &#39;diameter&#39;, &#39;level1class&#39;, &#39;level2class&#39;]</span>
-<span class="c1">## column_names(3005): [&#39;1772071015_C02&#39;, &#39;1772071017_G12&#39;, &#39;1772071017_A05&#39;, ..., &#39;1772063068_D01&#39;, &#39;1772066098_A12&#39;, &#39;1772058148_F03&#39;]</span>
+<span class="c1">## assays(1): ['counts']</span>
+<span class="c1">## row_data columns(1): ['featureType']</span>
+<span class="c1">## row_names(20006): ['Tspan12', 'Tshz1', 'Fnbp1l', ..., 'mt-Rnr2', 'mt-Rnr1', 'mt-Nd4l']</span>
+<span class="c1">## column_data columns(9): ['tissue', 'group #', 'total mRNA mol', 'well', 'sex', 'age', 'diameter', 'level1class', 'level2class']</span>
+<span class="c1">## column_names(3005): ['1772071015_C02', '1772071017_G12', '1772071017_A05', ..., '1772063068_D01', '1772066098_A12', '1772058148_F03']</span>
 <span class="c1">## main_experiment_name: gene</span>
 <span class="c1">## reduced_dims(0): []</span>
-<span class="c1">## alternative_experiments(2): [&#39;repeat&#39;, &#39;ERCC&#39;]</span>
+<span class="c1">## alternative_experiments(2): ['repeat', 'ERCC']</span>
 <span class="c1">## row_pairs(0): []</span>
 <span class="c1">## column_pairs(0): []</span>
 <span class="c1">## metadata(0):</span>
@@ -288,27 +288,27 @@ as described in Bioconductor’s <a class="reference external" href="https://bio
 <span class="n">results</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">analyze_se</span><span class="p">(</span>
     <span class="n">sce</span><span class="p">,</span>
     <span class="n">rna_qc_subsets</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;mito&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;mt-&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">sce</span><span class="o">.</span><span class="n">get_row_names</span><span class="p">()]</span>
+        <span class="s2">"mito"</span><span class="p">:</span> <span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"mt-"</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">sce</span><span class="o">.</span><span class="n">get_row_names</span><span class="p">()]</span>
     <span class="p">}</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span>
 <span class="c1">## class: SingleCellExperiment</span>
 <span class="c1">## dimensions: (20006, 2874)</span>
-<span class="c1">## assays(2): [&#39;counts&#39;, &#39;logcounts&#39;]</span>
-<span class="c1">## row_data columns(6): [&#39;featureType&#39;, &#39;mean&#39;, &#39;variance&#39;, &#39;fitted&#39;, &#39;residual&#39;, &#39;hvg&#39;]</span>
-<span class="c1">## row_names(20006): [&#39;Tspan12&#39;, &#39;Tshz1&#39;, &#39;Fnbp1l&#39;, ..., &#39;mt-Rnr2&#39;, &#39;mt-Rnr1&#39;, &#39;mt-Nd4l&#39;]</span>
-<span class="c1">## column_data columns(15): [&#39;tissue&#39;, &#39;group #&#39;, &#39;total mRNA mol&#39;, ..., &#39;keep&#39;, &#39;size_factor&#39;, &#39;graph_cluster&#39;]</span>
-<span class="c1">## column_names(2874): [&#39;1772071015_C02&#39;, &#39;1772071017_G12&#39;, &#39;1772071017_A05&#39;, ..., &#39;1772066097_D04&#39;, &#39;1772063068_D01&#39;, &#39;1772066098_A12&#39;]</span>
+<span class="c1">## assays(2): ['counts', 'logcounts']</span>
+<span class="c1">## row_data columns(6): ['featureType', 'mean', 'variance', 'fitted', 'residual', 'hvg']</span>
+<span class="c1">## row_names(20006): ['Tspan12', 'Tshz1', 'Fnbp1l', ..., 'mt-Rnr2', 'mt-Rnr1', 'mt-Nd4l']</span>
+<span class="c1">## column_data columns(15): ['tissue', 'group #', 'total mRNA mol', ..., 'keep', 'size_factor', 'graph_cluster']</span>
+<span class="c1">## column_names(2874): ['1772071015_C02', '1772071017_G12', '1772071017_A05', ..., '1772066097_D04', '1772063068_D01', '1772066098_A12']</span>
 <span class="c1">## main_experiment_name: gene</span>
-<span class="c1">## reduced_dims(3): [&#39;PCA&#39;, &#39;TSNE&#39;, &#39;UMAP&#39;]</span>
-<span class="c1">## alternative_experiments(2): [&#39;repeat&#39;, &#39;ERCC&#39;]</span>
+<span class="c1">## reduced_dims(3): ['PCA', 'TSNE', 'UMAP']</span>
+<span class="c1">## alternative_experiments(2): ['repeat', 'ERCC']</span>
 <span class="c1">## row_pairs(0): []</span>
 <span class="c1">## column_pairs(0): []</span>
 <span class="c1">## metadata(2): qc PCA</span>
 </pre></div>
 </div>
 <p>We can extract useful bits and pieces from the <a class="reference external" href="https://github.com/BiocPy/singlecellexperiment"><code class="docutils literal notranslate"><span class="pre">SingleCellExperiment</span></code></a> stored as <code class="docutils literal notranslate"><span class="pre">x</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[:,[</span><span class="s2">&quot;sum&quot;</span><span class="p">,</span> <span class="s2">&quot;detected&quot;</span><span class="p">,</span> <span class="s2">&quot;subset_proportion_mito&quot;</span><span class="p">,</span> <span class="s2">&quot;size_factor&quot;</span><span class="p">,</span> <span class="s2">&quot;graph_cluster&quot;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[:,[</span><span class="s2">"sum"</span><span class="p">,</span> <span class="s2">"detected"</span><span class="p">,</span> <span class="s2">"subset_proportion_mito"</span><span class="p">,</span> <span class="s2">"size_factor"</span><span class="p">,</span> <span class="s2">"graph_cluster"</span><span class="p">])</span>
 <span class="c1">##                               sum          detected subset_proportion_mito         size_factor    graph_cluster</span>
 <span class="c1">##                &lt;ndarray[float64]&gt; &lt;ndarray[uint32]&gt;     &lt;ndarray[float64]&gt;  &lt;ndarray[float64]&gt; &lt;ndarray[int64]&gt;</span>
 <span class="c1">## 1772071015_C02            22354.0              4871    0.03462467567325758  1.4587034836358181                0</span>
@@ -319,7 +319,7 @@ as described in Bioconductor’s <a class="reference external" href="https://bio
 <span class="c1">## 1772063068_D01             4993.0              2001    0.19587422391347886 0.32581669919449047                6</span>
 <span class="c1">## 1772066098_A12             3099.0              1510    0.06550500161342368 0.20222430418660645               13</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_reduced_dimension</span><span class="p">(</span><span class="s2">&quot;TSNE&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">get_reduced_dimension</span><span class="p">(</span><span class="s2">"TSNE"</span><span class="p">))</span>
 <span class="c1">## [[  5.56742365 -28.68868021]</span>
 <span class="c1">##  [  5.60398273 -28.02309408]</span>
 <span class="c1">##  [  4.77422687 -28.70557818]</span>
@@ -328,7 +328,7 @@ as described in Bioconductor’s <a class="reference external" href="https://bio
 <span class="c1">##  [ 17.69108131   3.82950607]</span>
 <span class="c1">##  [ 14.09402365   6.71953971]]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_reduced_dimension</span><span class="p">(</span><span class="s2">&quot;UMAP&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">get_reduced_dimension</span><span class="p">(</span><span class="s2">"UMAP"</span><span class="p">))</span>
 <span class="c1">## [[10.36782455 -1.76653302]</span>
 <span class="c1">##  [10.24362564 -1.65133715]</span>
 <span class="c1">##  [10.46131039 -1.62113261]</span>
@@ -339,10 +339,10 @@ as described in Bioconductor’s <a class="reference external" href="https://bio
 </pre></div>
 </div>
 <p>We can also inspect the top markers for each cluster in each modality:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;markers&quot;</span><span class="p">][</span><span class="s2">&quot;rna&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_names</span><span class="p">())</span>
-<span class="c1">## [&#39;0&#39;, &#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;, &#39;5&#39;, &#39;6&#39;, &#39;7&#39;, &#39;8&#39;, &#39;9&#39;, &#39;10&#39;, &#39;11&#39;, &#39;12&#39;, &#39;13&#39;]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"markers"</span><span class="p">][</span><span class="s2">"rna"</span><span class="p">]</span><span class="o">.</span><span class="n">get_names</span><span class="p">())</span>
+<span class="c1">## ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13']</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">scranpy</span><span class="o">.</span><span class="n">preview_markers</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;markers&quot;</span><span class="p">][</span><span class="s2">&quot;rna&quot;</span><span class="p">][</span><span class="s2">&quot;0&quot;</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scranpy</span><span class="o">.</span><span class="n">preview_markers</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"markers"</span><span class="p">][</span><span class="s2">"rna"</span><span class="p">][</span><span class="s2">"0"</span><span class="p">]))</span>
 <span class="c1">## BiocFrame with 10 rows and 3 columns</span>
 <span class="c1">##                       mean           detected                lfc</span>
 <span class="c1">##         &lt;ndarray[float64]&gt; &lt;ndarray[float64]&gt; &lt;ndarray[float64]&gt;</span>
@@ -365,8 +365,8 @@ as described in Bioconductor’s <a class="reference external" href="https://bio
 <p>To demonstrate, let’s grab two pancreas datasets from the <strong>scrnaseq</strong> package.
 Each dataset represents a separate batch of cells generated in different studies.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scrnaseq</span> 
-<span class="n">gsce</span> <span class="o">=</span> <span class="n">scrnaseq</span><span class="o">.</span><span class="n">fetch_dataset</span><span class="p">(</span><span class="s2">&quot;grun-pancreas-2016&quot;</span><span class="p">,</span> <span class="s2">&quot;2023-12-14&quot;</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">msce</span> <span class="o">=</span> <span class="n">scrnaseq</span><span class="o">.</span><span class="n">fetch_dataset</span><span class="p">(</span><span class="s2">&quot;muraro-pancreas-2016&quot;</span><span class="p">,</span> <span class="s2">&quot;2023-12-19&quot;</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">gsce</span> <span class="o">=</span> <span class="n">scrnaseq</span><span class="o">.</span><span class="n">fetch_dataset</span><span class="p">(</span><span class="s2">"grun-pancreas-2016"</span><span class="p">,</span> <span class="s2">"2023-12-14"</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">msce</span> <span class="o">=</span> <span class="n">scrnaseq</span><span class="o">.</span><span class="n">fetch_dataset</span><span class="p">(</span><span class="s2">"muraro-pancreas-2016"</span><span class="p">,</span> <span class="s2">"2023-12-19"</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>They don’t have the same features, so we’ll just take the intersection of their row names before combining them into a single <code class="docutils literal notranslate"><span class="pre">SingleCellExperiment</span></code> object:</p>
@@ -379,11 +379,11 @@ Each dataset represents a separate batch of cells generated in different studies
 <span class="nb">print</span><span class="p">(</span><span class="n">combined</span><span class="p">)</span>
 <span class="c1">## class: SingleCellExperiment</span>
 <span class="c1">## dimensions: (18499, 4800)</span>
-<span class="c1">## assays(1): [&#39;counts&#39;]</span>
-<span class="c1">## row_data columns(2): [&#39;symbol&#39;, &#39;chr&#39;]</span>
-<span class="c1">## row_names(18499): [&#39;A1BG-AS1__chr19&#39;, &#39;A1BG__chr19&#39;, &#39;A1CF__chr10&#39;, ..., &#39;ZYX__chr7&#39;, &#39;ZZEF1__chr17&#39;, &#39;ZZZ3__chr1&#39;]</span>
-<span class="c1">## column_data columns(4): [&#39;donor&#39;, &#39;sample&#39;, &#39;label&#39;, &#39;plate&#39;]</span>
-<span class="c1">## column_names(4800): [&#39;D2ex_1&#39;, &#39;D2ex_2&#39;, &#39;D2ex_3&#39;, ..., &#39;D30-8_94&#39;, &#39;D30-8_95&#39;, &#39;D30-8_96&#39;]</span>
+<span class="c1">## assays(1): ['counts']</span>
+<span class="c1">## row_data columns(2): ['symbol', 'chr']</span>
+<span class="c1">## row_names(18499): ['A1BG-AS1__chr19', 'A1BG__chr19', 'A1CF__chr10', ..., 'ZYX__chr7', 'ZZEF1__chr17', 'ZZZ3__chr1']</span>
+<span class="c1">## column_data columns(4): ['donor', 'sample', 'label', 'plate']</span>
+<span class="c1">## column_names(4800): ['D2ex_1', 'D2ex_2', 'D2ex_3', ..., 'D30-8_94', 'D30-8_95', 'D30-8_96']</span>
 <span class="c1">## main_experiment_name: endogenous</span>
 <span class="c1">## reduced_dims(0): []</span>
 <span class="c1">## alternative_experiments(0): []</span>
@@ -395,17 +395,17 @@ Each dataset represents a separate batch of cells generated in different studies
 <p>We can now perform a batch-aware analysis, where the blocking factor is also used in relevant functions to avoid problems with batch effects.
 This yields mostly the same set of results as before, but with an extra MNN-corrected embedding for clustering, visualization, etc.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scranpy</span>
-<span class="n">block</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;grun&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">gsce</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">&quot;muraro&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">msce</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">block</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"grun"</span><span class="p">]</span> <span class="o">*</span> <span class="n">gsce</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"muraro"</span><span class="p">]</span> <span class="o">*</span> <span class="n">msce</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">combined</span><span class="p">,</span> <span class="n">block</span><span class="o">=</span><span class="n">block</span><span class="p">)</span> <span class="c1"># no mitochondrial genes in this case...</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_reduced_dimension_names</span><span class="p">())</span>
-<span class="c1">## [&#39;PCA&#39;, &#39;MNN&#39;, &#39;TSNE&#39;, &#39;UMAP&#39;]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">get_reduced_dimension_names</span><span class="p">())</span>
+<span class="c1">## ['PCA', 'MNN', 'TSNE', 'UMAP']</span>
 </pre></div>
 </div>
 <p>The blocking factor is also used during marker detection to ensure that any batch effects do not interfere with marker scoring.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;markers&quot;</span><span class="p">][</span><span class="s2">&quot;rna&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_names</span><span class="p">())</span>
-<span class="c1">## [&#39;0&#39;, &#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;, &#39;5&#39;, &#39;6&#39;, &#39;7&#39;, &#39;8&#39;, &#39;9&#39;, &#39;10&#39;, &#39;11&#39;, &#39;12&#39;, &#39;13&#39;, &#39;14&#39;]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"markers"</span><span class="p">][</span><span class="s2">"rna"</span><span class="p">]</span><span class="o">.</span><span class="n">get_names</span><span class="p">())</span>
+<span class="c1">## ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">scranpy</span><span class="o">.</span><span class="n">preview_markers</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;markers&quot;</span><span class="p">][</span><span class="s2">&quot;rna&quot;</span><span class="p">][</span><span class="s2">&quot;0&quot;</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scranpy</span><span class="o">.</span><span class="n">preview_markers</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"markers"</span><span class="p">][</span><span class="s2">"rna"</span><span class="p">][</span><span class="s2">"0"</span><span class="p">]))</span>
 <span class="c1">## BiocFrame with 10 rows and 3 columns</span>
 <span class="c1">##                              mean           detected                lfc</span>
 <span class="c1">##                &lt;ndarray[float64]&gt; &lt;ndarray[float64]&gt; &lt;ndarray[float64]&gt;</span>
@@ -427,25 +427,25 @@ This yields mostly the same set of results as before, but with an extra MNN-corr
 <p>Let’s grab a 10X Genomics immune profiling dataset (see <a class="reference external" href="https://github.com/kanaverse/random-test-files/releases/download/10x-immune-v1.0.0/immune_3.0.0-tenx.h5">here</a>),
 which contains count data for the entire transcriptome and targeted proteins:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">singlecellexperiment</span>
-<span class="nb">input</span> <span class="o">=</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">read_tenx_h5</span><span class="p">(</span><span class="s2">&quot;immune_3.0.0-tenx.h5&quot;</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="nb">input</span><span class="o">.</span><span class="n">set_row_names</span><span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()</span><span class="o">.</span><span class="n">get_column</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">),</span> <span class="n">in_place</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">input</span> <span class="o">=</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">read_tenx_h5</span><span class="p">(</span><span class="s2">"immune_3.0.0-tenx.h5"</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">input</span><span class="o">.</span><span class="n">set_row_names</span><span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()</span><span class="o">.</span><span class="n">get_column</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span> <span class="n">in_place</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>We split our <code class="docutils literal notranslate"><span class="pre">SingleCellExperiment</span></code> into separate objects for genes and ADTs.
 We use the gene dataset as the main experiment and store the ADT object as an alternative experiment.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">feattypes</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()</span><span class="o">.</span><span class="n">get_column</span><span class="p">(</span><span class="s2">&quot;feature_type&quot;</span><span class="p">)</span>
-<span class="n">gene_data</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[[</span><span class="n">x</span> <span class="o">==</span> <span class="s2">&quot;Gene Expression&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">feattypes</span><span class="p">],:]</span>
-<span class="n">adt_data</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[[</span><span class="n">x</span> <span class="o">==</span> <span class="s2">&quot;Antibody Capture&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">feattypes</span><span class="p">],:]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">feattypes</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()</span><span class="o">.</span><span class="n">get_column</span><span class="p">(</span><span class="s2">"feature_type"</span><span class="p">)</span>
+<span class="n">gene_data</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[[</span><span class="n">x</span> <span class="o">==</span> <span class="s2">"Gene Expression"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">feattypes</span><span class="p">],:]</span>
+<span class="n">adt_data</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[[</span><span class="n">x</span> <span class="o">==</span> <span class="s2">"Antibody Capture"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">feattypes</span><span class="p">],:]</span>
 
 <span class="n">sce</span> <span class="o">=</span> <span class="n">gene_data</span>
-<span class="n">sce</span><span class="o">.</span><span class="n">set_alternative_experiment</span><span class="p">(</span><span class="s2">&quot;ADT&quot;</span><span class="p">,</span> <span class="n">adt_data</span><span class="p">,</span> <span class="n">in_place</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">sce</span><span class="o">.</span><span class="n">set_alternative_experiment</span><span class="p">(</span><span class="s2">"ADT"</span><span class="p">,</span> <span class="n">adt_data</span><span class="p">,</span> <span class="n">in_place</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sce</span><span class="p">)</span>
 <span class="c1">## class: SingleCellExperiment</span>
 <span class="c1">## dimensions: (33555, 8258)</span>
-<span class="c1">## assays(1): [&#39;counts&#39;]</span>
-<span class="c1">## row_data columns(7): [&#39;feature_type&#39;, &#39;genome&#39;, &#39;id&#39;, &#39;name&#39;, &#39;pattern&#39;, &#39;read&#39;, &#39;sequence&#39;]</span>
-<span class="c1">## row_names(33555): [&#39;ENSG00000243485&#39;, &#39;ENSG00000237613&#39;, &#39;ENSG00000186092&#39;, ..., &#39;IgG2b&#39;, &#39;CD127&#39;, &#39;CD15&#39;]</span>
-<span class="c1">## column_data columns(1): [&#39;barcodes&#39;]</span>
+<span class="c1">## assays(1): ['counts']</span>
+<span class="c1">## row_data columns(7): ['feature_type', 'genome', 'id', 'name', 'pattern', 'read', 'sequence']</span>
+<span class="c1">## row_names(33555): ['ENSG00000243485', 'ENSG00000237613', 'ENSG00000186092', ..., 'IgG2b', 'CD127', 'CD15']</span>
+<span class="c1">## column_data columns(1): ['barcodes']</span>
 <span class="c1">## column_names(0):</span>
 <span class="c1">## main_experiment_name:</span>
 <span class="c1">## reduced_dims(0): []</span>
@@ -454,13 +454,13 @@ We use the gene dataset as the main experiment and store the ADT object as an al
 <span class="c1">## column_pairs(0): []</span>
 <span class="c1">## metadata(0):</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">sce</span><span class="o">.</span><span class="n">get_alternative_experiment</span><span class="p">(</span><span class="s2">&quot;ADT&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sce</span><span class="o">.</span><span class="n">get_alternative_experiment</span><span class="p">(</span><span class="s2">"ADT"</span><span class="p">))</span>
 <span class="c1">## class: SingleCellExperiment</span>
 <span class="c1">## dimensions: (17, 8258)</span>
-<span class="c1">## assays(1): [&#39;counts&#39;]</span>
-<span class="c1">## row_data columns(7): [&#39;feature_type&#39;, &#39;genome&#39;, &#39;id&#39;, &#39;name&#39;, &#39;pattern&#39;, &#39;read&#39;, &#39;sequence&#39;]</span>
-<span class="c1">## row_names(17): [&#39;CD3&#39;, &#39;CD19&#39;, &#39;CD45RA&#39;, ..., &#39;IgG2b&#39;, &#39;CD127&#39;, &#39;CD15&#39;]</span>
-<span class="c1">## column_data columns(1): [&#39;barcodes&#39;]</span>
+<span class="c1">## assays(1): ['counts']</span>
+<span class="c1">## row_data columns(7): ['feature_type', 'genome', 'id', 'name', 'pattern', 'read', 'sequence']</span>
+<span class="c1">## row_names(17): ['CD3', 'CD19', 'CD45RA', ..., 'IgG2b', 'CD127', 'CD15']</span>
+<span class="c1">## column_data columns(1): ['barcodes']</span>
 <span class="c1">## column_names(0):</span>
 <span class="c1">## main_experiment_name:</span>
 <span class="c1">## reduced_dims(0): []</span>
@@ -475,16 +475,16 @@ ADT-specific results are stored in the alternative experiment of the output <cod
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scranpy</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">analyze_se</span><span class="p">(</span>
     <span class="n">sce</span><span class="p">,</span>
-    <span class="n">adt_altexp</span><span class="o">=</span><span class="s2">&quot;ADT&quot;</span><span class="p">,</span>
+    <span class="n">adt_altexp</span><span class="o">=</span><span class="s2">"ADT"</span><span class="p">,</span>
     <span class="n">rna_qc_subsets</span> <span class="o">=</span> <span class="p">{</span> 
-        <span class="s2">&quot;mito&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;MT-&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">gene_data</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()</span><span class="o">.</span><span class="n">get_column</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">)]</span>
+        <span class="s2">"mito"</span><span class="p">:</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"MT-"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">gene_data</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()</span><span class="o">.</span><span class="n">get_column</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)]</span>
     <span class="p">},</span>
     <span class="n">adt_qc_subsets</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;igg&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;IgG&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">adt_data</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()</span><span class="o">.</span><span class="n">get_column</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">)]</span>
+        <span class="s2">"igg"</span><span class="p">:</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"IgG"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">adt_data</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()</span><span class="o">.</span><span class="n">get_column</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)]</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_alternative_experiment</span><span class="p">(</span><span class="s2">&quot;ADT&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[:,[</span><span class="s2">&quot;sum&quot;</span><span class="p">,</span> <span class="s2">&quot;detected&quot;</span><span class="p">,</span> <span class="s2">&quot;subset_sum_igg&quot;</span><span class="p">,</span> <span class="s2">&quot;size_factor&quot;</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">get_alternative_experiment</span><span class="p">(</span><span class="s2">"ADT"</span><span class="p">)</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[:,[</span><span class="s2">"sum"</span><span class="p">,</span> <span class="s2">"detected"</span><span class="p">,</span> <span class="s2">"subset_sum_igg"</span><span class="p">,</span> <span class="s2">"size_factor"</span><span class="p">]])</span>
 <span class="c1">## BiocFrame with 6779 rows and 4 columns</span>
 <span class="c1">##                       sum          detected     subset_sum_igg        size_factor</span>
 <span class="c1">##        &lt;ndarray[float64]&gt; &lt;ndarray[uint32]&gt; &lt;ndarray[float64]&gt; &lt;ndarray[float64]&gt;</span>
@@ -496,22 +496,22 @@ ADT-specific results are stored in the alternative experiment of the output <cod
 <span class="c1">## [6777]             1757.0                17               12.0 0.6649272283074951</span>
 <span class="c1">## [6778]             2312.0                17               33.0 0.7684763715276961</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_alternative_experiment</span><span class="p">(</span><span class="s2">&quot;ADT&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get_reduced_dimension_names</span><span class="p">())</span>
-<span class="c1">## [&#39;PCA&#39;]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">get_alternative_experiment</span><span class="p">(</span><span class="s2">"ADT"</span><span class="p">)</span><span class="o">.</span><span class="n">get_reduced_dimension_names</span><span class="p">())</span>
+<span class="c1">## ['PCA']</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">analyze_se()</span></code> combines the RNA and ADT data into a single embedding for downstream steps like visualization and clustering.
 This ensures that those steps will use information from both modalities.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_reduced_dimension_names</span><span class="p">())</span>
-<span class="c1">## [&#39;PCA&#39;, &#39;combined&#39;, &#39;TSNE&#39;, &#39;UMAP&#39;]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">get_reduced_dimension_names</span><span class="p">())</span>
+<span class="c1">## ['PCA', 'combined', 'TSNE', 'UMAP']</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">biocutils</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">biocutils</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[</span><span class="s2">&quot;graph_cluster&quot;</span><span class="p">]))</span>
-<span class="c1">## [&#39;0&#39;=401, &#39;1&#39;=801, &#39;2&#39;=282, &#39;3&#39;=1030, &#39;4&#39;=1142, &#39;5&#39;=279, &#39;6&#39;=922, &#39;7&#39;=198, &#39;8&#39;=375, &#39;9&#39;=212, &#39;10&#39;=884, &#39;11&#39;=47, &#39;12&#39;=13, &#39;13&#39;=48, &#39;14&#39;=58, &#39;15&#39;=87]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">biocutils</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[</span><span class="s2">"graph_cluster"</span><span class="p">]))</span>
+<span class="c1">## ['0'=401, '1'=801, '2'=282, '3'=1030, '4'=1142, '5'=279, '6'=922, '7'=198, '8'=375, '9'=212, '10'=884, '11'=47, '12'=13, '13'=48, '14'=58, '15'=87]</span>
 </pre></div>
 </div>
 <p>Similarly, <code class="docutils literal notranslate"><span class="pre">analyze_se()</span></code> will compute marker statistics for the ADT data:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">scranpy</span><span class="o">.</span><span class="n">preview_markers</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;markers&quot;</span><span class="p">][</span><span class="s2">&quot;adt&quot;</span><span class="p">][</span><span class="s2">&quot;0&quot;</span><span class="p">]))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">scranpy</span><span class="o">.</span><span class="n">preview_markers</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"markers"</span><span class="p">][</span><span class="s2">"adt"</span><span class="p">][</span><span class="s2">"0"</span><span class="p">]))</span>
 <span class="c1">## BiocFrame with 10 rows and 3 columns</span>
 <span class="c1">##                      mean           detected                  lfc</span>
 <span class="c1">##        &lt;ndarray[float64]&gt; &lt;ndarray[float64]&gt;   &lt;ndarray[float64]&gt;</span>
@@ -533,42 +533,42 @@ This ensures that those steps will use information from both modalities.</p>
 <p>Most parameters can be changed by modifying the relevant arguments in <code class="docutils literal notranslate"><span class="pre">analyze_se()</span></code>.
 For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scrnaseq</span> 
-<span class="n">sce</span> <span class="o">=</span> <span class="n">scrnaseq</span><span class="o">.</span><span class="n">fetch_dataset</span><span class="p">(</span><span class="s2">&quot;zeisel-brain-2015&quot;</span><span class="p">,</span> <span class="s2">&quot;2023-12-14&quot;</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">is_mito</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;mt-&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">sce</span><span class="o">.</span><span class="n">get_row_names</span><span class="p">()]</span>
+<span class="n">sce</span> <span class="o">=</span> <span class="n">scrnaseq</span><span class="o">.</span><span class="n">fetch_dataset</span><span class="p">(</span><span class="s2">"zeisel-brain-2015"</span><span class="p">,</span> <span class="s2">"2023-12-14"</span><span class="p">,</span> <span class="n">realize_assays</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">is_mito</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"mt-"</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">sce</span><span class="o">.</span><span class="n">get_row_names</span><span class="p">()]</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">scranpy</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span>
     <span class="n">sce</span><span class="p">,</span>
     <span class="n">rna_qc_subsets</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;mito&quot;</span><span class="p">:</span> <span class="n">is_mito</span>
+        <span class="s2">"mito"</span><span class="p">:</span> <span class="n">is_mito</span>
     <span class="p">},</span>
     <span class="n">more_build_graph_args</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;num_neighbors&quot;</span><span class="p">:</span> <span class="mi">10</span>
+        <span class="s2">"num_neighbors"</span><span class="p">:</span> <span class="mi">10</span>
     <span class="p">},</span>
     <span class="n">more_cluster_graph_args</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;multilevel_resolution&quot;</span><span class="p">:</span> <span class="mi">2</span>
+        <span class="s2">"multilevel_resolution"</span><span class="p">:</span> <span class="mi">2</span>
     <span class="p">},</span>
     <span class="n">more_rna_pca_args</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;number&quot;</span><span class="p">:</span> <span class="mi">15</span>
+        <span class="s2">"number"</span><span class="p">:</span> <span class="mi">15</span>
     <span class="p">},</span>
     <span class="n">more_tsne_args</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;perplexity&quot;</span><span class="p">:</span> <span class="mi">25</span>
+        <span class="s2">"perplexity"</span><span class="p">:</span> <span class="mi">25</span>
     <span class="p">},</span>
     <span class="n">more_umap_args</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;min_dist&quot;</span><span class="p">:</span> <span class="mf">0.05</span>
+        <span class="s2">"min_dist"</span><span class="p">:</span> <span class="mf">0.05</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>For finer control, users can call each step individually via lower-level functions.
 A typical RNA analysis might be implemented as:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">quick_rna_qc_se</span><span class="p">(</span><span class="n">sce</span><span class="p">,</span> <span class="n">subsets</span><span class="o">=</span><span class="p">{</span> <span class="s2">&quot;mito&quot;</span><span class="p">:</span> <span class="n">is_mito</span> <span class="p">})</span>
-<span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="p">[:,</span><span class="n">res</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[</span><span class="s2">&quot;keep&quot;</span><span class="p">]]</span>
-<span class="n">res</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">normalize_rna_counts_se</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">size_factors</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[</span><span class="s2">&quot;sum&quot;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">quick_rna_qc_se</span><span class="p">(</span><span class="n">sce</span><span class="p">,</span> <span class="n">subsets</span><span class="o">=</span><span class="p">{</span> <span class="s2">"mito"</span><span class="p">:</span> <span class="n">is_mito</span> <span class="p">})</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="p">[:,</span><span class="n">res</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[</span><span class="s2">"keep"</span><span class="p">]]</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">normalize_rna_counts_se</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">size_factors</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[</span><span class="s2">"sum"</span><span class="p">])</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">choose_rna_hvgs_se</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
-<span class="n">res</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">run_pca_se</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()[</span><span class="s2">&quot;hvg&quot;</span><span class="p">])</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">run_pca_se</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">get_row_data</span><span class="p">()[</span><span class="s2">"hvg"</span><span class="p">])</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">run_all_neighbor_steps_se</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
-<span class="n">markers</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">score_markers_se</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[</span><span class="s2">&quot;clusters&quot;</span><span class="p">])</span>
+<span class="n">markers</span> <span class="o">=</span> <span class="n">scranpy</span><span class="o">.</span><span class="n">score_markers_se</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()[</span><span class="s2">"clusters"</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>Check out <a class="reference internal" href="#src/scranpy/_se_analyze.py"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">analyze_se()</span></code> source code</span></a> for more details.</p>
@@ -604,7 +604,7 @@ A typical RNA analysis might be implemented as:</p>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2023, Jayaram Kancherla
+                Copyright &#169; 
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -647,7 +647,7 @@ A typical RNA analysis might be implemented as:</p>
       
     </aside>
   </div>
-</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=645b84c4"></script>
+</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=f3c070b0"></script>
     <script src="_static/doctools.js?v=888ff710"></script>
     <script src="_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

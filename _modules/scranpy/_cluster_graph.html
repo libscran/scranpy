@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.1.2 and Furo 2025.12.19 -->
-        <title>scranpy._cluster_graph - scranpy 0.3.1 documentation</title>
+        <title>scranpy._cluster_graph - scranpy 0.4.0.dev1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">scranpy 0.3.1 documentation</div></a>
+      <a href="../../index.html"><div class="brand">scranpy 0.4.0.dev1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">scranpy 0.3.1 documentation</span>
+  <span class="sidebar-brand-text">scranpy 0.4.0.dev1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -243,14 +243,14 @@
 
 <div class="viewcode-block" id="cluster_graph"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.cluster_graph">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">cluster_graph</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">,</span>
-    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;multilevel&quot;</span><span class="p">,</span> <span class="s2">&quot;leiden&quot;</span><span class="p">,</span> <span class="s2">&quot;walktrap&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;multilevel&quot;</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"multilevel"</span><span class="p">,</span> <span class="s2">"leiden"</span><span class="p">,</span> <span class="s2">"walktrap"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"multilevel"</span><span class="p">,</span>
     <span class="n">multilevel_resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
     <span class="n">leiden_resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
-    <span class="n">leiden_objective</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;modularity&quot;</span><span class="p">,</span> <span class="s2">&quot;cpm&quot;</span><span class="p">,</span> <span class="s2">&quot;er&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;modularity&quot;</span><span class="p">,</span>
+    <span class="n">leiden_objective</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"modularity"</span><span class="p">,</span> <span class="s2">"cpm"</span><span class="p">,</span> <span class="s2">"er"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"modularity"</span><span class="p">,</span>
     <span class="n">walktrap_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
     <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Identify clusters of cells using a variety of community detection methods from a graph where similar cells are connected.</span>
 
 <span class="sd">    Args:</span>
@@ -262,21 +262,21 @@
 <span class="sd">            Community detection algorithm to use.</span>
 
 <span class="sd">        multilevel_resolution:</span>
-<span class="sd">            Resolution of the clustering when ``method = &quot;multilevel&quot;``.</span>
+<span class="sd">            Resolution of the clustering when ``method = "multilevel"``.</span>
 <span class="sd">            Larger values result in finer clusters.</span>
 
 <span class="sd">        leiden_resolution:</span>
-<span class="sd">            Resolution of the clustering when ``method = &quot;leiden&quot;``.</span>
+<span class="sd">            Resolution of the clustering when ``method = "leiden"``.</span>
 <span class="sd">            Larger values result in finer clusters.</span>
 
 <span class="sd">        leiden_objective:</span>
-<span class="sd">            Objective function to use when ``method = &quot;leiden&quot;``.</span>
+<span class="sd">            Objective function to use when ``method = "leiden"``.</span>
 
 <span class="sd">        walktrap_steps:</span>
-<span class="sd">            Number of steps to use when ``method = &quot;walktrap&quot;``.</span>
+<span class="sd">            Number of steps to use when ``method = "walktrap"``.</span>
 
 <span class="sd">        seed:</span>
-<span class="sd">            Random seed to use for ``method = &quot;multilevel&quot;`` or ``&quot;leiden&quot;``.</span>
+<span class="sd">            Random seed to use for ``method = "multilevel"`` or ``"leiden"``.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.</span>
@@ -284,23 +284,23 @@
 <span class="sd">        - ``membership``: an integer NumPy array containing the cluster assignment for each vertex, i.e., cell.</span>
 <span class="sd">          All values are in [0, N) where N is the total number of clusters.</span>
 
-<span class="sd">        For ``method = &quot;multilevel&quot;``, the output also contains:</span>
+<span class="sd">        For ``method = "multilevel"``, the output also contains:</span>
 
 <span class="sd">        - ``levels``: a list containing the clustering at each level of the algorithm.</span>
 <span class="sd">          Each entry corresponds to one level and is an integer NumPy array that contains the cluster assignment for each cell at that level.</span>
 <span class="sd">        - ``modularity``: a double-precision NumPy array containing the modularity at each level.</span>
 <span class="sd">          This has length equal to that of ``levels``, and the largest value corresponds to the assignments reported in ``membership``.</span>
 
-<span class="sd">        For ``method = &quot;walktrap&quot;``, the output also contains:</span>
+<span class="sd">        For ``method = "walktrap"``, the output also contains:</span>
 
 <span class="sd">        - ``merges``: an integer NumPy matrix with two columns.</span>
 <span class="sd">          Each row  corresponds to a merge step and specifies the pair of cells or clusters that were merged at that step.</span>
 <span class="sd">        - ``modularity``: a double-precision NumPy array that contains the modularity score at each merge step.</span>
 
-<span class="sd">        For ``method = &quot;leiden&quot;``, the output also contains:</span>
+<span class="sd">        For ``method = "leiden"``, the output also contains:</span>
 
 <span class="sd">        - ``quality``: quality of the clustering.</span>
-<span class="sd">          This is the same as the modularity if ``leiden_objective = &quot;modularity&quot;``.</span>
+<span class="sd">          This is the same as the modularity if ``leiden_objective = "modularity"``.</span>
 
 <span class="sd">    References:</span>
 <span class="sd">        https://igraph.org/c/html/latest/igraph-Community.html, for the underlying implementation of each clustering method.</span>
@@ -314,25 +314,25 @@
 <span class="sd">        &gt;&gt;&gt; graph = scranpy.build_snn_graph(pcs)</span>
 <span class="sd">        &gt;&gt;&gt; clust = scranpy.cluster_graph(graph)</span>
 <span class="sd">        &gt;&gt;&gt; import biocutils</span>
-<span class="sd">        &gt;&gt;&gt; print(biocutils.table(clust[&quot;membership&quot;]))</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        &gt;&gt;&gt; print(biocutils.table(clust["membership"]))</span>
+<span class="sd">    """</span>
 
-    <span class="n">graph</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;vertices&quot;</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;edges&quot;</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">&quot;weights&quot;</span><span class="p">])</span>
+    <span class="n">graph</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"vertices"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"weights"</span><span class="p">])</span>
 
-    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;multilevel&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"multilevel"</span><span class="p">:</span>
         <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_multilevel</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">multilevel_resolution</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
-    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;leiden&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"leiden"</span><span class="p">:</span>
         <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_leiden</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">leiden_resolution</span><span class="p">,</span> <span class="n">leiden_objective</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
-    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;walktrap&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"walktrap"</span><span class="p">:</span>
         <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_walktrap</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">walktrap_steps</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;unsupported community detection method &#39;&quot;</span> <span class="o">+</span> <span class="n">method</span> <span class="o">+</span> <span class="s2">&quot;&#39;&quot;</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"unsupported community detection method '"</span> <span class="o">+</span> <span class="n">method</span> <span class="o">+</span> <span class="s2">"'"</span><span class="p">)</span></div>
 </pre></div>
         </article>
       </div>
@@ -345,7 +345,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2023, Jayaram Kancherla
+                Copyright &#169; 
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -365,7 +365,7 @@
       
     </aside>
   </div>
-</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=645b84c4"></script>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=f3c070b0"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

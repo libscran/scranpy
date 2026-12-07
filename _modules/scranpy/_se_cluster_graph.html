@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.1.2 and Furo 2025.12.19 -->
-        <title>scranpy._se_cluster_graph - scranpy 0.3.1 documentation</title>
+        <title>scranpy._se_cluster_graph - scranpy 0.4.0.dev1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">scranpy 0.3.1 documentation</div></a>
+      <a href="../../index.html"><div class="brand">scranpy 0.4.0.dev1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">scranpy 0.3.1 documentation</span>
+  <span class="sidebar-brand-text">scranpy 0.4.0.dev1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -245,15 +245,15 @@
     <span class="n">num_neighbors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
     <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">more_build_args</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{},</span>
-    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;multilevel&quot;</span><span class="p">,</span> <span class="s2">&quot;leiden&quot;</span><span class="p">,</span> <span class="s2">&quot;walktrap&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;multilevel&quot;</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"multilevel"</span><span class="p">,</span> <span class="s2">"leiden"</span><span class="p">,</span> <span class="s2">"walktrap"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"multilevel"</span><span class="p">,</span>
     <span class="n">resolution</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">more_cluster_args</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{},</span>
-    <span class="n">reddim_type</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;PCA&quot;</span><span class="p">,</span>
-    <span class="n">output_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;clusters&quot;</span><span class="p">,</span>
+    <span class="n">reddim_type</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"PCA"</span><span class="p">,</span>
+    <span class="n">output_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"clusters"</span><span class="p">,</span>
     <span class="n">meta_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">graph_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span> 
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">SingleCellExperiment</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Construct a shared-nearest neighbor (SNN) graph from an existing low-dimensional embedding,</span>
 <span class="sd">    and apply community detection algorithms to obtain clusters of cells.</span>
 <span class="sd">    This calls :py:func:`~scranpy.build_snn_graph` followed by :py:func:`~scranpy.cluster_graph`.</span>
@@ -304,11 +304,11 @@
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; import scranpy</span>
-<span class="sd">        &gt;&gt;&gt; sce = scranpy.get_test_rna_data_se(&quot;pca&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; sce = scranpy.get_test_rna_data_se("pca")</span>
 <span class="sd">        &gt;&gt;&gt; sce = scranpy.cluster_graph_se(sce)</span>
 <span class="sd">        &gt;&gt;&gt; import biocutils</span>
-<span class="sd">        &gt;&gt;&gt; print(biocutils.table(sce.get_column_data()[&quot;clusters&quot;]))</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        &gt;&gt;&gt; print(biocutils.table(sce.get_column_data()["clusters"]))</span>
+<span class="sd">    """</span>
 
     <span class="n">graph_out</span> <span class="o">=</span> <span class="n">build_snn_graph</span><span class="p">(</span>
         <span class="n">seutils</span><span class="o">.</span><span class="n">get_transposed_reddim</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">reddim_type</span><span class="p">),</span>
@@ -322,8 +322,8 @@
     <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
     <span class="n">more_cluster_args</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">more_cluster_args</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">resolution</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">more_cluster_args</span><span class="p">[</span><span class="s1">&#39;multilevel_resolution&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">resolution</span>
-        <span class="n">more_cluster_args</span><span class="p">[</span><span class="s1">&#39;leiden_resolution&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">resolution</span>
+        <span class="n">more_cluster_args</span><span class="p">[</span><span class="s1">'multilevel_resolution'</span><span class="p">]</span> <span class="o">=</span> <span class="n">resolution</span>
+        <span class="n">more_cluster_args</span><span class="p">[</span><span class="s1">'leiden_resolution'</span><span class="p">]</span> <span class="o">=</span> <span class="n">resolution</span>
 
     <span class="n">clust_out</span> <span class="o">=</span> <span class="n">cluster_graph</span><span class="p">(</span><span class="n">graph_out</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="o">**</span><span class="n">more_cluster_args</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_add_cluster_graph_results</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">clust_out</span><span class="p">,</span> <span class="n">output_name</span><span class="p">,</span> <span class="n">meta_name</span><span class="p">)</span></div>
@@ -338,13 +338,13 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_add_cluster_graph_results</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">SingleCellExperiment</span><span class="p">,</span> <span class="n">res</span><span class="p">:</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">,</span> <span class="n">output_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">meta_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">singlecellexperiment</span><span class="o">.</span><span class="n">SingleCellExperiment</span><span class="p">:</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">get_column_data</span><span class="p">()</span>
-    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="n">output_name</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">&quot;membership&quot;</span><span class="p">])</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="n">output_name</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"membership"</span><span class="p">])</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">set_column_data</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">meta_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
         <span class="n">meta</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">get_metadata</span><span class="p">())</span>
-        <span class="k">del</span> <span class="n">res</span><span class="p">[</span><span class="s2">&quot;membership&quot;</span><span class="p">]</span> <span class="c1"># already stored in the column data. </span>
+        <span class="k">del</span> <span class="n">res</span><span class="p">[</span><span class="s2">"membership"</span><span class="p">]</span> <span class="c1"># already stored in the column data. </span>
         <span class="n">meta</span><span class="p">[</span><span class="n">meta_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="n">meta</span><span class="p">)</span>
 
@@ -361,7 +361,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2023, Jayaram Kancherla
+                Copyright &#169; 
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -381,7 +381,7 @@
       
     </aside>
   </div>
-</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=645b84c4"></script>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=f3c070b0"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

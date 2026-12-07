@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.1.2 and Furo 2025.12.19 -->
-        <title>scranpy._cluster_kmeans - scranpy 0.3.1 documentation</title>
+        <title>scranpy._cluster_kmeans - scranpy 0.4.0.dev1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">scranpy 0.3.1 documentation</div></a>
+      <a href="../../index.html"><div class="brand">scranpy 0.4.0.dev1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">scranpy 0.3.1 documentation</span>
+  <span class="sidebar-brand-text">scranpy 0.4.0.dev1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -243,8 +243,8 @@
 <div class="viewcode-block" id="cluster_kmeans"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.cluster_kmeans">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">cluster_kmeans</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-    <span class="n">init_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;var-part&quot;</span><span class="p">,</span> <span class="s2">&quot;kmeans++&quot;</span><span class="p">,</span> <span class="s2">&quot;random&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;var-part&quot;</span><span class="p">,</span>
-    <span class="n">refine_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;hartigan-wong&quot;</span><span class="p">,</span> <span class="s2">&quot;lloyd&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;hartigan-wong&quot;</span><span class="p">,</span>
+    <span class="n">init_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"var-part"</span><span class="p">,</span> <span class="s2">"kmeans++"</span><span class="p">,</span> <span class="s2">"random"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"var-part"</span><span class="p">,</span>
+    <span class="n">refine_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"hartigan-wong"</span><span class="p">,</span> <span class="s2">"lloyd"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"hartigan-wong"</span><span class="p">,</span>
     <span class="n">var_part_optimize_partition</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">var_part_size_adjustment</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">lloyd_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
@@ -254,13 +254,14 @@
     <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5489</span><span class="p">,</span>
     <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Perform k-means clustering with a variety of different initialization and refinement algorithms.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        x: </span>
 <span class="sd">            Input data matrix where rows are dimensions and columns are observations (i.e., cells).</span>
-<span class="sd">        </span>
+<span class="sd">            This will be coerced into a column-major double-precision matrix, if it is not one already.</span>
+
 <span class="sd">        k: </span>
 <span class="sd">            Number of clusters.</span>
 
@@ -270,16 +271,16 @@
 
 <span class="sd">        refine_method:</span>
 <span class="sd">            Method to use to refine the cluster assignments and centroid coordinates.</span>
-<span class="sd">            Choices are Lloyd&#39;s algorithm (``lloyd``) or the Hartigan-Wong algorithm (``hartigan-wong``).</span>
+<span class="sd">            Choices are Lloyd's algorithm (``lloyd``) or the Hartigan-Wong algorithm (``hartigan-wong``).</span>
 
 <span class="sd">        var_part_optimize_partition:</span>
 <span class="sd">            Whether each partition boundary should be optimized to reduce the sum of squares in the child partitions.</span>
-<span class="sd">            Only used if ``init_method = &quot;var-part&quot;``.</span>
+<span class="sd">            Only used if ``init_method = "var-part"``.</span>
 
 <span class="sd">        var_part_size_adjustment:</span>
 <span class="sd">            Floating-point value between 0 and 1, specifying the adjustment to the cluster size when prioritizing the next cluster to partition.</span>
 <span class="sd">            Setting this to 0 will ignore the cluster size while setting this to 1 will generally favor larger clusters.</span>
-<span class="sd">            Only used if ``init_method = &quot;var-part&quot;``.</span>
+<span class="sd">            Only used if ``init_method = "var-part"``.</span>
 
 <span class="sd">        lloyd_iterations:</span>
 <span class="sd">            Maximmum number of iterations for the Lloyd algorithm.</span>
@@ -323,11 +324,11 @@
 <span class="sd">        &gt;&gt;&gt; import scranpy</span>
 <span class="sd">        &gt;&gt;&gt; clust = scranpy.cluster_kmeans(pcs, k=3)</span>
 <span class="sd">        &gt;&gt;&gt; import biocutils</span>
-<span class="sd">        &gt;&gt;&gt; print(biocutils.table(clust[&quot;clusters&quot;]))</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        &gt;&gt;&gt; print(biocutils.table(clust["clusters"]))</span>
+<span class="sd">    """</span>
 
     <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span>
-        <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">&quot;F&quot;</span><span class="p">),</span>
+        <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">),</span>
         <span class="n">k</span><span class="p">,</span>
         <span class="n">init_method</span><span class="p">,</span>
         <span class="n">refine_method</span><span class="p">,</span>
@@ -354,7 +355,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2023, Jayaram Kancherla
+                Copyright &#169; 
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -374,7 +375,7 @@
       
     </aside>
   </div>
-</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=645b84c4"></script>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=f3c070b0"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
