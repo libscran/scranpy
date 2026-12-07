@@ -12,14 +12,14 @@ jobs:
     strategy:
       matrix:
         os: ["ubuntu-latest", "macos-latest"]
-        python-version: ["oldest", "latest"]
+        python-version: ["oldest", "3.14"]
         build-type: [ 'default' ]
         include:
           - os: 'ubuntu-latest'
-            python-version: 'latest'
+            python-version: '3.14'
             build-type: 'no-gil'
           - os: 'macos-latest'
-            python-version: 'latest'
+            python-version: '3.14'
             build-type: 'no-gil'
 
     name: ${{ matrix.os}}, ${{ matrix.python-version }} Python, ${{ matrix.build-type }}
