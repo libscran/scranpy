@@ -5,7 +5,6 @@ on:
     branches:
       - master
 
-
 jobs:
   test:
     name: Build docs
@@ -17,6 +16,8 @@ jobs:
       - name: Find supported Python
         uses: BiocPy/find-supported-python@v1
         id: find-version
+        with:
+          which: '3.14'
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -30,15 +31,13 @@ jobs:
           path: installed
           key: installed-build-docs
 
-      - name: Install the package
-        run: python3 -m pip install .[extra]
-
-      - name: Install doc dependencies
+      - name: Install dependencies
         run: |
-            python -m pip install -r docs/requirements.txt
+            python3 -m pip install .[extra]
+            python3 -m pip install -r docs/requirements.txt
 
       - name: Build docs
-        run: python -m sphinx -b html docs docs/_build/html
+        run: python3 -m sphinx -b html docs docs/_build/html
 
       - name: Edit CSS
         run: |
