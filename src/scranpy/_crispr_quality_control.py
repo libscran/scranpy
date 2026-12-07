@@ -99,19 +99,21 @@ def suggest_crispr_qc_thresholds(
 
     if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
+        nblocks = len(blocklev)
     else:
-        blocklev = None
         blockind = None
+        nblocks = None
 
     max_value, = lib.suggest_crispr_qc_thresholds(
         (metrics["sum"], metrics["detected"], metrics["max_value"], metrics["max_index"]),
         blockind,
+        nblocks,
         num_mads
     )
 
     output = biocutils.NamedList()
 
-    if blockind is not None:
+    if block is not None:
         output["max_value"] = biocutils.NamedList(max_value, blocklev)
         output["block_ids"] = blocklev
     else:

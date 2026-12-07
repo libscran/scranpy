@@ -62,13 +62,16 @@ def center_size_factors(
     local_sf = numpy.array(size_factors, dtype=numpy.float64, copy=do_copy)
 
     if block is not None:
-        _, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
+        blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
+        nblocks = len(blocklev)
     else:
         blockind = None
+        nblocks = None
 
     lib.center_size_factors(
         local_sf, 
         blockind,
+        nblocks,
         mode == "lowest"
     )
 

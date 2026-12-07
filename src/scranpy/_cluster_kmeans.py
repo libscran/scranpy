@@ -26,7 +26,8 @@ def cluster_kmeans(
     Args:
         x: 
             Input data matrix where rows are dimensions and columns are observations (i.e., cells).
-        
+            This will be coerced into a column-major double-precision matrix, if it is not one already.
+
         k: 
             Number of clusters.
 

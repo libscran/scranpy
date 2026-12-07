@@ -103,8 +103,9 @@ def correct_mnn(
 
     builder, _ = knncolle.define_builder(nn_parameters)
     corrected = lib.correct_mnn(
-        x, 
+        numpy.array(x, copy=None, dtype=numpy.float64, order="F"), 
         blockind, 
+        len(blocklev),
         num_neighbors,
         num_steps,
         num_threads,

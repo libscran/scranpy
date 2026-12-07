@@ -195,13 +195,18 @@ def score_markers(
     glev, gind = biocutils.factorize(groups, sort_levels=True, fail_missing=True, dtype=numpy.uint32)
 
     if block is not None:
-        _, block = biocutils.factorize(block, fail_missing=True, dtype=numpy.uint32)
+        blocklev, blockind = biocutils.factorize(block, fail_missing=True, dtype=numpy.uint32)
+        nblocks = len(blocklev)
+    else:
+        blockind = None
+        nblocks = None
 
     args = [
         ptr.ptr,
         gind,
         len(glev),
-        block,
+        blockind,
+        nblocks,
         block_average_policy,
         block_weight_policy,
         variable_block_weight,
