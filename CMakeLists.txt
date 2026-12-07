@@ -64,14 +64,11 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(_lib_scranpy PRIVATE -Wall -Wpedantic -Wextra)
 endif()
 
-execute_process(
-    COMMAND ${Python_EXECUTABLE} scripts/install_igraph.py
-    OUTPUT_VARIABLE IGRAPH_INSTALL_DIR
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-)
-message(${IGRAPH_INSTALL_DIR})
-set(igraph_DIR ${IGRAPH_INSTALL_DIR})
-find_package(igraph CONFIG REQUIRED PATHS ${IGRAPH_INSTALL_DIR} NO_DEFAULT_PATH)
+set(IGRAPH_INSTALL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/installed")
+if(NOT EXISTS ${IGRAPH_INSTALL_DIR})
+    execute_process(COMMAND ${Python_EXECUTABLE} scripts/install_igraph.py ${IGRAPH_INSTALL_DIR})
+endif()
+find_package(igraph CONFIG REQUIRED PATHS ${IGRAPH_INSTALL_DIR} NO_DEFAULT_PATH NO_CMAKE_PATH)
 target_link_libraries(_lib_scranpy PRIVATE igraph::igraph)
 
 set_property(TARGET _lib_scranpy PROPERTY CXX_STANDARD 17)

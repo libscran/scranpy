@@ -1,12 +1,7 @@
 import os
 import subprocess
 
-def build_igraph():
-    install_dir_name = "installed"
-    install_dir = os.path.join(os.getcwd(), install_dir_name)
-    if os.path.exists(install_dir):
-        return install_dir
-
+def build_igraph(install_dir):
     version = "1.0.1"
     expected = "969f2d7d22f67e788d8638c9a8c96615f50d7819c08978b3ef4a787bb6daa96c"
     if not os.path.exists("extern"):
@@ -33,7 +28,7 @@ def build_igraph():
             tf.extractall("extern")
 
     build_dir = os.path.join("extern", "build-" + version)
-    os.mkdir(install_dir_name)
+    os.mkdir(install_dir)
 
     cmd = [
         "cmake",
@@ -63,8 +58,9 @@ def build_igraph():
 
     cmd = ['cmake', '--install', build_dir]
     subprocess.run(cmd, check=True)
-    return install_dir
+    return
 
 
 if __name__ == "__main__":
-    print(build_igraph())
+    import sys
+    build_igraph(sys.argv[1])
