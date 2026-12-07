@@ -2,8 +2,9 @@ name: Build documentation
 
 on:
   push:
-    tags:
-      - "*"
+    branches:
+      - master
+
 
 jobs:
   test:
@@ -11,40 +12,42 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - name: Find supported Python
+        uses: BiocPy/find-supported-python@v1
+        id: find-version
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: 3.14
+          python-version: ${{ steps.find-version.outputs.version }}
           cache: 'pip'
 
-      - name: Get latest CMake
-        uses: lukka/get-cmake@latest
-
       - name: Cache installed
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: installed
           key: installed-build-docs
 
-      - name: Set up igraph
+      - name: Install the package
+        run: python3 -m pip install .[extra]
+
+      - name: Install doc dependencies
         run: |
-          python -m pip install setuptools
-          python -c "import setup; print(setup.build_igraph(None));"
+            python -m pip install -r docs/requirements.txt
 
       - name: Build docs
-        run: |
-          export SCRANPY_INSTALLED_PATH=$(pwd)/installed
-          touch src/scranpy/_lib_scranpy.py
-          pip install tox
-          tox -e docs
+        run: python -m sphinx -b html docs docs/_build/html
 
       - name: Edit CSS
         run: |
           CSSPATH=./docs/_build/html/_static/styles/furo.css
           cat ${CSSPATH} | sed "s/ol,ul{\\([^}]*\\);padding-left:1\\.2rem}/ol,ul{\\1}/" > tmp.css
           mv tmp.css ${CSSPATH}
+
+      - name: Disable jekyll
+        run: touch ./docs/_build/html/.nojekyll
 
       - name: GH Pages Deployment
         uses: JamesIves/github-pages-deploy-action@v4

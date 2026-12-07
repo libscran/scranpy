@@ -5,8 +5,6 @@ import biocutils
 import numpy
 
 from . import _lib_scranpy as lib
-from ._utils_neighbors import _check_neighbor_results
-
 
 
 def build_snn_graph(
@@ -65,8 +63,7 @@ def build_snn_graph(
     """
 
     if isinstance(x, knncolle.FindKnnResults):
-        nnidx = x.index
-        _check_neighbor_results(nnidx, None)
+        nnidx = numpy.array(x.index, order="C", dtype=numpy.uint32, copy=None)
     else:
         if not isinstance(x, knncolle.Index):
             x = knncolle.build_index(nn_parameters, x.T)

@@ -101,9 +101,10 @@ def run_pca(
 
     if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
+        nblocks = len(blocklev)
     else:
-        blocklev = None
         blockind = None
+        nblocks = None
 
     if subset is not None:
         subset = numpy.array(subset, dtype=numpy.dtype("uint32"))
@@ -113,6 +114,7 @@ def run_pca(
         mat.ptr,
         number,
         blockind,
+        nblocks,
         block_weight_policy,
         variable_block_weight,
         components_from_residuals,
@@ -125,8 +127,6 @@ def run_pca(
         num_threads
     )
 
-    if not scale:
-        del output["scale"]
     if block is not None:
         output["block_ids"] = blocklev
 

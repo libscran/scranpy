@@ -5,13 +5,11 @@ import numpy
 import warnings
 
 from . import _lib_scranpy as lib
-from ._utils_neighbors import _check_neighbor_results
 
 
 def run_tsne(
     x: Union[numpy.ndarray, knncolle.FindKnnResults, knncolle.Index],
     perplexity: float = 30,
-    num_neighbors: Optional[int] = None,
     theta: float = 1,
     early_exaggeration_iterations: int = 250,
     exaggeration_factor: float = 12,
@@ -39,12 +37,6 @@ def run_tsne(
         perplexity:
             Perplexity to use in the t-SNE algorithm.
             Larger values cause the embedding to focus on global structure.
-
-        num_neighbors:
-            Number of neighbors in the nearest-neighbor graph.
-            Typically derived from ``perplexity`` using :py:func:`~tsne_perplexity_to_neighbors`.
-            If ``x`` is a :py:class:`~knncolle.find_knn.FindKnnResults` object and the number of neighbors is not equal to ``num_neighbors``, a warning is raised; 
-            this can be suppressed by setting ``num_neighbors = None``.
 
         theta:
              Approximation level for the Barnes-Hut calculation of repulsive forces.
@@ -114,19 +106,13 @@ def run_tsne(
         >>> print(tout[:5,:])
     """
 
-    if num_neighbors is None:
-        num_neighbors = tsne_perplexity_to_neighbors(perplexity)
-
     if isinstance(x, knncolle.FindKnnResults):
-        nnidx = x.index
-        nndist = x.distance
-        _check_neighbor_results(nnidx, nndist)
-        if num_neighbors is not None and nnidx.shape[1] != num_neighbors:
-            warnings.warn("number of columns in 'index' is not consistent with 'num_neighbors'")
-
+        nnidx = numpy.array(x.index, copy=None, dtype=numpy.uint32, order="C")
+        nndist = numpy.array(x.distance, copy=None, dtype=numpy.float64, order="C")
     else:
         if not isinstance(x, knncolle.Index):
             x = knncolle.build_index(nn_parameters, x.T)
+        num_neighbors = tsne_perplexity_to_neighbors(perplexity)
         x = knncolle.find_knn(x, num_neighbors=num_neighbors, num_threads=num_threads)
         nnidx = x.index
         nndist = x.distance

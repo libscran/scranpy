@@ -97,7 +97,7 @@ def summarize_effects(
         compute_quantiles = numpy.array(compute_quantiles, dtype=numpy.dtype("double"))
 
     results = lib.summarize_effects(
-        effects,
+        numpy.array(effects, copy=None, order="F", dtype=numpy.float64),
         compute_min,
         compute_mean,
         compute_median,

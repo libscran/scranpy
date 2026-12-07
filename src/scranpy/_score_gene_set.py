@@ -101,9 +101,10 @@ def score_gene_set(
 
     if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
+        nblocks = len(blocklev)
     else:
-        blocklev = None
         blockind = None
+        nblocks = None
 
     set = _sanitize_gene_set(set, mapping={}, row_names=row_names, nrow=x.shape[0], weights=None)
     x = delayedarray.DelayedArray(x)[set,:]
@@ -113,6 +114,7 @@ def score_gene_set(
         mat.ptr,
         rank,
         blockind,
+        nblocks,
         block_weight_policy,
         variable_block_weight,
         scale,

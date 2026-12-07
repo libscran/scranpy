@@ -139,9 +139,10 @@ def suggest_adt_qc_thresholds(
 
     if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
+        nblocks = len(blocklev)
     else:
-        blocklev = None
         blockind = None
+        nblocks = None
 
     submet = metrics["subset_sum"]
     detected, subset_sums = lib.suggest_adt_qc_thresholds(
@@ -151,13 +152,14 @@ def suggest_adt_qc_thresholds(
             [submet.get_column(y) for y in submet.get_column_names()]
         ),
         blockind,
+        nblocks, 
         min_detected_drop,
         num_mads
     )
 
     output = biocutils.NamedList()
 
-    if blockind is not None:
+    if block is not None:
         output["detected"] = biocutils.FloatList(detected, blocklev)
         for i, s in enumerate(subset_sums):
             subset_sums[i] = biocutils.FloatList(s, blocklev)

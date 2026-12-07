@@ -24,9 +24,6 @@ def test_run_tsne():
     assert (nnin == embed).all()
 
     res = knncolle.find_knn(idx, num_neighbors=30)
-    with pytest.warns(match="not consistent with 'num_neighbors'"):
+    with pytest.raises(match="unexpected number of neighbors"):
         scranpy.run_tsne(res)
-
-    with warnings.catch_warnings():
-        warnings.simplefilter("error")
-        scranpy.run_tsne(res, num_neighbors=30) # no warning should be emitted here.
+    scranpy.run_tsne(res, perplexity=10) # no error raised here.

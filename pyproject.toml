@@ -1,24 +1,50 @@
 [build-system]
-# AVOID CHANGING REQUIRES: IT WILL BE UPDATED BY PYSCAFFOLD!
-requires = ["setuptools>=46.1.0", "setuptools_scm[toml]>=5", "wheel", "numpy", "mattress>=0.4.1", "assorthead>=0.2.0", "pybind11", "knncolle>=0.3.0"]
-build-backend = "setuptools.build_meta"
+requires = ["scikit-build-core", "mattress==0.5.0.dev4", "assorthead==0.3.0.dev3", "pybind11", "knncolle==0.4.0.dev1"]
+build-backend = "scikit_build_core.build"
 
-[tool.setuptools_scm]
-# For smarter version schemes and other configuration options,
-# check out https://github.com/pypa/setuptools_scm
-version_scheme = "no-guess-dev"
+[project]
+name = "scranpy"
+version = "0.4.0.dev1"
+description = "Analyze multi-modal single-cell data!"
+authors = [
+    { name = "Aaron Lun", email = "infinite.monkeys.with.keyboards@gmail.com" },
+    { name = "Jayaram Kancherla", email = "jayaram.kancherla@gmail.com" }
+]
+license = "MIT"
+license-files = ["LICENSE.txt"]
+readme = "README.md"
+dependencies = [
+    "mattress==0.5.0.dev4",
+    "knncolle==0.4.0.dev1",
+    "numpy",
+    "biocutils",
+    "biocframe",
+    "delayedarray"
+]
 
-[tool.ruff]
-line-length = 120
-src = ["src"]
-exclude = ["tests", "*cpp*", "*dry*"]
-extend-ignore = ["F821"]
+[project.optional-dependencies]
+extra = [
+   "singlecellexperiment",
+   "summarizedexperiment",
+   "scrnaseq",
+   "orgdb",
+   "scipy"
+]
 
-[tool.ruff.pydocstyle]
-convention = "google"
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-cov"
+]
 
-[tool.ruff.per-file-ignores]
-"__init__.py" = ["E402", "F401"]
+[project.urls]
+Homepage = "https://github.com/libscran/scranpy"
+Documentation = "https://libscran.github.io/scranpy"
+Repository = "https://github.com/libscran/scranpy"
+Issues = "https://github.com/libscran/scranpy/issues"
 
-[tool.black]
-force-exclude = "__init__.py|dry|cpphelpers|cpp"
+[tool.coverage.run]
+branch = true
+
+[tool.scikit-build]
+build.verbose = true

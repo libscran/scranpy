@@ -137,9 +137,10 @@ def suggest_rna_qc_thresholds(
 
     if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
+        nblocks = len(blocklev)
     else:
-        blocklev = None
         blockind = None
+        nblocks = None
 
     submet = metrics["subset_proportion"]
     sums, detected, subset_proportions = lib.suggest_rna_qc_thresholds(
@@ -149,12 +150,13 @@ def suggest_rna_qc_thresholds(
             [submet.get_column(y) for y in submet.get_column_names()]
         ),
         blockind,
+        nblocks,
         num_mads
     )
 
     output = biocutils.NamedList()
 
-    if blockind is not None:
+    if block is not None:
         output["sum"] = biocutils.FloatList(sums, blocklev)
         output["detected"] = biocutils.FloatList(detected, blocklev)
         for i, s in enumerate(subset_proportions):

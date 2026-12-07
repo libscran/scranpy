@@ -111,17 +111,18 @@ def model_gene_variances(
         >>> print(res["statistics"])
     """
 
-    if block is None:
-        blocklev = [] 
-        blockind = None
-    else:
+    if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
+        nblocks = len(blocklev)
+    else:
+        blockind = None
+        nblocks = None 
 
     ptr = mattress.initialize(x)
     res = lib.model_gene_variances(
         ptr.ptr,
         blockind,
-        len(blocklev),
+        nblocks,
         block_average_policy,
         block_weight_policy,
         variable_block_weight,
@@ -138,7 +139,7 @@ def model_gene_variances(
 
     output = biocutils.NamedList([ biocframe.BiocFrame(res["statistics"]) ], [ "statistics" ])
 
-    if "per_block" in res:
+    if block is not None:
         pb = biocutils.NamedList()
         for b, binfo in enumerate(res["per_block"]):
             bdf = biocframe.BiocFrame({ "mean": binfo[0], "variance": binfo[1], "fitted": binfo[2], "residual": binfo[3] })

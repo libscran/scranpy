@@ -64,16 +64,23 @@ def scale_by_neighbors(
 
     builder, _ = knncolle.define_builder(nn_parameters)
 
-    if block is None:
-        blockind = None
+    if block is not None:
+        blocklev, blockind = biocutils.factorize(block, fail_missing=True, dtype=numpy.uint32)
+        nblocks = len(blocklev)
     else: 
-        _, blockind = biocutils.factorize(block, fail_missing=True, dtype=numpy.uint32)
+        blockind = None
+        nblocks = None 
+
+    embeddings = [] 
+    for y in x:
+        embeddings.append(numpy.array(y, copy=None, order="F", dtype=numpy.float64))
 
     scaling = lib.scale_by_neighbors(
-        x[0].shape[1],
-        x,
+        embeddings[0].shape[1],
+        embeddings,
         num_neighbors,
         blockind,
+        nblocks,
         block_weight_policy,
         variable_block_weight,
         num_threads,

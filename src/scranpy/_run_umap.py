@@ -4,7 +4,6 @@ import knncolle
 import numpy
 
 from . import _lib_scranpy as lib
-from ._utils_neighbors import _check_neighbor_results
 
 
 def run_umap(
@@ -166,9 +165,8 @@ def run_umap(
     """
 
     if isinstance(x, knncolle.FindKnnResults):
-        nnidx = x.index
-        nndist = x.distance
-        _check_neighbor_results(nnidx, nndist)
+        nnidx = numpy.array(x.index, order="C", copy=None, dtype=numpy.uint32)
+        nndist = numpy.array(x.distance, order="C", copy=None, dtype=numpy.float64)
     else:
         if not isinstance(x, knncolle.Index):
             x = knncolle.build_index(nn_parameters, x.T)

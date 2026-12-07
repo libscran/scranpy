@@ -3,7 +3,6 @@ from typing import Union
 import knncolle
 import numpy
 
-from ._utils_neighbors import _check_neighbor_results
 from . import _lib_scranpy as lib
 
 
@@ -56,9 +55,8 @@ def subsample_by_neighbors(
     """
 
     if isinstance(x, knncolle.FindKnnResults):
-        nnidx = x.index
-        nndist = x.distance
-        _check_neighbor_results(nnidx, nndist)
+        nnidx = numpy.array(x.index, copy=None, order="C", dtype=numpy.uint32)
+        nndist = numpy.array(x.distance, copy=None, order="C", dtype=numpy.float64)
     else:
         if not isinstance(x, knncolle.Index):
             x = knncolle.build_index(nn_parameters, x.T)

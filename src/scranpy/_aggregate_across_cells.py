@@ -64,7 +64,7 @@ def aggregate_across_cells(
     combind = combout["index"]
 
     mat = mattress.initialize(x)
-    outsum, outdet = lib.aggregate_across_cells(mat.ptr, combind, num_threads)
+    outsum, outdet = lib.aggregate_across_cells(mat.ptr, combind, len(comblev), num_threads)
 
     counts = numpy.zeros(comblev.shape[0], dtype=numpy.uint32)
     for i in combind:
