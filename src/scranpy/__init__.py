@@ -15,9 +15,9 @@ except PackageNotFoundError:  # pragma: no cover
 finally:
     del version, PackageNotFoundError
 
-from ._adt_quality_control import compute_adt_qc_metrics, suggest_adt_qc_thresholds, filter_adt_qc_metrics
-from ._rna_quality_control import compute_rna_qc_metrics, suggest_rna_qc_thresholds, filter_rna_qc_metrics
-from ._crispr_quality_control import compute_crispr_qc_metrics, suggest_crispr_qc_thresholds, filter_crispr_qc_metrics
+from ._adt_quality_control import compute_adt_qc_metrics, compute_adt_qc_metrics_defaults, suggest_adt_qc_thresholds, suggest_adt_qc_thresholds_defaults, filter_adt_qc_metrics
+from ._rna_quality_control import compute_rna_qc_metrics, compute_rna_qc_metrics_defaults, suggest_rna_qc_thresholds, suggest_rna_qc_thresholds_defaults, filter_rna_qc_metrics
+from ._crispr_quality_control import compute_crispr_qc_metrics, compute_crispr_qc_metrics_defaults, suggest_crispr_qc_thresholds, suggest_crispr_qc_thresholds_defaults, filter_crispr_qc_metrics
 from ._normalize_counts import normalize_counts
 from ._center_size_factors import center_size_factors
 from ._sanitize_size_factors import sanitize_size_factors
@@ -35,8 +35,8 @@ from ._cluster_kmeans import cluster_kmeans
 from ._run_all_neighbor_steps import run_all_neighbor_steps
 from ._score_markers import score_markers
 from ._summarize_effects import summarize_effects
-from ._aggregate_across_cells import aggregate_across_cells
-from ._aggregate_across_genes import aggregate_across_genes
+from ._aggregate_across_cells import aggregate_across_cells, aggregate_across_cells_defaults
+from ._aggregate_across_genes import aggregate_across_genes, aggregate_across_genes_defaults
 from ._combine_factors import combine_factors
 from ._correct_mnn import correct_mnn
 from ._subsample_by_neighbors import subsample_by_neighbors

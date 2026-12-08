@@ -9,7 +9,7 @@ from . import _lib_scranpy as lib
 from ._utils_qc import _check_block_names
 
 
-def compute_crispr_qc_metrics(x: Any, num_threads: int = 1) -> biocframe.BiocFrame:
+def compute_crispr_qc_metrics(x: Any, num_threads: Optional[int] = 1) -> biocframe.BiocFrame:
     """
     Compute quality control metrics from CRISPR count data.
 
@@ -20,6 +20,7 @@ def compute_crispr_qc_metrics(x: Any, num_threads: int = 1) -> biocframe.BiocFra
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value in :py:func:`~compute_crispr_qc_metrics_defaults` is used.
 
     Returns:
         A :py:class:`~biocframe.BiocFrame.BiocFrame` with number of rows equal to the number of cells (i.e., columns) in ``x``.
@@ -51,10 +52,23 @@ def compute_crispr_qc_metrics(x: Any, num_threads: int = 1) -> biocframe.BiocFra
     })
 
 
+def compute_crispr_qc_metrics_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~compute_crispr_qc_metrics`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.compute_crispr_qc_metrics_defaults()
+    """
+    return lib.compute_crispr_qc_metrics_defaults();
+
+
 def suggest_crispr_qc_thresholds(
     metrics: biocframe.BiocFrame,
     block: Optional[Sequence] = None,
-    num_mads: float = 3.0,
+    num_mads: Optional[float] = None,
+    max_value_num_mads: Optional[float] = None
 ) -> biocutils.NamedList:
     """
     Suggest filter thresholds for the CRISPR-derived QC metrics, typically generated from :py:func:`~compute_crispr_qc_metrics`.
@@ -71,6 +85,12 @@ def suggest_crispr_qc_thresholds(
 
         num_mads:
             Number of MADs from the median to define the threshold for outliers in each QC metric.
+            If provided, this is used to set the value of ``max_value_num_mads=``. 
+
+        max_value_num_mads:
+            Number of MADs from the median to define the threshold for outliers in the maximum counts per cell.
+            If ``None``, the default value from :py:func:`~suggest_crispr_qc_thresholds_defaults` is used;
+            unless ``num_mads=`` is provided, in which case it it set to that value.
 
     Returns:
         If ``block = None``, a :py:class:`~biocutils.NamedList.NamedList` is returned, containing the following entries.
@@ -97,6 +117,9 @@ def suggest_crispr_qc_thresholds(
         >>> print(filt)
     """
 
+    if num_mads is not None:
+        max_value_num_mads = num_mads
+
     if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
         nblocks = len(blocklev)
@@ -108,7 +131,7 @@ def suggest_crispr_qc_thresholds(
         (metrics["sum"], metrics["detected"], metrics["max_value"], metrics["max_index"]),
         blockind,
         nblocks,
-        num_mads
+        max_value_num_mads
     )
 
     output = biocutils.NamedList()
@@ -120,6 +143,18 @@ def suggest_crispr_qc_thresholds(
         output["max_value"] = max_value
 
     return output
+
+
+def suggest_crispr_qc_thresholds_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~suggest_crispr_qc_thresholds`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.suggest_crispr_qc_thresholds_defaults()
+    """
+    return lib.suggest_crispr_qc_thresholds_defaults();
 
 
 def filter_crispr_qc_metrics(

@@ -15,7 +15,7 @@
 #include "utils.h"
 #include "qc.h"
 
-pybind11::tuple compute_crispr_qc_metrics(std::uintptr_t x, int num_threads) {
+pybind11::tuple compute_crispr_qc_metrics(std::uintptr_t x, std::optional<int> num_threads) {
     const auto& mat = mattress::cast(x)->ptr;
     const auto nc = mat->ncol();
 
@@ -32,7 +32,7 @@ pybind11::tuple compute_crispr_qc_metrics(std::uintptr_t x, int num_threads) {
 
     // Running QC code.
     scran_qc::ComputeCrisprQcMetricsOptions opt;
-    opt.num_threads = num_threads;
+    set_optional(opt.num_threads, num_threads);
     scran_qc::compute_crispr_qc_metrics(*mat, buffers, opt);
 
     pybind11::tuple output(4);
@@ -40,6 +40,13 @@ pybind11::tuple compute_crispr_qc_metrics(std::uintptr_t x, int num_threads) {
     output[1] = std::move(detected);
     output[2] = std::move(max_value);
     output[3] = std::move(max_index);
+    return output;
+}
+
+pybind11::dict compute_crispr_qc_metrics_defaults() {
+    pybind11::dict output;
+    scran_qc::ComputeCrisprQcMetricsOptions opt;
+    output["num_threads"] = opt.num_threads; 
     return output;
 }
 
@@ -94,14 +101,14 @@ pybind11::tuple suggest_crispr_qc_thresholds(
     pybind11::tuple metrics,
     std::optional<pybind11::array> maybe_block,
     std::optional<Block> maybe_num_blocks,
-    double num_mads
+    std::optional<double> max_value_num_mads
 ) {
     ConvertedCrisprQcMetrics all_metrics(metrics);
     auto buffers = all_metrics.to_buffer();
     const auto ncells = all_metrics.size();
 
     scran_qc::ComputeCrisprQcFiltersOptions opt;
-    opt.max_value_num_mads = num_mads;
+    set_optional(opt.max_value_num_mads, max_value_num_mads);
 
     pybind11::tuple output(1);
 
@@ -125,6 +132,13 @@ pybind11::tuple suggest_crispr_qc_thresholds(
         output[0] = filt.get_max_value();
     }
 
+    return output;
+}
+
+pybind11::dict suggest_crispr_qc_thresholds_defaults() {
+    pybind11::dict output;
+    scran_qc::ComputeCrisprQcFiltersOptions opt;
+    output["max_value_num_mads"] = opt.max_value_num_mads;
     return output;
 }
 
@@ -169,6 +183,8 @@ pybind11::array filter_crispr_qc_metrics(
 
 void init_crispr_quality_control(pybind11::module& m) {
     m.def("compute_crispr_qc_metrics", &compute_crispr_qc_metrics);
+    m.def("compute_crispr_qc_metrics_defaults", &compute_crispr_qc_metrics_defaults);
     m.def("suggest_crispr_qc_thresholds", &suggest_crispr_qc_thresholds);
+    m.def("suggest_crispr_qc_thresholds_defaults", &suggest_crispr_qc_thresholds_defaults);
     m.def("filter_crispr_qc_metrics", &filter_crispr_qc_metrics);
 }

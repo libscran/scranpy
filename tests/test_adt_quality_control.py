@@ -32,15 +32,20 @@ def test_suggest_adt_qc_thresholds_basic():
     y = (numpy.random.rand(100, 1000) * 5).astype(numpy.uint32)
     sub = numpy.random.rand(y.shape[0]) <= 0.2
     qc = scranpy.compute_adt_qc_metrics(y, { "IgG": sub })
-    thresholds = scranpy.suggest_adt_qc_thresholds(qc, num_mads=1.5)
 
+    thresholds = scranpy.suggest_adt_qc_thresholds(qc)
     assert thresholds["detected"] < numpy.median(qc["detected"])
     assert thresholds["subset_sum"]["IgG"] > numpy.median(qc["subset_sum"]["IgG"])
     assert thresholds["subset_sum"].get_names().as_list() == [ "IgG" ]
 
+    # Use a non-default num_mads.
+    nd_thresholds = scranpy.suggest_adt_qc_thresholds(qc, num_mads=1.5)
+    assert nd_thresholds["detected"] > thresholds["detected"]
+    assert nd_thresholds["subset_sum"]["IgG"] < thresholds["subset_sum"]["IgG"]
+
     # Check the filter.
-    expected = numpy.logical_and(qc["detected"] >= thresholds["detected"], qc["subset_sum"][0] <= thresholds["subset_sum"][0])
-    observed = scranpy.filter_adt_qc_metrics(thresholds, qc)
+    expected = numpy.logical_and(qc["detected"] >= nd_thresholds["detected"], qc["subset_sum"][0] <= nd_thresholds["subset_sum"][0])
+    observed = scranpy.filter_adt_qc_metrics(nd_thresholds, qc)
     assert observed.dtype == numpy.dtype("bool")
     assert (expected == observed).all()
 

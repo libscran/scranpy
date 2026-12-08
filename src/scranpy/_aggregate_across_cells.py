@@ -12,7 +12,7 @@ from ._combine_factors import combine_factors
 def aggregate_across_cells(
     x: Any,
     factors: Union[dict, Sequence, biocutils.NamedList, biocframe.BiocFrame],
-    num_threads: int = 1
+    num_threads: Optional[int] =  None
 ) -> biocutils.NamedList:
     """
     Aggregate expression values across cells based on one or more grouping factors.
@@ -29,6 +29,7 @@ def aggregate_across_cells(
 
         num_threads:
             Number of threads to use for aggregation.
+            If ``None``, the default value in :py:func:`~aggregate_across_cells_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.named_list.NamedList` containing the following entries.
@@ -78,3 +79,15 @@ def aggregate_across_cells(
     output["index"] = combind
 
     return output
+
+
+def aggregate_across_cells_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default parameter values for :py:func:`~aggregate_across_cells`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.aggregate_across_cells_defaults()
+    """
+    return lib.aggregate_across_cells_defaults()

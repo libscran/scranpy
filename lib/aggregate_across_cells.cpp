@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include <cstdint>
 #include <cstddef>
+#include <optional>
 
 #include "pybind11/pybind11.h"
 #include "pybind11/numpy.h"
@@ -13,7 +14,7 @@
 
 typedef std::uint32_t Group;
 
-pybind11::tuple aggregate_across_cells(std::uintptr_t x, pybind11::array groups, Group num_groups, int num_threads) {
+pybind11::tuple aggregate_across_cells(std::uintptr_t x, pybind11::array groups, Group num_groups, std::optional<int> num_threads) {
     const auto& mat = mattress::cast(x)->ptr;
     const auto NC = mat->ncol();
     const auto NR = mat->nrow();
@@ -39,7 +40,7 @@ pybind11::tuple aggregate_across_cells(std::uintptr_t x, pybind11::array groups,
     }
 
     scran_aggregate::AggregateAcrossCellsOptions opt;
-    opt.num_threads = num_threads;
+    set_optional(opt.num_threads, num_threads);
     scran_aggregate::aggregate_across_cells(*mat, gptr, num_groups, buffers, opt);
 
     pybind11::tuple output(2);
@@ -48,6 +49,14 @@ pybind11::tuple aggregate_across_cells(std::uintptr_t x, pybind11::array groups,
     return output;
 }
 
+pybind11::dict aggregate_across_cells_defaults() {
+    pybind11::dict output;
+    scran_aggregate::AggregateAcrossCellsOptions opt;
+    output["num_threads"] = opt.num_threads;
+    return output;
+}
+
 void init_aggregate_across_cells(pybind11::module& m) {
     m.def("aggregate_across_cells", &aggregate_across_cells);
+    m.def("aggregate_across_cells_defaults", &aggregate_across_cells_defaults);
 }

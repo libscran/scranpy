@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <stdexcept>
 #include <cstdint>
+#include <optional>
 
 #include "pybind11/pybind11.h"
 #include "pybind11/numpy.h"
@@ -13,6 +14,13 @@
 
 template<typename Input_>
 using I = std::remove_reference_t<std::remove_cv_t<Input_> >;
+
+template<typename Option_, typename Value_>
+void set_optional(Option_& opt, const std::optional<Value_>& val) {
+    if (val.has_value()) {
+        opt = *val;
+    }
+}
 
 template<typename Output_, typename Size_, typename Pointer_>
 auto create_numpy_vector(Size_ size, Pointer_ ptr) {

@@ -29,17 +29,23 @@ def test_suggest_rna_qc_thresholds_simple():
     y = (numpy.random.rand(2000, 1000) * 5).astype(numpy.uint32)
     sub = numpy.random.rand(y.shape[0]) <= 0.2
     qc = scranpy.compute_rna_qc_metrics(y, { "mito": sub })
-    thresholds = scranpy.suggest_rna_qc_thresholds(qc, num_mads=1.5)
 
+    thresholds = scranpy.suggest_rna_qc_thresholds(qc)
     assert thresholds["sum"] < numpy.median(qc["sum"])
     assert thresholds["detected"] < numpy.median(qc["detected"])
     assert thresholds["subset_proportion"]["mito"] > numpy.median(qc["subset_proportion"]["mito"])
     assert thresholds["subset_proportion"].get_names().as_list() == [ "mito" ]
 
+    # Trying a non-default filter.
+    nd_thresholds = scranpy.suggest_rna_qc_thresholds(qc, num_mads = 1.5)
+    assert thresholds["sum"] < nd_thresholds["sum"]
+    assert thresholds["detected"] < nd_thresholds["detected"]
+    assert thresholds["subset_proportion"]["mito"] > nd_thresholds["subset_proportion"]["mito"]
+
     # Check the filter.
-    expected = numpy.logical_and(qc["sum"] >= thresholds["sum"], qc["detected"] >= thresholds["detected"])
-    expected = numpy.logical_and(expected, qc["subset_proportion"]["mito"] <= thresholds["subset_proportion"]["mito"])
-    observed = scranpy.filter_rna_qc_metrics(thresholds, qc)
+    expected = numpy.logical_and(qc["sum"] >= nd_thresholds["sum"], qc["detected"] >= nd_thresholds["detected"])
+    expected = numpy.logical_and(expected, qc["subset_proportion"]["mito"] <= nd_thresholds["subset_proportion"]["mito"])
+    observed = scranpy.filter_rna_qc_metrics(nd_thresholds, qc)
     assert (expected == observed).all()
 
     with pytest.raises(ValueError, match="cannot be supplied"):

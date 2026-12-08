@@ -13,7 +13,7 @@ def compute_adt_qc_metrics(
     x: Any,
     subsets: Union[dict, Sequence, biocutils.NamedList],
     row_names: Optional[Sequence] = None,
-    num_threads: int = 1
+    num_threads: Optional[int] = None
 ) -> biocframe.BiocFrame:
     """
     Compute quality control metrics from ADT count data.
@@ -46,6 +46,7 @@ def compute_adt_qc_metrics(
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value in :py:func:`~compute_adt_qc_metrics_defaults` is used.
 
     Returns:
         A :py:class:`~biocframe.BiocFrame.BiocFrame` with number of rows equal to the number of cells (i.e., columns) in ``x``.
@@ -82,11 +83,26 @@ def compute_adt_qc_metrics(
     })
 
 
+def compute_adt_qc_metrics_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~compute_adt_qc_metrics`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.compute_adt_qc_metrics_defaults()
+    """
+    return lib.compute_adt_qc_metrics_defaults();
+
+
 def suggest_adt_qc_thresholds(
     metrics: biocframe.BiocFrame,
     block: Optional[Sequence] = None,
-    min_detected_drop: float = 0.1,
-    num_mads: float = 3.0,
+    detected_min_drop: Optional[float] = None,
+    min_detected_drop: Optional[float] = None,
+    num_mads: Optional[float] = None,
+    detected_num_mads: Optional[float] = None,
+    subset_sum_num_mads: Optional[float] = None
 ) -> biocutils.NamedList:
     """
     Suggest filter thresholds for the ADT-derived QC metrics from :py:func:`~compute_adt_qc_metrics`.
@@ -101,12 +117,27 @@ def suggest_adt_qc_thresholds(
             If supplied, a separate threshold is computed from the cells in each block.
             Alternatively ``None``, if all cells are from the same block.
 
-        min_detected_drop:
+        detected_min_drop:
             Minimum proportional drop in the number of detected ADTs to consider a cell to be of low quality.
             This avoids overly aggressive filtering when the MAD is zero.
+            If ``None``, the default value from :py:func:`~suggest_adt_qc_thresholds_defaults` is used.
+
+        min_detected_drop:
+            Deprecated, use ``detected_min_drop=`` instead.
 
         num_mads:
             Number of MADs from the median to define the threshold for outliers in each QC metric.
+            If provided, this is used to set the values of ``detected_num_mads=`` and ``subset_sum_num_mads=``.
+
+        detected_num_mads:
+            Number of MADs from the median to define the threshold for outliers in the subset sums.
+            If ``None``, the default value from :py:func:`~suggest_adt_qc_thresholds_defaults` is used;
+            unless ``num_mads=`` is provided, in which case it it set to that value.
+
+        subset_sum_num_mads:
+            Number of MADs from the median to define the threshold for outliers in the subset sums.
+            If ``None``, the default value from :py:func:`~suggest_adt_qc_thresholds_defaults` is used;
+            unless ``num_mads=`` is provided, in which case it it set to that value.
 
     Returns:
         If ``block = None``, a :py:class:`~biocutils.NamedList.NamedList` is returned, containing the following entries.
@@ -137,6 +168,14 @@ def suggest_adt_qc_thresholds(
         >>> print(filt)
     """
 
+    if num_mads is not None:
+        detected_num_mads = num_mads
+        subset_sum_num_mads = num_mads
+    if min_detected_drop is not None:
+        import warnings
+        warnings.warn("use 'detected_min_drop=' instead", category=FutureWarning)
+        detected_min_drop = min_detected_drop
+
     if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
         nblocks = len(blocklev)
@@ -153,8 +192,9 @@ def suggest_adt_qc_thresholds(
         ),
         blockind,
         nblocks, 
-        min_detected_drop,
-        num_mads
+        detected_min_drop,
+        detected_num_mads,
+        subset_sum_num_mads
     )
 
     output = biocutils.NamedList()
@@ -170,6 +210,18 @@ def suggest_adt_qc_thresholds(
         output["subset_sum"] = biocutils.FloatList(subset_sums, submet.get_column_names())
 
     return output
+
+
+def suggest_adt_qc_thresholds_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~suggest_adt_qc_thresholds`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.suggest_adt_qc_thresholds_defaults()
+    """
+    return lib.suggest_adt_qc_thresholds_defaults();
 
 
 def filter_adt_qc_metrics(
