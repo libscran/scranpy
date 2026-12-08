@@ -23,6 +23,10 @@ def test_cluster_graph_multilevel():
     assert (uclust["membership"] >= 0).all()
     assert (uclust["membership"] < 1000).all()
 
+    # Works with a different seed
+    sclust = scranpy.cluster_graph(g, method="multilevel", seed=99)
+    assert (sclust["membership"] == scranpy.cluster_graph(g, method="multilevel", multilevel_seed=99)["membership"]).all()
+
 
 def test_cluster_graph_leiden():
     data = numpy.random.randn(10, 1000)
@@ -38,6 +42,10 @@ def test_cluster_graph_leiden():
     uclust = scranpy.cluster_graph(ug, leiden_objective="cpm", method="leiden")
     assert (uclust["membership"] >= 0).all()
     assert (uclust["membership"] < 1000).all()
+
+    # Works with a different seed
+    sclust = scranpy.cluster_graph(g, method="leiden", seed=99)
+    assert (sclust["membership"] == scranpy.cluster_graph(g, method="leiden", leiden_seed=99)["membership"]).all()
 
 
 def test_cluster_graph_walktrap():

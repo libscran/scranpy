@@ -6,7 +6,7 @@ import pytest
 def test_correct_mnn_simple():
     numpy.random.seed(696969)
     x = numpy.asfortranarray(numpy.random.randn(10, 1000))
-    block = ["A"] * 500 + ["B"] * 300 + ["C"] * 200
+    block = ["A"] * 200 + ["B"] * 300 + ["C"] * 500
     x[:,[i == "B" for i in block]] += 3
     x[:,[i == "C" for i in block]] += 5
 
@@ -24,3 +24,7 @@ def test_correct_mnn_simple():
     Cmeans = res["corrected"][:,[i == "C" for i in block]].mean()
     assert abs(Bmeans - Ameans) < 0.5
     assert abs(Cmeans - Bmeans) < 0.5
+
+    # Trying some other options.
+    res2 = scranpy.correct_mnn(x, block, merge_policy = "input")
+    assert not (res["corrected"] == res2["corrected"]).all()

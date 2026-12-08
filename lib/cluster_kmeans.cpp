@@ -18,14 +18,15 @@ pybind11::dict cluster_kmeans(
     KmeansCluster num_clusters,
     std::string init_method,
     std::string refine_method,
-    bool var_part_optimize_partition,
-    double var_part_size_adjustment,
-    int lloyd_iterations,
-    int hartigan_wong_iterations,
-    int hartigan_wong_quick_transfer_iterations,
-    bool hartigan_wong_quit_quick_transfer_failure,
-    int seed,
-    int nthreads
+    std::optional<int> random_seed,
+    std::optional<int> kmeanspp_seed,
+    std::optional<bool> var_part_optimize_partition,
+    std::optional<double> var_part_size_adjustment,
+    std::optional<int> lloyd_iterations,
+    std::optional<int> hartigan_wong_iterations,
+    std::optional<int> hartigan_wong_quick_transfer_iterations,
+    std::optional<bool> hartigan_wong_quit_quick_transfer_failure,
+    std::optional<int> nthreads
 ) {
     const auto dinfo = check_column_major_matrix<double>(data);
     const auto ndims = sanisizer::cast<std::size_t>(dinfo.nrow);
@@ -39,17 +40,17 @@ pybind11::dict cluster_kmeans(
     std::unique_ptr<kmeans::Initialize<KmeansIndex, double, KmeansCluster, double> > iptr;
     if (init_method == "random") {
         auto ptr = new kmeans::InitializeRandom<KmeansIndex, double, KmeansCluster, double>;
-        ptr->get_options().seed = seed;
+        set_optional(ptr->get_options().seed, random_seed);
         iptr.reset(ptr);
     } else if (init_method == "kmeans++") {
         auto ptr = new kmeans::InitializeKmeanspp<KmeansIndex, double, KmeansCluster, double>;
-        ptr->get_options().num_threads = nthreads;
-        ptr->get_options().seed = seed;
+        set_optional(ptr->get_options().seed, kmeanspp_seed);
+        set_optional(ptr->get_options().num_threads, nthreads);
         iptr.reset(ptr);;
     } else if (init_method == "var-part") {
         auto ptr = new kmeans::InitializeVariancePartition<KmeansIndex, double, KmeansCluster, double>;
-        ptr->get_options().optimize_partition = var_part_optimize_partition;
-        ptr->get_options().size_adjustment = var_part_size_adjustment;
+        set_optional(ptr->get_options().optimize_partition, var_part_optimize_partition);
+        set_optional(ptr->get_options().size_adjustment, var_part_size_adjustment);
         iptr.reset(ptr);
     } else {
         throw std::runtime_error("unknown init_method '" + init_method + "'");
@@ -58,15 +59,15 @@ pybind11::dict cluster_kmeans(
     std::unique_ptr<kmeans::Refine<KmeansIndex, double, KmeansCluster, double> > rptr;
     if (refine_method == "lloyd") {
         auto ptr = new kmeans::RefineLloyd<KmeansIndex, double, KmeansCluster, double>;
-        ptr->get_options().max_iterations = lloyd_iterations;
-        ptr->get_options().num_threads = nthreads;
+        set_optional(ptr->get_options().max_iterations, lloyd_iterations);
+        set_optional(ptr->get_options().num_threads, nthreads);
         rptr.reset(ptr);
     } else if (refine_method == "hartigan-wong") {
         auto ptr = new kmeans::RefineHartiganWong<KmeansIndex, double, KmeansCluster, double>;
-        ptr->get_options().max_iterations = hartigan_wong_iterations;
-        ptr->get_options().max_quick_transfer_iterations = hartigan_wong_quick_transfer_iterations;
-        ptr->get_options().quit_on_quick_transfer_convergence_failure = hartigan_wong_quit_quick_transfer_failure;
-        ptr->get_options().num_threads = nthreads;
+        set_optional(ptr->get_options().max_iterations, hartigan_wong_iterations);
+        set_optional(ptr->get_options().max_quick_transfer_iterations, hartigan_wong_quick_transfer_iterations);
+        set_optional(ptr->get_options().quit_on_quick_transfer_convergence_failure, hartigan_wong_quit_quick_transfer_failure);
+        set_optional(ptr->get_options().num_threads, nthreads);
         rptr.reset(ptr);
     }
 
@@ -99,6 +100,42 @@ pybind11::dict cluster_kmeans(
     return output;
 }
 
+pybind11::dict cluster_kmeans_defaults() {
+    pybind11::dict output;
+
+    {
+        kmeans::InitializeRandomOptions opt;
+        output["random_seed"] = opt.seed;
+    }
+
+    {
+        kmeans::InitializeKmeansppOptions opt;
+        output["num_threads"] = opt.num_threads; // just use this value as the representative, it should be 1 for everything anyway.
+        output["kmeanspp_seed"] = opt.seed;
+    }
+
+    {
+        kmeans::InitializeVariancePartitionOptions opt;
+        output["var_part_optimize_partition"] = opt.optimize_partition;
+        output["var_part_size_adjustment"] = opt.size_adjustment;
+    }
+
+    {
+        kmeans::RefineLloydOptions opt;
+        output["lloyd_iterations"] = opt.max_iterations;
+    }
+
+    {
+        kmeans::RefineHartiganWongOptions opt;
+        output["hartigan_wong_iterations"] = opt.max_iterations;
+        output["hartigan_wong_quick_transfer_iterations"] = opt.max_quick_transfer_iterations;
+        output["hartigan_wong_quit_quick_transfer_failure"] = opt.quit_on_quick_transfer_convergence_failure;
+    }
+
+    return output;
+}
+
 void init_cluster_kmeans(pybind11::module& m) {
     m.def("cluster_kmeans", &cluster_kmeans);
+    m.def("cluster_kmeans_defaults", &cluster_kmeans_defaults);
 }

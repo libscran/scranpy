@@ -11,14 +11,17 @@ def cluster_kmeans(
     k: int,
     init_method: Literal["var-part", "kmeans++", "random"] = "var-part",
     refine_method: Literal["hartigan-wong", "lloyd"] = "hartigan-wong",
-    var_part_optimize_partition: bool = True,
-    var_part_size_adjustment: float = 1,
-    lloyd_iterations: int = 100,
-    hartigan_wong_iterations: int = 10,
-    hartigan_wong_quick_transfer_iterations: int = 50,
-    hartigan_wong_quit_quick_transfer_failure: bool = False,
-    seed: int = 5489,
-    num_threads: int = 1
+    warn: bool = True,
+    seed: Optional[int] = None,
+    random_seed: Optional[int] = None,
+    kmeanspp_seed: Optional[int] = None,
+    var_part_optimize_partition: Optional[bool] = None,
+    var_part_size_adjustment: Optional[float] = None,
+    lloyd_iterations: Optional[int] = None,
+    hartigan_wong_iterations: Optional[int] = None,
+    hartigan_wong_quick_transfer_iterations: Optional[int] = None,
+    hartigan_wong_quit_quick_transfer_failure: Optional[bool] = None,
+    num_threads: Optional[int] = None
 ) -> biocutils.NamedList:
     """
     Perform k-means clustering with a variety of different initialization and refinement algorithms.
@@ -33,38 +36,71 @@ def cluster_kmeans(
 
         init_method:
             Initialization method for defining the initial centroid coordinates.
-            Choices are variance partitioning (``var-part``), kmeans++ (``kmeans++``) or random initialization (``random``).
+            Choices are variance partitioning (``"var-part"``), kmeans++ (``"kmeans++"``) or random initialization (``"random"``).
 
         refine_method:
             Method to use to refine the cluster assignments and centroid coordinates.
-            Choices are Lloyd's algorithm (``lloyd``) or the Hartigan-Wong algorithm (``hartigan-wong``).
+            Choices are Lloyd's algorithm (``"lloyd"``) or the Hartigan-Wong algorithm (``"hartigan-wong"``).
+
+        warn:
+            Whether a warning should be emitted if the k-means algorithm failed to converge.
+
+        seed:
+            Seed to use for random or kmeans++ initialization.
+            If provided, this is used to set ``random_seed`` and ``kmeanspp_seed``.
+
+        random_seed:
+            Seed to use for random initialization.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
+
+            Only used if ``init_method = "random"``.
+
+        kmeanspp_seed:
+            Seed to use for kmeans++ initialization.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
+
+            Only used if ``init_method = "kmeans++"``.
 
         var_part_optimize_partition:
             Whether each partition boundary should be optimized to reduce the sum of squares in the child partitions.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
+
             Only used if ``init_method = "var-part"``.
 
         var_part_size_adjustment:
             Floating-point value between 0 and 1, specifying the adjustment to the cluster size when prioritizing the next cluster to partition.
             Setting this to 0 will ignore the cluster size while setting this to 1 will generally favor larger clusters.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
+
             Only used if ``init_method = "var-part"``.
 
         lloyd_iterations:
-            Maximmum number of iterations for the Lloyd algorithm.
+            Maximum number of iterations for the Lloyd algorithm.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
+
+            Only used if ``refine_method = "lloyd"``.
 
         hartigan_wong_iterations:
-            Maximmum number of iterations for the Hartigan-Wong algorithm.
+            Maximum number of iterations for the Hartigan-Wong algorithm.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
+
+            Only used if ``refine_method = "hartigan-wong"``.
 
         hartigan_wong_quick_transfer_iterations:
-            Maximmum number of quick transfer iterations for the Hartigan-Wong algorithm.
+            Maximum number of quick transfer iterations for the Hartigan-Wong algorithm.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
+
+            Only used if ``refine_method = "hartigan-wong"``.
 
         hartigan_wong_quit_quick_transfer_failure
             Whether to quit the Hartigan-Wong algorithm upon convergence failure during quick transfer iterations.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
 
-        seed:
-            Seed to use for random or kmeans++ initialization.
+            Only used if ``refine_method = "hartigan-wong"``.
 
-        num.threads:
+        num_threads:
             Number of threads to use.
+            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.
@@ -82,7 +118,7 @@ def cluster_kmeans(
             A value of 4 indicates convergence failure in the quick transfer iterations when ``hartigan_wong_quit_quick_transfer_failure = True``.
 
     References:
-        https://ltla.github.io/CppKmeans, which describes the various initialization and refinement algorithms in more detail.
+        https://libscran.github.io/kmeans, which describes the various initialization and refinement algorithms in more detail.
 
     Examples:
         >>> import numpy
@@ -93,19 +129,40 @@ def cluster_kmeans(
         >>> print(biocutils.table(clust["clusters"]))
     """
 
+    if seed is not None:
+        random_seed = seed
+        kmeanspp_seed = seed
+
     out = lib.cluster_kmeans(
         numpy.array(x, copy=None, dtype=numpy.float64, order="F"),
         k,
         init_method,
         refine_method,
+        random_seed,
+        kmeanspp_seed,
         var_part_optimize_partition,
         var_part_size_adjustment,
         lloyd_iterations,
         hartigan_wong_iterations,
         hartigan_wong_quick_transfer_iterations,
         hartigan_wong_quit_quick_transfer_failure,
-        seed, 
         num_threads
     )
 
+    if out["status"] != 0 and warn:
+        import warnings
+        warnings.warn("convergence failure for k-means")
+
     return biocutils.NamedList.from_dict(out)
+
+
+def cluster_kmeans_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~cluster_kmeans`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.cluster_kmeans_defaults()
+    """
+    return lib.cluster_kmeans_defaults()

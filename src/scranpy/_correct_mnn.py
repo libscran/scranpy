@@ -10,17 +10,11 @@ from . import _lib_scranpy as lib
 def correct_mnn(
     x: numpy.ndarray,
     block: Sequence,
-    num_neighbors: int = 15,
-    num_steps: int = 1,
-    merge_policy: Literal["rss", "size", "variance", "input"] = "rss",
-    num_mads: Optional[int] = None,
-    robust_iterations: Optional[int] = None,
-    robust_trim: Optional[float] = None,
-    mass_cap: Optional[int] = None,
-    order: Optional[Sequence] = None,
-    reference_policy: Optional[str] = None,
+    num_neighbors: Optional[int] = None,
+    num_steps: Optional[int] = None,
+    merge_policy: Optional[str] = None,
     nn_parameters: knncolle.Parameters = knncolle.AnnoyParameters(),
-    num_threads: int = 1
+    num_threads: Optional[int] = None 
 ) -> biocutils.NamedList:
     """
     Perform mutual nearest neighbor (MNN) correction to remove batch effects from a matrix of low-dimensional embeddings.
@@ -54,25 +48,6 @@ def correct_mnn(
             - ``rss`` merges batches in order of increasing residual sum of squares (RSS).
               This is effectively a compromise between ``variance`` and ``size``.
 
-        num_mads:
-            Deprecated and ignored.
-
-        robust_iterations:
-            Deprecated and ignored.
-
-        robust_trim:
-            Deprecated and ignored.
-
-        mass_cap:
-            Deprecated and ignored.
-
-        order:
-            Deprecated and ignored.
-            Now the merge order is always determinted automatically.
-
-        reference_policy:
-            Deprecated, see ``merge_policy`` instead.
-
         nn_parameters:
             The nearest-neighbor algorithm to use.
 
@@ -98,9 +73,6 @@ def correct_mnn(
 
     blocklev, blockind = biocutils.factorize(block, fail_missing=True, dtype=numpy.uint32)
 
-    if reference_policy is not None:
-        merge_policy = reference_policy
-
     builder, _ = knncolle.define_builder(nn_parameters)
     corrected = lib.correct_mnn(
         numpy.array(x, copy=None, dtype=numpy.float64, order="F"), 
@@ -114,3 +86,15 @@ def correct_mnn(
     )
 
     return biocutils.NamedList([corrected["corrected"]], ["corrected"])
+
+
+def correct_mnn_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~correct_mnn`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.correct_mnn_defaults()
+    """
+    return lib.correct_mnn_defaults()

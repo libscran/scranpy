@@ -31,8 +31,8 @@ def center_size_factors(
 
         mode: 
             How to scale size factors across blocks.
-            This should be either ``lowest``, which will scale all size factors by the lowest per-block average;
-            or ``per-block``, which will center the size factors in each block separately.
+            This should be either ``"lowest"``, which will scale all size factors by the lowest per-block average;
+            or ``"per-block"``, which will center the size factors in each block separately.
             If ``None``, the default value in :py:func:`~center_size_factors_defaults` is used.
 
             Only used if ``block`` is provided.

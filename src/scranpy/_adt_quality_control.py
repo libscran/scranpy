@@ -127,17 +127,17 @@ def suggest_adt_qc_thresholds(
 
         num_mads:
             Number of MADs from the median to define the threshold for outliers in each QC metric.
-            If provided, this is used to set the values of ``detected_num_mads=`` and ``subset_sum_num_mads=``.
+            If provided, this is used to set the values of ``detected_num_mads`` and ``subset_sum_num_mads``.
 
         detected_num_mads:
             Number of MADs from the median to define the threshold for outliers in the subset sums.
             If ``None``, the default value from :py:func:`~suggest_adt_qc_thresholds_defaults` is used;
-            unless ``num_mads=`` is provided, in which case it it set to that value.
+            unless ``num_mads`` is provided, in which case it is set to that value.
 
         subset_sum_num_mads:
             Number of MADs from the median to define the threshold for outliers in the subset sums.
             If ``None``, the default value from :py:func:`~suggest_adt_qc_thresholds_defaults` is used;
-            unless ``num_mads=`` is provided, in which case it it set to that value.
+            unless ``num_mads`` is provided, in which case it is set to that value.
 
     Returns:
         If ``block = None``, a :py:class:`~biocutils.NamedList.NamedList` is returned, containing the following entries.

@@ -70,13 +70,13 @@ static const igraph_vector_t* get_weight_ptr(const std::optional<igraph_vector_t
     }
 }
 
-pybind11::dict cluster_multilevel(pybind11::tuple graph, double resolution, int seed) {
+pybind11::dict cluster_multilevel(pybind11::tuple graph, std::optional<double> resolution, std::optional<int> seed) {
     raiigraph::initialize();
     auto gpair = formulate_graph(graph);
 
     scran_graph_cluster::ClusterMultilevelOptions opt;
-    opt.resolution = resolution;
-    opt.seed = seed;
+    set_optional(opt.resolution, resolution);
+    set_optional(opt.seed, seed);
     scran_graph_cluster::ClusterMultilevelResults res;
     scran_graph_cluster::cluster_multilevel(gpair.first.get(), get_weight_ptr(gpair.second), opt, res);
 
@@ -97,23 +97,25 @@ pybind11::dict cluster_multilevel(pybind11::tuple graph, double resolution, int 
     return output;
 }
 
-pybind11::dict cluster_leiden(pybind11::tuple graph, double resolution, std::string objective, int seed) {
+pybind11::dict cluster_leiden(pybind11::tuple graph, std::optional<double> resolution, std::optional<std::string> objective, std::optional<int> seed) {
     raiigraph::initialize();
     auto gpair = formulate_graph(graph);
 
     scran_graph_cluster::ClusterLeidenOptions opt;
-    opt.resolution = resolution;
-    opt.seed = seed;
+    set_optional(opt.resolution, resolution);
+    set_optional(opt.seed, seed);
     opt.report_quality = true;
 
-    if (objective == "modularity") {
-        opt.objective = IGRAPH_LEIDEN_OBJECTIVE_MODULARITY;
-    } else if (objective == "cpm") {
-        opt.objective = IGRAPH_LEIDEN_OBJECTIVE_CPM;
-    } else if (objective == "er") {
-        opt.objective = IGRAPH_LEIDEN_OBJECTIVE_ER;
-    } else {
-        throw std::runtime_error("unknown Leiden objective '" + objective + "'");
+    if (objective.has_value()) {
+        if (*objective == "modularity") {
+            opt.objective = IGRAPH_LEIDEN_OBJECTIVE_MODULARITY;
+        } else if (*objective == "cpm") {
+            opt.objective = IGRAPH_LEIDEN_OBJECTIVE_CPM;
+        } else if (*objective == "er") {
+            opt.objective = IGRAPH_LEIDEN_OBJECTIVE_ER;
+        } else {
+            throw std::runtime_error("unknown Leiden objective '" + *objective + "'");
+        }
     }
 
     scran_graph_cluster::ClusterLeidenResults res;
@@ -126,12 +128,12 @@ pybind11::dict cluster_leiden(pybind11::tuple graph, double resolution, std::str
     return output;
 }
 
-pybind11::dict cluster_walktrap(pybind11::tuple graph, int steps) {
+pybind11::dict cluster_walktrap(pybind11::tuple graph, std::optional<int> steps) {
     raiigraph::initialize();
     auto gpair = formulate_graph(graph);
 
     scran_graph_cluster::ClusterWalktrapOptions opt;
-    opt.steps = steps;
+    set_optional(opt.steps, steps);
     scran_graph_cluster::ClusterWalktrapResults res;
     scran_graph_cluster::cluster_walktrap(gpair.first.get(), get_weight_ptr(gpair.second), opt, res);
 
@@ -151,8 +153,28 @@ pybind11::dict cluster_walktrap(pybind11::tuple graph, int steps) {
     return output;
 }
 
+pybind11::dict cluster_graph_defaults() {
+    pybind11::dict output;
+    {
+        scran_graph_cluster::ClusterMultilevelOptions opt;
+        output["multilevel_resolution"] = opt.resolution;
+        output["multilevel_seed"] = opt.seed; 
+    }
+    {
+        scran_graph_cluster::ClusterLeidenOptions opt;
+        output["leiden_resolution"] = opt.resolution;
+        output["leiden_seed"] = opt.seed; 
+    }
+    {
+        scran_graph_cluster::ClusterWalktrapOptions opt;
+        output["walktrap_steps"] = opt.steps; 
+    }
+    return output;
+}
+
 void init_cluster_graph(pybind11::module& m) {
     m.def("cluster_multilevel", &cluster_multilevel);
     m.def("cluster_leiden", &cluster_leiden);
     m.def("cluster_walktrap", &cluster_walktrap);
+    m.def("cluster_graph_defaults", &cluster_graph_defaults);
 }

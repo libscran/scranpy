@@ -36,7 +36,7 @@ def build_snn_graph(
 
         weight_scheme:
             Weighting scheme to use for the edges of the SNN graph.
-            This can be one of ``ranked``, ``number`` or ``jaccard``, based on the number or ranking of the shared nearest neighbors between two cells.
+            This should be one of ``"ranked"``, ``"number"`` or ``"jaccard"``, based on the number or ranking of the shared nearest neighbors between two cells.
             If ``None``, the default value from :py:func:`~build_snn_graph_defaults` is used.
 
         num_threads:

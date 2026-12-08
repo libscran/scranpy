@@ -37,12 +37,12 @@ def choose_highly_variable_genes(
         use_bound:
             Whether to set a lower bound (if ``larger = True``) or upper bound (otherwise) on the HVGs chosen from ``stats``.
             The value of this bound is defined by ``bound``.
-            If ``None``, the default value from :py:func:`~choose_highly_variable_genes` is used.
+            If ``None``, the default value from :py:func:`~choose_highly_variable_genes_default` is used.
 
         bound:
             The lower bound (if ``larger = True``) or upper bound (otherwise) to be applied to ``stats``.
             Genes are not considered to be HVGs if they do not pass this bound, even if they are within the ``top`` genes.
-            If ``None``, the default value from :py:func:`~choose_highly_variable_genes` is used.
+            If ``None``, the default value from :py:func:`~choose_highly_variable_genes_default` is used.
 
             Only used if ``use_bound = True``.
 
