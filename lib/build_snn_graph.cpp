@@ -13,20 +13,22 @@
 #include "neighbors.h"
 #include "knncolle_py.h"
 
-pybind11::tuple build_snn_graph(pybind11::array neighbors, std::string scheme, int num_threads) {
+pybind11::tuple build_snn_graph(pybind11::array neighbors, std::optional<std::string> weight_scheme, std::optional<int> num_threads) {
     const auto iinfo = check_neighbor_matrix<knncolle_py::Index>(neighbors);
     const auto ncells = iinfo.nrow, nneighbors = iinfo.ncol;
 
     scran_graph_cluster::BuildSnnGraphOptions opt;
-    opt.num_threads = num_threads;
-    if (scheme == "ranked") {
-        opt.weighting_scheme = scran_graph_cluster::SnnWeightScheme::RANKED;
-    } else if (scheme == "number") {
-        opt.weighting_scheme = scran_graph_cluster::SnnWeightScheme::NUMBER;
-    } else if (scheme == "jaccard") {
-        opt.weighting_scheme = scran_graph_cluster::SnnWeightScheme::JACCARD;
-    } else {
-        throw std::runtime_error("unknown weighting scheme '" + scheme + "'");
+    set_optional(opt.num_threads, num_threads);
+    if (weight_scheme.has_value()) {
+        if (*weight_scheme == "ranked") {
+            opt.weighting_scheme = scran_graph_cluster::SnnWeightScheme::RANKED;
+        } else if (*weight_scheme == "number") {
+            opt.weighting_scheme = scran_graph_cluster::SnnWeightScheme::NUMBER;
+        } else if (*weight_scheme == "jaccard") {
+            opt.weighting_scheme = scran_graph_cluster::SnnWeightScheme::JACCARD;
+        } else {
+            throw std::runtime_error("unknown weighting scheme '" + *weight_scheme + "'");
+        }
     }
 
     scran_graph_cluster::BuildSnnGraphResults<igraph_int_t, igraph_real_t> raw;
@@ -47,6 +49,20 @@ pybind11::tuple build_snn_graph(pybind11::array neighbors, std::string scheme, i
     return output;
 }
 
+pybind11::dict build_snn_graph_defaults() {
+    pybind11::dict output;
+    scran_graph_cluster::BuildSnnGraphOptions opt;
+    output["num_neighbors"] = opt.num_neighbors;
+    output["num_threads"] = opt.num_threads;
+    if (opt.weighting_scheme != scran_graph_cluster::SnnWeightScheme::RANKED) {
+        throw std::runtime_error("unexpected default for 'weighting_scheme'");
+    } else {
+        output["weight_scheme"] = "ranked";
+    }
+    return output;
+}
+
 void init_build_snn_graph(pybind11::module& m) {
     m.def("build_snn_graph", &build_snn_graph);
+    m.def("build_snn_graph_defaults", &build_snn_graph_defaults);
 }

@@ -43,6 +43,18 @@ void center_size_factors(
     }
 }
 
+pybind11::dict center_size_factors_defaults() {
+    pybind11::dict output;
+    scran_norm::CenterSizeFactorsBlockedOptions opt;
+    if (opt.block_mode != scran_norm::CenterBlockMode::LOWEST) {
+        throw std::runtime_error("unexpected mode default for 'center_size_factors'");
+    } else {
+        output["mode"] = "lowest";
+    }
+    return output;
+}
+
 void init_center_size_factors(pybind11::module& m) {
     m.def("center_size_factors", &center_size_factors);
+    m.def("center_size_factors_defaults", &center_size_factors_defaults);
 }

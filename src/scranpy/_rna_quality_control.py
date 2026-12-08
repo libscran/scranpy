@@ -92,7 +92,7 @@ def compute_rna_qc_metrics_defaults() -> dict:
         >>> import scranpy
         >>> scranpy.compute_rna_qc_metrics_defaults()
     """
-    return lib.compute_rna_qc_metrics_defaults();
+    return lib.compute_rna_qc_metrics_defaults()
 
 
 def suggest_rna_qc_thresholds(
@@ -219,7 +219,7 @@ def suggest_rna_qc_thresholds_defaults() -> dict:
         >>> import scranpy
         >>> scranpy.suggest_rna_qc_thresholds_defaults()
     """
-    return lib.suggest_rna_qc_thresholds_defaults();
+    return lib.suggest_rna_qc_thresholds_defaults()
 
 
 def filter_rna_qc_metrics(

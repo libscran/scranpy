@@ -19,17 +19,17 @@ from ._adt_quality_control import compute_adt_qc_metrics, compute_adt_qc_metrics
 from ._rna_quality_control import compute_rna_qc_metrics, compute_rna_qc_metrics_defaults, suggest_rna_qc_thresholds, suggest_rna_qc_thresholds_defaults, filter_rna_qc_metrics
 from ._crispr_quality_control import compute_crispr_qc_metrics, compute_crispr_qc_metrics_defaults, suggest_crispr_qc_thresholds, suggest_crispr_qc_thresholds_defaults, filter_crispr_qc_metrics
 from ._normalize_counts import normalize_counts
-from ._center_size_factors import center_size_factors
+from ._center_size_factors import center_size_factors, center_size_factors_defaults
 from ._sanitize_size_factors import sanitize_size_factors
 from ._compute_clrm1_factors import compute_clrm1_factors
-from ._choose_pseudo_count import choose_pseudo_count
+from ._choose_pseudo_count import choose_pseudo_count, choose_pseudo_count_defaults
 from ._model_gene_variances import model_gene_variances
 from ._fit_variance_trend import fit_variance_trend
-from ._choose_highly_variable_genes import choose_highly_variable_genes
+from ._choose_highly_variable_genes import choose_highly_variable_genes, choose_highly_variable_genes_defaults
 from ._run_pca import run_pca
 from ._run_tsne import run_tsne, tsne_perplexity_to_neighbors
 from ._run_umap import run_umap
-from ._build_snn_graph import build_snn_graph
+from ._build_snn_graph import build_snn_graph, build_snn_graph_defaults
 from ._cluster_graph import cluster_graph
 from ._cluster_kmeans import cluster_kmeans
 from ._run_all_neighbor_steps import run_all_neighbor_steps

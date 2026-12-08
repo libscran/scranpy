@@ -92,7 +92,7 @@ def compute_adt_qc_metrics_defaults() -> dict:
         >>> import scranpy
         >>> scranpy.compute_adt_qc_metrics_defaults()
     """
-    return lib.compute_adt_qc_metrics_defaults();
+    return lib.compute_adt_qc_metrics_defaults()
 
 
 def suggest_adt_qc_thresholds(
@@ -221,7 +221,7 @@ def suggest_adt_qc_thresholds_defaults() -> dict:
         >>> import scranpy
         >>> scranpy.suggest_adt_qc_thresholds_defaults()
     """
-    return lib.suggest_adt_qc_thresholds_defaults();
+    return lib.suggest_adt_qc_thresholds_defaults()
 
 
 def filter_adt_qc_metrics(

@@ -9,9 +9,9 @@ from . import _lib_scranpy as lib
 
 def build_snn_graph(
     x: Union[numpy.ndarray, knncolle.FindKnnResults, knncolle.Index],
-    num_neighbors: int = 10,
-    weight_scheme: Literal["ranked", "number", "jaccard"] = "ranked",
-    num_threads: int = 1, 
+    num_neighbors: Optional[int] = None,
+    weight_scheme: Optional[str] = None,
+    num_threads: Optional[int] = None, 
     nn_parameters: knncolle.Parameters = knncolle.AnnoyParameters()
 ) -> biocutils.NamedList:
     """
@@ -30,13 +30,18 @@ def build_snn_graph(
         num_neighbors:
             Number of neighbors in the nearest-neighbor graph.
             Larger values generally result in broader clusters during community detection.
-            Ignored if ``x`` is a :py:class:`~knncolle.find_knn.FindKnnResults` object. 
+            If ``None``, the default value from :py:func:`~build_snn_graph_defaults` is used.
+
+            Ignored if ``x`` is a :py:class:`~knncolle.FindKnnResults` object. 
 
         weight_scheme:
-            Weighting scheme to use for the edges of the SNN graph, based on the number or ranking of the shared nearest neighbors.
+            Weighting scheme to use for the edges of the SNN graph.
+            This can be one of ``ranked``, ``number`` or ``jaccard``, based on the number or ranking of the shared nearest neighbors between two cells.
+            If ``None``, the default value from :py:func:`~build_snn_graph_defaults` is used.
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value from :py:func:`~build_snn_graph_defaults` is used.
 
         nn_parameters:
             The algorithm to use for the nearest-neighbor search.
@@ -65,6 +70,11 @@ def build_snn_graph(
     if isinstance(x, knncolle.FindKnnResults):
         nnidx = numpy.array(x.index, order="C", dtype=numpy.uint32, copy=None)
     else:
+        defs = build_snn_graph_defaults()
+        if num_threads is None:
+            num_threads = defs["num_threads"]
+        if num_neighbors is None:
+            num_neighbors = defs["num_neighbors"]
         if not isinstance(x, knncolle.Index):
             x = knncolle.build_index(nn_parameters, x.T)
         x = knncolle.find_knn(x, num_neighbors=num_neighbors, num_threads=num_threads)
@@ -76,3 +86,15 @@ def build_snn_graph(
         "edges": edges,
         "weights": weights
     })
+
+
+def build_snn_graph_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default parameter values for :py:func:`~build_snn_graph`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.build_snn_graph_defaults()
+    """
+    return lib.build_snn_graph_defaults()

@@ -13,10 +13,11 @@ __license__ = "MIT"
 def center_size_factors(
     size_factors: numpy.ndarray,
     block: Optional[Sequence] = None,
-    mode: Literal["lowest", "per-block"] = "lowest",
+    mode: Optional[str] = None,
     in_place: bool = False,
 ) -> numpy.ndarray:
-    """Center size factors before computing normalized values from the count matrix.
+    """
+    Center size factors before computing normalized values from the count matrix.
     This ensures that the normalized values are on the same scale as the original counts for easier interpretation.
 
     Args:
@@ -30,14 +31,17 @@ def center_size_factors(
 
         mode: 
             How to scale size factors across blocks.
-            ``lowest`` will scale all size factors by the lowest per-block average.
-            ``per-block`` will center the size factors in each block separately.
-            This argument is only used if ``block`` is provided.
+            This should be either ``lowest``, which will scale all size factors by the lowest per-block average;
+            or ``per-block``, which will center the size factors in each block separately.
+            If ``None``, the default value in :py:func:`~center_size_factors_defaults` is used.
+
+            Only used if ``block`` is provided.
 
         in_place:
             Whether to modify ``size_factors`` in place.
             If ``False``, a new array is returned.
-            This argument only used if ``size_factors`` is double-precision, otherwise a new array is always returned.
+
+            Only used if ``size_factors`` is double-precision, otherwise a new array is always returned.
 
     Returns:
         Double-precision NumPy array containing centered size factors.
@@ -76,3 +80,15 @@ def center_size_factors(
     )
 
     return local_sf
+
+
+def center_size_factors_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default parameter values for :py:func:`~center_size_factors`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.center_size_factors_defaults()
+    """
+    return lib.center_size_factors_defaults()
