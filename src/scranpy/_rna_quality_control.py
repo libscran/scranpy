@@ -118,22 +118,22 @@ def suggest_rna_qc_thresholds(
 
         num_mads:
             Number of MADs from the median to define the threshold for outliers in each QC metric.
-            If provided, this is used to set the values of ``sum_num_mads=``, ``detected_num_mads=`` and ``subset_proportion_num_mads=``.
+            If provided, this is used to set the values of ``sum_num_mads``, ``detected_num_mads`` and ``subset_proportion_num_mads``.
 
         sum_num_mads:
             Number of MADs from the median to define the threshold for outliers in the sum of counts.
             If ``None``, the default value from :py:func:`~suggest_rna_qc_thresholds_defaults` is used;
-            unless ``num_mads=`` is provided, in which case it it set to that value.
+            unless ``num_mads`` is provided, in which case it it set to that value.
 
         detected_num_mads:
             Number of MADs from the median to define the threshold for outliers in the number of detected genes.
             If ``None``, the default value from :py:func:`~suggest_rna_qc_thresholds_defaults` is used;
-            unless ``num_mads=`` is provided, in which case it it set to that value.
+            unless ``num_mads`` is provided, in which case it it set to that value.
 
         subset_proportion_num_mads:
             Number of MADs from the median to define the threshold for outliers in the number of detected genes.
             If ``None``, the default value from :py:func:`~suggest_rna_qc_thresholds_defaults` is used;
-            unless ``num_mads=`` is provided, in which case it it set to that value.
+            unless ``num_mads`` is provided, in which case it it set to that value.
 
     Returns:
         If ``block = None``, a :py:class:`~biocutils.NamedList.NamedList` is returned, containing the following entries.

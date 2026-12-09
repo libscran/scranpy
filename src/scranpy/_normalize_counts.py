@@ -14,10 +14,10 @@ __license__ = "MIT"
 def normalize_counts(
     x: Any,
     size_factors: Sequence,
-    log: bool = True,
-    pseudo_count: float = 1,
-    log_base: float = 2,
-    preserve_sparsity: bool = False,
+    log: Optional[bool] = None,
+    pseudo_count: Optional[float] = None,
+    log_base: Optional[float] = None,
+    preserve_sparsity: Optional[bool] = None,
     delayed: bool = True
 ) -> Union[delayedarray.DelayedArray, mattress.InitializedMatrix]:
     """Create a matrix of (log-transformed) normalized expression values.
@@ -35,17 +35,25 @@ def normalize_counts(
     
         log: 
             Whether log-transformation should be performed.
+            If ``None``, the default value from :py:func:`~normalize_counts_defaults` is used.
 
         pseudo_count:
             Positive pseudo-count to add before log-transformation.
+            If ``None``, the default value from :py:func:`~normalize_counts_defaults` is used.
+
             Ignored if ``log = False``.
 
         log_base:
-            Base of the log-transformation, ignored if ``log = False``.
+            Base of the log-transformation.
+            If ``None``, the default value from :py:func:`~normalize_counts_defaults` is used.
+
+            Ignored if ``log = False``.
 
         preserve_sparsity:
             Whether to preserve sparsity when ``pseudo_count != 1``.
             If ``True``, users should manually add ``log(pseudo_count, log_base)`` to the returned matrix to obtain the desired log-transformed expression values.
+            If ``None``, the default value from :py:func:`~normalize_counts_defaults` is used.
+
             Ignored if ``log = False`` or ``pseudo_count = 1``.
 
         delayed:
@@ -84,6 +92,16 @@ def normalize_counts(
             )
         )
 
+    defs = normalize_counts_defaults()
+    if log is None:
+        log = defs["log"]
+    if log_base is None:
+        log_base = defs["log_base"]
+    if pseudo_count is None:
+        pseudo_count = defs["pseudo_count"]
+    if preserve_sparsity is None:
+        preserve_sparsity = defs["preserve_sparsity"]
+
     if log and pseudo_count != 1 and preserve_sparsity:
         size_factors = size_factors * pseudo_count # don't use *= as this might modify in place.
         pseudo_count = 1
@@ -99,3 +117,16 @@ def normalize_counts(
         return numpy.log1p(normalized) / numpy.log(log_base)
 
     return numpy.log(normalized + pseudo_count) / numpy.log(log_base)
+
+
+def normalize_counts_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~normalize_counts`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.normalize_counts_defaults()
+    """
+    return lib.normalize_counts_defaults()
+

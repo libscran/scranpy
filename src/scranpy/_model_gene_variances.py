@@ -11,18 +11,18 @@ from . import _lib_scranpy as lib
 def model_gene_variances(
     x: Any,
     block: Optional[Sequence] = None,
-    block_average_policy: Literal["mean", "quantile"] = "mean",
-    block_weight_policy: Literal["variable", "equal", "none"] = "variable",
-    variable_block_weight: Tuple = (0, 1000),
-    block_quantile: float = 0.8,
-    mean_filter: bool = True,
-    min_mean: float = 0.1, 
-    transform: bool = True, 
-    span: float = 0.3,
-    use_min_width: bool = False,
-    min_width: float = 1,
-    min_window_count: int = 200,
-    num_threads: int = 1
+    block_average_policy: Optional[str] = None,
+    block_weight_policy: Optional[str] = None,
+    variable_block_weight: Optional[Tuple] = None,
+    block_quantile: Optional[float] = None,
+    mean_filter: Optional[bool] = None,
+    min_mean: Optional[float] = None,
+    transform: Optional[bool] = None,
+    span: Optional[float] = None,
+    use_min_width: Optional[bool] = None,
+    min_width: Optional[float] = None,
+    min_window_count: Optional[int] = None,
+    num_threads: Optional[int] = None
 ) -> biocframe.BiocFrame:
     """
     Compute the variance in (log-)expression values for each gene, and model the trend in the variances with respect to the mean.
@@ -38,46 +38,63 @@ def model_gene_variances(
 
         block_average_policy:
             Policy for averaging statistics across blocks.
-            This can either use a (weighted) ``mean`` or a ``quantile``.
+            This can either use the ``"mean"`` (default) or ``"quantile"``.
+            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.
+
+            Only used if ``block`` is provided. 
 
         block_weight_policy:
             Policy for weighting different blocks when computing the weighted mean across blocks for each statistic.
+            This should be one of ``"variable"``, ``"equal"`` or ``"none"``.
+            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.
+
             Only used if ``block`` is provided and ``block_average_policy = "mean"``.
 
         variable_block_weight:
             Parameters for variable block weighting.
             This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.
+            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.
+
             Only used if ``block`` is provided, ``block_average_policy = "mean"``, and ``block_weight_policy = "variable"``.
 
         block_quantile:
             Probability for computing the quantile across blocks.
             Defaults to 0.5, i.e., the median of per-block statistics.
+            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.
+
             Only used if ``block`` is provided and ``block_average_policy = "quantile"``.
 
         mean_filter:
-            Whether to filter on the means before trend fitting.
+            Whether to filter on the means before trend fitting,
+            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.
 
         min_mean:
-            The minimum mean of genes to use in trend fitting.
-            Only used if ``mean_filter = True``.
+            The minimum mean of genes to use in trend fitting,
+            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.
 
         transform:
-            Whether a quarter-root transformation should be applied before trend fitting.
+            Whether a quarter-root transformation should be applied before trend fitting,
+            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.
 
         span:
-            Span of the LOWESS smoother for trend fitting, see :py:func:`~scranpy.fit_variance_trend`.
+            Span of the LOWESS smoother for trend fitting,
+            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.
 
         use_min_width:
-            Whether a minimum width constraint should be applied during trend fitting, see :py:func:`~scranpy.fit_variance_trend`.
+            Whether a minimum width constraint should be applied during trend fitting,
+            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.
 
         min_width:
-            Minimum width of the smoothing window for trend fitting, see :py:func:`~scranpy.fit_variance_trend`.
+            Minimum width of the smoothing window for trend fitting,
+            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.
 
         min_window_count:
-            Minimum number of observations in each smoothing window for trend fitting, see :py:func:`~scranpy.fit_variance_trend`.
+            Minimum number of observations in each smoothing window for trend fitting, 
+            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` containing ``statistics``.
@@ -148,3 +165,15 @@ def model_gene_variances(
         output["block_ids"] = blocklev
 
     return output
+
+
+def model_gene_variances_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~model_gene_variances`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.model_gene_variances_defaults()
+    """
+    return lib.model_gene_variances_defaults()

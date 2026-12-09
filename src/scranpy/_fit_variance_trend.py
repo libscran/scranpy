@@ -1,3 +1,4 @@
+from typing import Optional
 import numpy
 import biocutils
 
@@ -7,14 +8,14 @@ from . import _lib_scranpy as lib
 def fit_variance_trend(
     mean: numpy.ndarray,
     variance: numpy.ndarray,
-    mean_filter: bool = True,
-    min_mean: float = 0.1, 
-    transform: bool = True, 
-    span: float = 0.3,
-    use_min_width: bool = False,
-    min_width: float = 1,
-    min_window_count: int = 200,
-    num_threads: int = 1
+    mean_filter: Optional[bool] = None,
+    min_mean: Optional[float] = None,
+    transform: Optional[bool] = None,
+    span: Optional[float] = None,
+    use_min_width: Optional[bool] = None,
+    min_width: Optional[float] = None,
+    min_window_count: Optional[int] = None,
+    num_threads: Optional[int] = None
 ) -> biocutils.NamedList:
     """
     Fit a trend to the per-gene variances with respect to the mean.
@@ -29,31 +30,42 @@ def fit_variance_trend(
 
         mean_filter:
             Whether to filter on the means before trend fitting.
+            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.
 
         min_mean:
             The minimum mean of genes to use in trend fitting.
+            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.
+
             Only used if ``mean_filter = True``.
 
         transform:
             Whether a quarter-root transformation should be applied before trend fitting.
+            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.
 
         span:
             Span of the LOWESS smoother.
+            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.
+
             Ignored if ``use_min_width = True``.
 
         use_min_width:
             Whether a minimum width constraint should be applied to the LOWESS smoother.
             This is useful to avoid overfitting in high-density intervals.
+            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.
 
         min_width:
             Minimum width of the window to use when ``use_min_width = True``.
+            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.
 
         min_window_count:
             Minimum number of observations in each window.
+            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.
+
             Only used if ``use_min_width = True``.
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.
@@ -92,3 +104,15 @@ def fit_variance_trend(
     )
 
     return biocutils.NamedList.from_dict(out);
+
+
+def fit_variance_trend_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~fit_variance_trend`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.fit_variance_trend_defaults()
+    """
+    return lib.fit_variance_trend_defaults()
