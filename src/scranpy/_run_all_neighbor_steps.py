@@ -5,9 +5,9 @@ import knncolle
 import copy
 import biocutils
 
-from ._run_tsne import run_tsne, tsne_perplexity_to_neighbors
-from ._run_umap import run_umap
-from ._build_snn_graph import build_snn_graph 
+from ._run_tsne import run_tsne, run_tsne_defaults, tsne_perplexity_to_neighbors
+from ._run_umap import run_umap, run_umap_defaults
+from ._build_snn_graph import build_snn_graph, build_snn_graph_defaults
 from ._cluster_graph import cluster_graph
 
 
@@ -106,7 +106,7 @@ def run_all_neighbor_steps(
         if "num_neighbors" in run_umap_options:
             umap_k = umap_args["num_neighbors"]
         else:
-            umap_k = _get_default(run_umap, "num_neighbors")
+            umap_k = run_umap_defaults()["num_neighbors"]
         k_choices["run_umap"] = umap_k
 
     if run_tsne_options is not None:
@@ -116,7 +116,7 @@ def run_all_neighbor_steps(
             if "perplexity" in run_tsne_options:
                 tsne_perp = run_tsne_options["perplexity"]
             else:
-                tsne_perp = _get_default(run_tsne, "perplexity")
+                tsne_perp = run_tsne_defaults()["perplexity"]
             tsne_k = tsne_perplexity_to_neighbors(tsne_perp)
         k_choices["run_tsne"] = tsne_k
 
@@ -124,7 +124,7 @@ def run_all_neighbor_steps(
         if "num_neighbors" in build_snn_graph_options:
             cluster_k = build_snn_graph_options["num_neighbors"]
         else:
-            cluster_k = _get_default(build_snn_graph, "num_neighbors")
+            cluster_k = build_snn_graph_defaults()["num_neighbors"]
         k_choices["cluster_graph"] = cluster_k
 
     if len(k_choices) == 0:

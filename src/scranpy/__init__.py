@@ -20,7 +20,7 @@ from ._rna_quality_control import compute_rna_qc_metrics, compute_rna_qc_metrics
 from ._crispr_quality_control import compute_crispr_qc_metrics, compute_crispr_qc_metrics_defaults, suggest_crispr_qc_thresholds, suggest_crispr_qc_thresholds_defaults, filter_crispr_qc_metrics
 from ._normalize_counts import normalize_counts, normalize_counts_defaults
 from ._center_size_factors import center_size_factors, center_size_factors_defaults
-from ._sanitize_size_factors import sanitize_size_factors
+from ._sanitize_size_factors import sanitize_size_factors, sanitize_size_factors_defaults
 from ._compute_clrm1_factors import compute_clrm1_factors, compute_clrm1_factors_defaults
 from ._choose_pseudo_count import choose_pseudo_count, choose_pseudo_count_defaults
 from ._model_gene_variances import model_gene_variances, model_gene_variances_defaults
@@ -40,7 +40,7 @@ from ._aggregate_across_genes import aggregate_across_genes, aggregate_across_ge
 from ._combine_factors import combine_factors
 from ._correct_mnn import correct_mnn, correct_mnn_defaults
 from ._subsample_by_neighbors import subsample_by_neighbors
-from ._scale_by_neighbors import scale_by_neighbors
+from ._scale_by_neighbors import scale_by_neighbors, scale_by_neighbors_defaults
 from ._score_gene_set import score_gene_set
 from ._test_enrichment import test_enrichment
 

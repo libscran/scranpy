@@ -9,16 +9,16 @@ from . import _lib_scranpy as lib
 
 def run_pca(
     x: Any,
-    block: Optional[Sequence] = None, 
-    subset: Optional[Sequence] = None,
     number: Optional[int] = None,
     scale: Optional[bool] = None,
     extra_work: Optional[int] = None,
     iterations: Optional[int] = None,
     seed: Optional[int] = None,
+    block: Optional[Sequence] = None, 
     block_weight_policy: Optional[str] = None,
     variable_block_weight: Optional[Tuple] = None,
     center_scores_by_block: Optional[bool] = None,
+    subset: Optional[Sequence] = None,
     realized: Optional[bool] = None,
     num_threads: Optional[int] = None
 ) -> biocutils.NamedList:
@@ -29,15 +29,6 @@ def run_pca(
         x:
             A matrix-like object where rows correspond to genes or genomic features and columns correspond to cells.
             Typically, the matrix is expected to contain log-expression values, and the rows should be filtered to relevant (e.g., highly variable) genes.
-
-        block:
-           Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.
-           Alternatively ``None``, if all cells are from the same block.
-
-        subset:
-           Array containing the row indices of the subset of genes to use in the PCA.
-           This is different from just providing ``x[subset,:]`` as all genes will still be reported in the rotation matrix, including those not in the subset.
-           Alternatively ``None``, if all genes are to be used.
 
         number:
             Number of PCs to retain.
@@ -59,6 +50,10 @@ def run_pca(
             Seed for the initial random vector in IRLBA.
             If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
 
+        block:
+           Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.
+           Alternatively ``None``, if all cells are from the same block.
+
         block_weight_policy:
             Policy to use for weighting different blocks when computing the average for each statistic.
             If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
@@ -79,6 +74,11 @@ def run_pca(
             If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
 
             Only used if ``block`` is provided.
+
+        subset:
+           Array containing the row indices of the subset of genes to use in the PCA.
+           This is different from just providing ``x[subset,:]`` as all genes will still be reported in the rotation matrix, including those not in the subset.
+           Alternatively ``None``, if all genes are to be used.
 
         realized:
             Whether to realize ``x`` into an optimal memory layout for IRLBA.

@@ -19,12 +19,12 @@
 pybind11::array scale_by_neighbors(
     knncolle_py::Index num_cells,
     pybind11::list embedding,
-    int num_neighbors,
+    std::optional<int> num_neighbors,
     std::optional<pybind11::array> maybe_block,
     std::optional<Block> maybe_num_blocks,
-    std::string block_weight_policy,
-    pybind11::tuple variable_block_weight,
-    int num_threads,
+    std::optional<std::string> block_weight_policy,
+    std::optional<pybind11::tuple> variable_block_weight,
+    std::optional<int> num_threads,
     std::uintptr_t nn_builder
 ) {
     const auto nmod = embedding.size();
@@ -35,10 +35,14 @@ pybind11::array scale_by_neighbors(
 
     if (maybe_block.has_value()) {
         mumosa::BlockedOptions opt;
-        opt.num_neighbors = num_neighbors;
-        opt.num_threads = num_threads;
-        opt.block_weight_policy = parse_block_weight_policy(block_weight_policy);
-        opt.variable_block_weight_parameters = parse_variable_block_weight(variable_block_weight);
+        set_optional(opt.num_neighbors, num_neighbors);
+        set_optional(opt.num_threads, num_threads);
+        if (block_weight_policy.has_value()) {
+            opt.block_weight_policy = parse_block_weight_policy(*block_weight_policy);
+        }
+        if (variable_block_weight.has_value()) {
+            opt.variable_block_weight_parameters = parse_variable_block_weight(*variable_block_weight);
+        }
 
         if (!sanisizer::is_equal(num_cells, maybe_block->size())) {
             throw std::runtime_error("length of 'block' should equal the number of cells");
@@ -69,8 +73,8 @@ pybind11::array scale_by_neighbors(
 
     } else {
         mumosa::Options opt;
-        opt.num_neighbors = num_neighbors;
-        opt.num_threads = num_threads;
+        set_optional(opt.num_neighbors, num_neighbors);
+        set_optional(opt.num_threads, num_threads);
 
         auto buff = sanisizer::create<std::vector<double> >(num_cells); 
         for (I<decltype(nmod)> x = 0; x < nmod; ++x) {
@@ -93,6 +97,27 @@ pybind11::array scale_by_neighbors(
     return create_numpy_vector<double>(output.size(), output.data());
 }
 
+pybind11::dict scale_by_neighbors_defaults() {
+    mumosa::BlockedOptions opt;
+    pybind11::dict output;
+    output["num_neighbors"] = opt.num_neighbors; 
+    output["num_threads"] = opt.num_threads; 
+
+    if (opt.block_weight_policy != scran_blocks::WeightPolicy::VARIABLE) {
+        throw std::runtime_error("unexpected default for 'block_weight_policy'");
+    } else {
+        output["block_weight_policy"] = "variable";
+    }
+
+    pybind11::tuple varweight(2);
+    varweight[0] = opt.variable_block_weight_parameters.lower_bound;
+    varweight[1] = opt.variable_block_weight_parameters.upper_bound;
+    output["variable_block_weight"] = varweight;
+
+    return output;
+}
+
 void init_scale_by_neighbors(pybind11::module& m) {
     m.def("scale_by_neighbors", &scale_by_neighbors);
+    m.def("scale_by_neighbors_defaults", &scale_by_neighbors_defaults);
 }
