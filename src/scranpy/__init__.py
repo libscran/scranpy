@@ -27,8 +27,8 @@ from ._model_gene_variances import model_gene_variances, model_gene_variances_de
 from ._fit_variance_trend import fit_variance_trend, fit_variance_trend_defaults
 from ._choose_highly_variable_genes import choose_highly_variable_genes, choose_highly_variable_genes_defaults
 from ._run_pca import run_pca, run_pca_defaults
-from ._run_tsne import run_tsne, tsne_perplexity_to_neighbors
-from ._run_umap import run_umap
+from ._run_tsne import run_tsne, tsne_perplexity_to_neighbors, run_tsne_defaults
+from ._run_umap import run_umap, run_umap_defaults
 from ._build_snn_graph import build_snn_graph, build_snn_graph_defaults
 from ._cluster_graph import cluster_graph, cluster_graph_defaults
 from ._cluster_kmeans import cluster_kmeans, cluster_kmeans_defaults

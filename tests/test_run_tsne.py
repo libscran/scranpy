@@ -11,7 +11,7 @@ def test_run_tsne():
     embed = scranpy.run_tsne(x)
     assert embed.shape == (500, 2)
 
-    again = scranpy.run_tsne(x)
+    again = scranpy.run_tsne(x, num_threads=2)
     assert (embed == again).all() # check that it's reproducible.
 
     alt = scranpy.run_tsne(x, perplexity=20)
@@ -27,3 +27,9 @@ def test_run_tsne():
     with pytest.raises(match="unexpected number of neighbors"):
         scranpy.run_tsne(res)
     scranpy.run_tsne(res, perplexity=10) # no error raised here.
+
+    # Same results with most defaults.
+    defs = scranpy.run_tsne_defaults()
+    defs["max_depth"] = 7
+    check = scranpy.run_tsne(x, **defs)
+    assert (check == embed).all()

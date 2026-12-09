@@ -23,6 +23,11 @@ def test_run_pca_simple():
     spcs = scranpy.run_pca(normed, scale=True)
     assert len(spcs["scale"]) == 1000
 
+    # Same results with defaults.
+    defaults = scranpy.run_pca(normed, **scranpy.run_pca_defaults())
+    assert (pcs["components"] == defaults["components"]).all()
+    assert (pcs["rotation"] == defaults["rotation"]).all()
+
 
 def test_run_pca_blocked():
     numpy.random.seed(52)
@@ -48,6 +53,11 @@ def test_run_pca_blocked():
     # Check that the PCs are different from the unblocked case.
     ref = scranpy.run_pca(normed)
     assert (ref["components"] != pcs["components"]).all()
+
+    # Same results with defaults.
+    defaults = scranpy.run_pca(normed, block=block, **scranpy.run_pca_defaults())
+    assert (pcs["components"] == defaults["components"]).all()
+    assert (pcs["rotation"] == defaults["rotation"]).all()
 
     # Trying some other options.
     pcs2 = scranpy.run_pca(normed, block=block, block_weight_policy="equal")

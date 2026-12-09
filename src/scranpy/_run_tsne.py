@@ -9,22 +9,23 @@ from . import _lib_scranpy as lib
 
 def run_tsne(
     x: Union[numpy.ndarray, knncolle.FindKnnResults, knncolle.Index],
-    perplexity: float = 30,
-    theta: float = 1,
-    early_exaggeration_iterations: int = 250,
-    exaggeration_factor: float = 12,
-    momentum_switch_iterations: int = 250,
-    start_momentum: float = 0.5,
-    final_momentum: float = 0.8,
-    eta: float = 200,
-    max_depth: int = 7,
-    leaf_approximation: bool = False,
-    max_iterations: int = 500,
+    perplexity: Optional[float] = None,
+    theta: Optional[float] = None,
+    early_exaggeration_iterations: Optional[int] = None,
+    exaggeration_factor: Optional[float] = None,
+    momentum_switch_iterations: Optional[int] = None,
+    start_momentum: Optional[float] = None,
+    final_momentum: Optional[float] = None,
+    eta: Optional[float] = None,
+    max_depth: Optional[int] = 7,
+    leaf_approximation: Optional[bool] = None,
+    max_iterations: Optional[int] = None,
+    num_threads: Optional[int] = None, 
     seed: int = 42,
-    num_threads: int = 1, 
     nn_parameters: knncolle.Parameters = knncolle.AnnoyParameters()
 ) -> numpy.ndarray:
-    """Compute t-SNE coordinates to visualize similarities between cells.
+    """
+    Compute t-SNE coordinates to visualize similarities between cells.
 
     Args:
         x: 
@@ -37,55 +38,67 @@ def run_tsne(
         perplexity:
             Perplexity to use in the t-SNE algorithm.
             Larger values cause the embedding to focus on global structure.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         theta:
-             Approximation level for the Barnes-Hut calculation of repulsive forces.
-             Lower values increase accuracy at the cost of computational time.
+            Approximation level for the Barnes-Hut calculation of repulsive forces.
+            Lower values increase accuracy at the cost of computational time.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         early_exaggeration_iterations:
-             Number of iterations of the early exaggeration phase, where the conditional probabilities are multiplied by ``exaggeration_factor``.
-             In this phase, the empty space between clusters is increased so that clusters can easily relocate to find a good global organization.
-             Larger values improve convergence within this phase at the cost of reducing the remaining iterations in ``max_iterations``.
+            Number of iterations of the early exaggeration phase, where the conditional probabilities are multiplied by ``exaggeration_factor``.
+            In this phase, the empty space between clusters is increased so that clusters can easily relocate to find a good global organization.
+            Larger values improve convergence within this phase at the cost of reducing the remaining iterations in ``max_iterations``.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         exaggeration_factor:
-             Exaggeration factor to scale the probabilities during the early exaggeration phase (see ``early_exaggeration_iterations``).
-             Larger values increase the attraction between nearest neighbors to favor local structure during this phase.
+            Exaggeration factor to scale the probabilities during the early exaggeration phase (see ``early_exaggeration_iterations``).
+            Larger values increase the attraction between nearest neighbors to favor local structure during this phase.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         momentum_switch_iterations:
-             Number of iterations to perform before switching from the starting momentum (``start_momentum``) to the final momentum (``final_momentum``).
-             Greater momentum can improve convergence by increasing the step size and smoothing over local oscillations, at the risk of potentially skipping over relevant minima.
+            Number of iterations to perform before switching from the starting momentum (``start_momentum``) to the final momentum (``final_momentum``).
+            Greater momentum can improve convergence by increasing the step size and smoothing over local oscillations, at the risk of potentially skipping over relevant minima.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         start_momentum:
             Starting momentum in [0, 1) to be used in the iterations before the momentum switch at ``momentum_switch_iterations``.
             This is usually lower than ``final_momentum`` to avoid skipping over suitable local minima.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         final_momentum:
             Final momentum in [0, 1) to be used in the iterations after the momentum switch at ``momentum_switch_iterations``.
             This is usually higher than ``start_momentum`` to accelerate convergence to the local minima once the observations are moderately well-organized.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         eta:
             The learning rate, used to scale the updates to the coordinates at each iteration.
             Larger values can speed up convergence at the cost of potentially skipping over local minima.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         max_depth:
             Maximum depth of the Barnes-Hut quadtree.
             If neighboring observations cannot be separated before the maximum depth is reached, they will be assigned to the same leaf node.
             This effectively approximates each observation's coordinates with the center of mass of its leaf node.
             Smaller values (7-10) improve speed at the cost of accuracy.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         leaf_approximation:
             Whether to use the "leaf approximation" approach, which sacrifices some accuracy for greater speed.
             This replaces a observation with the center of mass of its leaf node when computing the repulsive forces to all other observations.
             Only effective when ``max_depth`` is small enough for multiple cells to be assigned to the same leaf node of the quadtree.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         max_iterations:
             Maximum number of iterations to perform.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         seed:
             Random seed to use for generating the initial coordinates.
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.
 
         nn_parameters:
             The algorithm to use for the nearest-neighbor search.
@@ -112,6 +125,13 @@ def run_tsne(
     else:
         if not isinstance(x, knncolle.Index):
             x = knncolle.build_index(nn_parameters, x.T)
+
+        defs = run_tsne_defaults()
+        if perplexity is None:
+            perplexity = defs["perplexity"]
+        if num_threads is None:
+            num_threads = defs["num_threads"]
+
         num_neighbors = tsne_perplexity_to_neighbors(perplexity)
         x = knncolle.find_knn(x, num_neighbors=num_neighbors, num_threads=num_threads)
         nnidx = x.index
@@ -131,16 +151,16 @@ def run_tsne(
         max_depth,
         leaf_approximation,
         max_iterations,
-        seed,
-        num_threads
+        num_threads,
+        seed
     )
 
     return out.transpose()
 
 
 def tsne_perplexity_to_neighbors(perplexity: float) -> int:
-    """Determine the number of nearest neighbors required to support a given
-    perplexity in the t-SNE algorithm.
+    """
+    Determine the number of nearest neighbors required to support a given perplexity in the t-SNE algorithm.
 
     Args:
         perplexity:
@@ -156,3 +176,15 @@ def tsne_perplexity_to_neighbors(perplexity: float) -> int:
         >>> scranpy.tsne_perplexity_to_neighbors(50)
     """
     return lib.perplexity_to_neighbors(perplexity)
+
+
+def run_tsne_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~run_tsne`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.run_tsne_defaults()
+    """
+    return lib.run_tsne_defaults()
