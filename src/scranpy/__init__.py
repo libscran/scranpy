@@ -39,10 +39,10 @@ from ._aggregate_across_cells import aggregate_across_cells, aggregate_across_ce
 from ._aggregate_across_genes import aggregate_across_genes, aggregate_across_genes_defaults
 from ._combine_factors import combine_factors
 from ._correct_mnn import correct_mnn, correct_mnn_defaults
-from ._subsample_by_neighbors import subsample_by_neighbors
+from ._subsample_by_neighbors import subsample_by_neighbors, subsample_by_neighbors_defaults
 from ._scale_by_neighbors import scale_by_neighbors, scale_by_neighbors_defaults
-from ._score_gene_set import score_gene_set
-from ._test_enrichment import test_enrichment
+from ._score_gene_set import score_gene_set, score_gene_set_defaults
+from ._test_enrichment import test_enrichment, test_enrichment_defaults
 
 
 import biocutils

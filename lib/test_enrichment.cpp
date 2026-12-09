@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <stdexcept>
 #include <cstddef>
+#include <optional>
 
 #include "pybind11/pybind11.h"
 #include "pybind11/numpy.h"
@@ -20,7 +21,7 @@ pybind11::array test_enrichment(
     Count num_interest, 
     pybind11::array set_sizes,
     Count universe,
-    bool log,
+    std::optional<bool> log,
     int num_threads
 ) {
     const auto nsets = overlap.size();
@@ -30,7 +31,7 @@ pybind11::array test_enrichment(
 
     phyper::Options opt;
     opt.upper_tail = true;
-    opt.log = log;
+    set_optional(opt.log, log);
 
     auto output = sanisizer::create<pybind11::array_t<double> >(nsets);
     double* optr = static_cast<double*>(output.request().ptr); // avoid any python references inside the parallel section.
@@ -52,6 +53,14 @@ pybind11::array test_enrichment(
     return output;
 }
 
+pybind11::dict test_enrichment_defaults() {
+    pybind11::dict output;
+    phyper::Options opt;
+    output["log"] = opt.log;
+    return output;
+}
+
 void init_test_enrichment(pybind11::module& m) {
     m.def("test_enrichment", &test_enrichment);
+    m.def("test_enrichment_defaults", &test_enrichment_defaults);
 }

@@ -13,18 +13,19 @@ def score_gene_set(
     x: Any,
     set: Sequence,
     row_names: Optional[Sequence] = None,
-    rank: int = 1, 
-    scale: bool = False,
+    rank: Optional[int] = None, 
+    scale: Optional[bool] = None,
     block: Optional[Sequence] = None, 
-    block_weight_policy: Literal["variable", "equal", "none"] = "variable",
-    variable_block_weight: Tuple = (0, 1000),
-    extra_work: int = 7,
-    iterations: int = 1000,
-    seed: int = 5489,
-    realized: bool = True,
-    num_threads: int =1
+    extra_work: Optional[int] = None,
+    iterations: Optional[int] = None,
+    seed: Optional[int] = None,
+    block_weight_policy: Optional[str] = None,
+    variable_block_weight: Optional[Tuple] = None,
+    realized: Optional[bool] = None,
+    num_threads: Optional[int] = None
 ) -> biocutils.NamedList:
-    """Compute per-cell scores for a gene set, defined as the column sums of a rank-1 approximation to the submatrix for the feature set.
+    """
+    Compute per-cell scores for a gene set, defined as the column sums of a rank-1 approximation to the submatrix for the feature set.
     This uses the same approach implemented in the GSDecon package by Jason Hackney.
 
     Args:
@@ -47,38 +48,49 @@ def score_gene_set(
 
         rank:
             Rank of the approximation.
+            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.
 
         scale:
             Whether to scale all genes to have the same variance.
+            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.
+
+        extra_work:
+            Number of extra dimensions for the IRLBA workspace.
+            If ``None``, it defaults to ``number``.
+
+        iterations:
+            Maximum number of restart iterations for IRLBA.
+            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.
+
+        seed:
+            Seed for the initial random vector in IRLBA.
+            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.
 
         block:
-           Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.
-           Alternatively ``None``, if all cells are from the same block.
+            Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.
+            Alternatively ``None``, if all cells are from the same block.
 
         block_weight_policy:
             Policy to use for weighting different blocks when computing the average for each statistic.
+            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.
+
             Only used if ``block`` is provided.
 
         variable_block_weight:
             Parameters for variable block weighting.
             This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.
+            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.
+
             Only used if ``block`` is provided and ``block_weight_policy = "variable"``.
-
-        extra_work:
-            Number of extra dimensions for the IRLBA workspace.
-
-        iterations:
-            Maximum number of restart iterations for IRLBA.
-
-        seed:
-            Seed for the initial random vector in IRLBA.
 
         realized:
             Whether to realize ``x`` into an optimal memory layout for IRLBA.
             This speeds up computation at the cost of increased memory usage.
+            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.
@@ -113,16 +125,28 @@ def score_gene_set(
     scores, weights = lib.score_gene_set(
         mat.ptr,
         rank,
+        scale,
+        extra_work,
+        iterations,
+        seed,
         blockind,
         nblocks,
         block_weight_policy,
         variable_block_weight,
-        scale,
         realized,
-        extra_work,
-        iterations,
-        seed,
         num_threads
     )
 
     return biocutils.NamedList([scores, weights], ["scores", "weights"])
+
+
+def score_gene_set_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~score_gene_set`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.score_gene_set_defaults()
+    """
+    return lib.score_gene_set_defaults()

@@ -8,10 +8,10 @@ from . import _lib_scranpy as lib
 
 def subsample_by_neighbors(
     x: Union[numpy.ndarray, knncolle.FindKnnResults, knncolle.Index],
-    num_neighbors: int = 20,
-    min_remaining: int = 10,
+    num_neighbors: Optional[int] = None,
+    min_remaining: Optional[int] = None,
     nn_parameters: knncolle.Parameters = knncolle.AnnoyParameters(),
-    num_threads: int = 1
+    num_threads: Optional[int] = None
 ) -> numpy.ndarray:
     """Subsample a dataset by selecting cells to represent all of their nearest neighbors.
 
@@ -26,6 +26,8 @@ def subsample_by_neighbors(
         num_neighbors:
             Number of neighbors to use.
             Larger values result in greater downsampling.
+            If ``None``, the default value from :py:func:`~subsample_by_neighbors_defaults` is used.
+
             Ignored if ``x`` is a :py:class:`~knncolle.find_knn.FindKnnResults` object.
 
         nn_parameters:
@@ -35,9 +37,12 @@ def subsample_by_neighbors(
         min_remaining:
             Minimum number of remaining (i.e., unselected) neighbors that a cell must have in order to be considered for selection.
             This should be less than or equal to ``num_neighbors``.
+            If ``None``, the default value from :py:func:`~subsample_by_neighbors_defaults` is used.
 
         num_threads:
             Number of threads to use for the nearest-neighbor search.
+            If ``None``, the default value from :py:func:`~subsample_by_neighbors_defaults` is used.
+
             Only used if ``x`` does not contain existing neighbor search results.
 
     Returns:
@@ -60,6 +65,13 @@ def subsample_by_neighbors(
     else:
         if not isinstance(x, knncolle.Index):
             x = knncolle.build_index(nn_parameters, x.T)
+
+        defs = subsample_by_neighbors_defaults()
+        if num_neighbors is None:
+            num_neighbors = defs["num_neighbors"]
+        if num_threads is None:
+            num_threads = defs["num_threads"]
+
         x = knncolle.find_knn(x, num_neighbors=num_neighbors, num_threads=num_threads)
         nnidx = x.index
         nndist = x.distance
@@ -69,3 +81,15 @@ def subsample_by_neighbors(
         nndist,
         min_remaining
     )
+
+
+def subsample_by_neighbors_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~subsample_by_neighbors`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.subsample_by_neighbors_defaults()
+    """
+    return lib.subsample_by_neighbors_defaults()
