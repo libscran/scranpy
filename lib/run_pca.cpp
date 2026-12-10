@@ -79,12 +79,8 @@ pybind11::dict run_pca(
 
         const auto fill_block_options = [&](auto& opt) -> void {
             fill_common_options(opt);
-            if (block_weight_policy.has_value()) {
-                opt.block_weight_policy = parse_block_weight_policy(*block_weight_policy);
-            }
-            if (variable_block_weight.has_value()) {
-                opt.variable_block_weight_parameters = parse_variable_block_weight(*variable_block_weight);
-            }
+            set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+            set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
             set_optional(opt.center_scores_by_block, center_scores_by_block);
         };
 
@@ -132,18 +128,10 @@ pybind11::dict run_pca_defaults() {
     output["iterations"] = opt.irlba_options.max_iterations;
     output["seed"] = opt.irlba_options.seed;
 
-    if (opt.block_weight_policy != scran_blocks::WeightPolicy::VARIABLE) {
-        throw std::runtime_error("unexpected default for 'block_weight_policy'");
-    } else {
-        output["block_weight_policy"] = "variable";
-    }
-
-    pybind11::tuple varweight(2);
-    varweight[0] = opt.variable_block_weight_parameters.lower_bound;
-    varweight[1] = opt.variable_block_weight_parameters.upper_bound;
-    output["variable_block_weight"] = varweight;
-
+    output["block_weight_policy"] = report_block_weight_policy(opt.block_weight_policy);
+    output["variable_block_weight"] = report_variable_block_weight(opt.variable_block_weight_parameters);
     output["center_scores_by_block"] = opt.center_scores_by_block;
+
     output["realized"] = opt.realize_matrix;
     output["num_threads"] = opt.num_threads;
     return output;

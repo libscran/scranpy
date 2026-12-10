@@ -35,14 +35,8 @@ pybind11::tuple score_gene_set(
     set_optional(opt.irlba_options.extra_work, irlba_work);
     set_optional(opt.irlba_options.max_iterations, irlba_iterations);
     set_optional(opt.irlba_options.seed, irlba_seed);
-
-    if (block_weight_policy.has_value()) {
-        opt.block_weight_policy = parse_block_weight_policy(*block_weight_policy);
-    }
-    if (variable_block_weight.has_value()) {
-        opt.variable_block_weight_parameters = parse_variable_block_weight(*variable_block_weight);
-    }
-
+    set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+    set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
     set_optional(opt.realize_matrix, realized);
     set_optional(opt.num_threads, num_threads);
 
@@ -81,18 +75,8 @@ pybind11::dict score_gene_set_defaults() {
     output["extra_work"] = opt.irlba_options.extra_work;
     output["iterations"] = opt.irlba_options.max_iterations;
     output["seed"] = opt.irlba_options.seed;
-
-    if (opt.block_weight_policy != scran_blocks::WeightPolicy::VARIABLE) {
-        throw std::runtime_error("unexpected default for 'block_weight_policy'");
-    } else {
-        output["block_weight_policy"] = "variable";
-    }
-
-    pybind11::tuple varweight(2);
-    varweight[0] = opt.variable_block_weight_parameters.lower_bound;
-    varweight[1] = opt.variable_block_weight_parameters.upper_bound;
-    output["variable_block_weight"] = varweight;
-
+    output["block_weight_policy"] = report_block_weight_policy(opt.block_weight_policy);
+    output["variable_block_weight"] = report_variable_block_weight(opt.variable_block_weight_parameters);
     output["realized"] = opt.realize_matrix;
     output["num_threads"] = opt.num_threads;
     return output;

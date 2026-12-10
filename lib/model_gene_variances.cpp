@@ -35,33 +35,30 @@ pybind11::dict model_gene_variances(
     std::optional<int> num_threads
 ) {
     scran_variances::ModelGeneVariancesOptions opt;
-    set_optional(opt.num_threads, num_threads);
-
-    set_optional(opt.fit_variance_trend_options.mean_filter, mean_filter);
-    set_optional(opt.fit_variance_trend_options.minimum_mean, min_mean);
-    set_optional(opt.fit_variance_trend_options.transform, transform);
-    set_optional(opt.fit_variance_trend_options.span, span);
-    set_optional(opt.fit_variance_trend_options.use_minimum_width, use_min_width);
-    set_optional(opt.fit_variance_trend_options.minimum_width, min_width);
-    set_optional(opt.fit_variance_trend_options.minimum_window_count, min_window_count);
-
-    if (block_average_policy.has_value()) {
-        if (*block_average_policy == "mean") {
-            opt.block_average_policy = scran_variances::BlockAveragePolicy::MEAN;
-        } else if (*block_average_policy == "quantile") {
-            opt.block_average_policy = scran_variances::BlockAveragePolicy::QUANTILE;
-        } else {
-            throw std::runtime_error("block average policy should be either 'mean' or 'quantile'");
+    {
+        if (block_average_policy.has_value()) {
+            if (*block_average_policy == "mean") {
+                opt.block_average_policy = scran_variances::BlockAveragePolicy::MEAN;
+            } else if (*block_average_policy == "quantile") {
+                opt.block_average_policy = scran_variances::BlockAveragePolicy::QUANTILE;
+            } else {
+                throw std::runtime_error("block average policy should be either 'mean' or 'quantile'");
+            }
         }
-    }
+        set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+        set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
+        set_optional(opt.block_quantile, block_quantile);
 
-    if (block_weight_policy.has_value()) {
-        opt.block_weight_policy = parse_block_weight_policy(*block_weight_policy);
+        set_optional(opt.fit_variance_trend_options.mean_filter, mean_filter);
+        set_optional(opt.fit_variance_trend_options.minimum_mean, min_mean);
+        set_optional(opt.fit_variance_trend_options.transform, transform);
+        set_optional(opt.fit_variance_trend_options.span, span);
+        set_optional(opt.fit_variance_trend_options.use_minimum_width, use_min_width);
+        set_optional(opt.fit_variance_trend_options.minimum_width, min_width);
+        set_optional(opt.fit_variance_trend_options.minimum_window_count, min_window_count);
+
+        set_optional(opt.num_threads, num_threads);
     }
-    if (variable_block_weight.has_value()) {
-        opt.variable_block_weight_parameters = parse_variable_block_weight(*variable_block_weight);
-    }
-    set_optional(opt.block_quantile, block_quantile);
 
     const auto& mat = mattress::cast(x)->ptr;
     const auto nc = mat->ncol();
@@ -143,7 +140,15 @@ pybind11::dict model_gene_variances(
 pybind11::dict model_gene_variances_defaults() {
     scran_variances::ModelGeneVariancesOptions opt;
     pybind11::dict output;
-    output["num_threads"] = opt.num_threads;
+
+    if (opt.block_average_policy != scran_variances::BlockAveragePolicy::MEAN) {
+        throw std::runtime_error("unexpected default for 'block_average_policy'");
+    } else {
+        output["block_average_policy"] = "mean";
+    }
+    output["block_weight_policy"] = report_block_weight_policy(opt.block_weight_policy);
+    output["variable_block_weight"] = report_variable_block_weight(opt.variable_block_weight_parameters);
+    output["block_quantile"] = opt.block_quantile;
 
     output["mean_filter"] = opt.fit_variance_trend_options.mean_filter;
     output["min_mean"] = opt.fit_variance_trend_options.minimum_mean;
@@ -153,24 +158,7 @@ pybind11::dict model_gene_variances_defaults() {
     output["min_width"] = opt.fit_variance_trend_options.minimum_width;
     output["min_window_count"] = opt.fit_variance_trend_options.minimum_window_count;
 
-    if (opt.block_average_policy != scran_variances::BlockAveragePolicy::MEAN) {
-        throw std::runtime_error("unexpected default for 'block_average_policy'");
-    } else {
-        output["block_average_policy"] = "mean";
-    }
-
-    if (opt.block_weight_policy != scran_blocks::WeightPolicy::VARIABLE) {
-        throw std::runtime_error("unexpected default for 'block_weight_policy'");
-    } else {
-        output["block_weight_policy"] = "variable";
-    }
-
-    pybind11::tuple varweight(2);
-    varweight[0] = opt.variable_block_weight_parameters.lower_bound;
-    varweight[1] = opt.variable_block_weight_parameters.upper_bound;
-    output["variable_block_weight"] = varweight;
-
-    output["block_quantile"] = opt.block_quantile;
+    output["num_threads"] = opt.num_threads;
     return output;
 }
 

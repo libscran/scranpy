@@ -26,7 +26,7 @@ static void configure_group_vectors(
     }
 }
 
-static void process_average_policy(scran_markers::BlockAveragePolicy& val, const std::optional<std::string>& block_average_policy) {
+static void set_block_average_policy(scran_markers::BlockAveragePolicy& val, const std::optional<std::string>& block_average_policy) {
     if (block_average_policy.has_value()) {
         if (*block_average_policy == "mean") {
             val = scran_markers::BlockAveragePolicy::MEAN;
@@ -72,17 +72,11 @@ pybind11::dict score_markers_summary(
     }
 
     scran_markers::ScoreMarkersSummaryOptions opt;
+    set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+    set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
+    set_optional(opt.block_quantile, block_quantile);
     set_optional(opt.threshold, threshold);
     set_optional(opt.num_threads, num_threads);
-
-    process_average_policy(opt.block_average_policy, block_average_policy);
-    if (block_weight_policy.has_value()) {
-        opt.block_weight_policy = parse_block_weight_policy(*block_weight_policy);
-    }
-    if (variable_block_weight.has_value()) {
-        opt.variable_block_weight_parameters = parse_variable_block_weight(*variable_block_weight);
-    }
-    set_optional(opt.block_quantile, block_quantile);
 
     // None of these options are actually used but we set it for consistency nonetheless.
     set_optional(opt.compute_group_mean, compute_group_mean_raw);
@@ -332,14 +326,9 @@ pybind11::dict score_markers_pairwise(
     }
 
     scran_markers::ScoreMarkersPairwiseOptions opt;
-
-    process_average_policy(opt.block_average_policy, block_average_policy);
-    if (block_weight_policy.has_value()) {
-        opt.block_weight_policy = parse_block_weight_policy(*block_weight_policy);
-    }
-    if (variable_block_weight.has_value()) {
-        opt.variable_block_weight_parameters = parse_variable_block_weight(*variable_block_weight);
-    }
+    set_block_average_policy(opt.block_average_policy, block_average_policy);
+    set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+    set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
     set_optional(opt.block_quantile, block_quantile);
     set_optional(opt.threshold, threshold);
     set_optional(opt.num_threads, num_threads);
@@ -444,15 +433,9 @@ pybind11::dict score_markers_best(
     }
 
     scran_markers::ScoreMarkersBestOptions opt;
-
-    process_average_policy(opt.block_average_policy, block_average_policy);
-    if (block_weight_policy.has_value()) {
-        opt.block_weight_policy = parse_block_weight_policy(*block_weight_policy);
-    }
-    if (variable_block_weight.has_value()) {
-        opt.variable_block_weight_parameters = parse_variable_block_weight(*variable_block_weight);
-    }
-
+    set_block_average_policy(opt.block_average_policy, block_average_policy);
+    set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+    set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
     set_optional(opt.block_quantile, block_quantile);
     set_optional(opt.threshold, threshold);
     set_optional(opt.num_threads, num_threads);
@@ -576,18 +559,8 @@ pybind11::dict score_markers_defaults() {
     } else {
         output["block_average_policy"] = "mean";
     }
-
-    if (opt.block_weight_policy != scran_blocks::WeightPolicy::VARIABLE) {
-        throw std::runtime_error("unexpected default for 'block_weight_policy'");
-    } else {
-        output["block_weight_policy"] = "variable";
-    }
-
-    pybind11::tuple varweight(2);
-    varweight[0] = opt.variable_block_weight_parameters.lower_bound;
-    varweight[1] = opt.variable_block_weight_parameters.upper_bound;
-    output["variable_block_weight"] = varweight;
-
+    output["block_weight_policy"] = report_block_weight_policy(opt.block_weight_policy);
+    output["variable_block_weight"] = report_variable_block_weight(opt.variable_block_weight_parameters);
     output["block_quantile"] = opt.block_quantile;
     output["threshold"] = opt.threshold;
 
