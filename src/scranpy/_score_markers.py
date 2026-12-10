@@ -13,26 +13,26 @@ def score_markers(
     x: Any, 
     groups: Sequence, 
     block: Optional[Sequence] = None, 
-    block_average_policy: Literal["mean", "quantile"] = "mean",
-    block_weight_policy: Literal["variable", "equal", "none"] = "variable",
-    variable_block_weight: Tuple = (0, 1000),
-    block_quantile: float = 0.5,
-    threshold: float = 0, 
-    compute_group_mean: bool = True,
-    compute_group_detected: bool = True,
-    compute_cohens_d: bool = True,
-    compute_auc: bool = True,
-    compute_delta_mean: bool = True,
-    compute_delta_detected: bool = True,
-    compute_summary_min: bool = True,
-    compute_summary_mean: bool = True,
-    compute_summary_median: bool = True,
-    compute_summary_max: bool = True,
+    block_average_policy: Optional[str] = None,
+    block_weight_policy: Optional[str] = None,
+    variable_block_weight: Optional[Tuple] = None,
+    block_quantile: Optional[float] = None,
+    threshold: Optional[float] = None, 
+    compute_group_mean: Optional[bool] = None,
+    compute_group_detected: Optional[bool] = None,
+    compute_cohens_d: Optional[bool] = None,
+    compute_auc: Optional[bool] = None,
+    compute_delta_mean: Optional[bool] = None,
+    compute_delta_detected: Optional[bool] = None,
+    compute_summary_min: Optional[bool] = None,
+    compute_summary_mean: Optional[bool] = None,
+    compute_summary_median: Optional[bool] = None,
+    compute_summary_max: Optional[bool] = None,
     compute_summary_quantiles: Optional[Sequence] = None,
-    compute_summary_min_rank: bool = True,
-    min_rank_limit: int = 500,
+    compute_summary_min_rank: Optional[bool] = None,
+    min_rank_limit: Optional[int] = None,
     all_pairwise: bool = False, 
-    num_threads: int = 1
+    num_threads: Optional[int] = None 
 ) -> biocutils.NamedList:
     """
     Score marker genes for each group using a variety of effect sizes from pairwise comparisons between groups.
@@ -53,76 +53,102 @@ def score_markers(
 
         block_average_policy
             Policy to use for average statistics across blocks.
-            This can either be a (weighted) ``mean`` or a ``quantile``.
+            This can either be ``"mean"`` or ``"quantile"``.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``block`` is supplied.
 
         block_weight_policy:
             Policy to use for weighting different blocks when computing the average for each statistic.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``block`` is provided.
 
         variable_block_weight:
             Parameters for variable block weighting.
             This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``block`` is provided and ``block_weight_policy = "variable"``.
 
         block_quantile
-            Probability of the quantile of statistics across blocks. 
-            Defaults to 0.5, i.e., the median of per-block statistics.
+            Probability of the quantile to combine statistics across blocks. 
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``block`` is provided and ``block_average_policy ="quantile"``.
 
         threshold:
             Non-negative value specifying the minimum threshold on the differences in means (i.e., the log-fold change, if ``x`` contains log-expression values).
             This is incorporated into the calculation for Cohen's d and the AUC.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
 
         compute_group_mean:
             Whether to compute the group-wise mean expression for each gene.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
 
         compute_group_detected:
             Whether to compute the group-wise proportion of detected cells for each gene.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
 
         compute_cohens_d:
             Whether to compute Cohen's d, i.e., the ratio of the difference in means to the standard deviation.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
 
         compute_auc:
             Whether to compute the AUC.
             Setting this to ``False`` can improve speed and memory efficiency.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
 
         compute_delta_mean:
             Whether to compute the delta-means, i.e., the log-fold change when ``x`` contains log-expression values.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
 
         compute_delta_detected:
             Whether to compute the delta-detected, i.e., differences in the proportion of cells with detected expression.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
 
         compute_summary_min:
             Whether to compute the minimum as a summary statistic for each effect size.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``all_pairwise = False``.
 
         compute_summary_mean:
             Whether to compute the mean as a summary statistic for each effect size.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``all.pairwise = False``.
 
         compute_summary_median:
             Whether to compute the median as a summary statistic for each effect size.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``all_pairwise = False``.
 
         compute_summary_max:
             Whether to compute the maximum as a summary statistic for each effect size.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``all_pairwise = False``.
 
         compute_summary_quantiles:
             Probabilities of quantiles to compute as summary statistics for each effect size.
             This should be in [0, 1] and sorted in order of increasing size.
             If ``None``, no quantiles are computed.
+
             Only used if ``all_pairwise = False``.
 
         compute_summary_min_rank:
             Whether to compute the mininum rank as a summary statistic for each effect size.
-            If ``None``, no quantiles are computed.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``all_pairwise = False``.
 
         min_rank_limit:
             Maximum value of the min-rank to report.
             Lower values improve memory efficiency at the cost of discarding information about lower-ranked genes.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
+
             Only used if ``all_pairwise = False`` and ``compute_summary_min_rank = True``.
 
         all_pairwise: 
@@ -132,6 +158,7 @@ def score_markers(
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` containing various marker statistics for each group.
@@ -264,17 +291,29 @@ def score_markers(
             return biocutils.NamedList(out, glev)
 
     output = biocutils.NamedList([ ptr.shape[0], glev ], [ "nrow", "group_ids" ])
-    if compute_group_mean:
+    if "mean" in res:
         output["mean"] = res["mean"]
-    if compute_group_detected:
+    if "detected" in res:
         output["detected"] = res["detected"]
-    if compute_cohens_d:
+    if "cohens_d" in res:
         output["cohens_d"] = san(res["cohens_d"])
-    if compute_auc:
+    if "auc" in res:
         output["auc"] = san(res["auc"])
-    if compute_delta_mean:
+    if "delta_mean" in res:
         output["delta_mean"] = san(res["delta_mean"])
-    if compute_delta_detected:
+    if "delta_detected" in res:
         output["delta_detected"] = san(res["delta_detected"])
 
     return output
+
+
+def score_markers_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~score_markers`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.score_markers_defaults()
+    """
+    return lib.score_markers_defaults()

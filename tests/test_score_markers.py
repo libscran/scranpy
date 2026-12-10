@@ -15,7 +15,7 @@ def _check_summaries(summary):
         assert (x["min_rank"] >= 0).all()
 
 
-def test_score_markers_simple():
+def test_score_markers_summary():
     numpy.random.seed(42)
     x = numpy.random.rand(1000, 100)
     g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
@@ -47,6 +47,21 @@ def test_score_markers_simple():
     assert (out["delta_detected"][1]["median"] == pout["delta_detected"][1]["median"]).all()
     assert (out["delta_mean"][2]["max"] == pout["delta_mean"][2]["max"]).all()
     assert (out["auc"][3]["min_rank"] == pout["auc"][3]["min_rank"]).all()
+
+
+def test_score_markers_summary_defaults():
+    numpy.random.seed(42)
+    x = numpy.random.rand(1000, 100)
+    g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
+    out = scranpy.score_markers(x, g)
+
+    defs = scranpy.score_markers(x, g, **scranpy.score_markers_defaults())
+    assert (out["mean"] == defs["mean"]).all()
+    assert (out["detected"] == defs["detected"]).all()
+    assert (out["cohens_d"][0]["mean"] == defs["cohens_d"][0]["mean"]).all()
+    assert (out["delta_detected"][1]["median"] == defs["delta_detected"][1]["median"]).all()
+    assert (out["delta_mean"][2]["max"] == defs["delta_mean"][2]["max"]).all()
+    assert (out["auc"][3]["min_rank"] == defs["auc"][3]["min_rank"]).all()
 
 
 def test_score_markers_quantiles():
@@ -136,6 +151,22 @@ def test_score_markers_blocked():
         assert (aeff["max"] >= 0).all() and (aeff["max"] <= 1).all()
 
 
+def test_score_markers_summary_blocked_defaults():
+    numpy.random.seed(421)
+    x = numpy.random.rand(1000, 100)
+    g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
+    b = (numpy.random.rand(x.shape[1]) * 3).astype(numpy.int32)
+    bout = scranpy.score_markers(x, g, block=b)
+
+    defs = scranpy.score_markers(x, g, block=b, **scranpy.score_markers_defaults())
+    assert (bout["mean"] == defs["mean"]).all()
+    assert (bout["detected"] == defs["detected"]).all()
+    assert (bout["cohens_d"][0]["mean"] == defs["cohens_d"][0]["mean"]).all()
+    assert (bout["delta_detected"][1]["median"] == defs["delta_detected"][1]["median"]).all()
+    assert (bout["delta_mean"][2]["max"] == defs["delta_mean"][2]["max"]).all()
+    assert (bout["auc"][3]["min_rank"] == defs["auc"][3]["min_rank"]).all()
+
+
 def test_score_markers_pairwise():
     numpy.random.seed(422)
     x = numpy.random.rand(1000, 100)
@@ -174,6 +205,24 @@ def test_score_markers_pairwise():
     sbout = scranpy.score_markers(x, g, block=b, block_weight_policy="equal")
     assert (bout["mean"] == sbout["mean"]).all()
     assert (bout["detected"] == sbout["detected"]).all()
+
+
+def test_score_markers_pairwise_defaults():
+    numpy.random.seed(422)
+    x = numpy.random.rand(1000, 100)
+    g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
+    full = scranpy.score_markers(x, g, all_pairwise=True)
+
+    defs = scranpy.score_markers(x, g, all_pairwise=True, **scranpy.score_markers_defaults())
+    for nm in ["mean", "detected", "cohens_d", "delta_detected", "delta_mean"]:
+        assert (full[nm] == defs[nm]).all()
+    
+    # Again with blocking.
+    b = (numpy.random.rand(x.shape[1]) * 3).astype(numpy.int32)
+    blocked = scranpy.score_markers(x, g, block=b, all_pairwise=True)
+    bdefs = scranpy.score_markers(x, g, block=b, all_pairwise=True, **scranpy.score_markers_defaults())
+    for nm in ["mean", "detected", "cohens_d", "delta_detected", "delta_mean"]:
+        assert (blocked[nm] == bdefs[nm]).all()
 
 
 def test_score_markers_best():
@@ -230,3 +279,25 @@ def test_score_markers_best():
     sbout = scranpy.score_markers(x, g, block=b, block_weight_policy="equal")
     assert (bout["mean"] == sbout["mean"]).all()
     assert (bout["detected"] == sbout["detected"]).all()
+
+
+def test_score_markers_best_defaults():
+    numpy.random.seed(422)
+    x = numpy.random.rand(1000, 100)
+    g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
+    full = scranpy.score_markers(x, g, all_pairwise=20)
+
+    defs = scranpy.score_markers(x, g, all_pairwise=20, **scranpy.score_markers_defaults())
+    for nm in ["mean", "detected"]:
+        assert (full[nm] == defs[nm]).all()
+    for nm in ["cohens_d", "delta_detected", "delta_mean"]:
+        assert full[nm] == defs[nm]
+    
+    # Again with blocking.
+    b = (numpy.random.rand(x.shape[1]) * 3).astype(numpy.int32)
+    blocked = scranpy.score_markers(x, g, block=b, all_pairwise=20)
+    bdefs = scranpy.score_markers(x, g, block=b, all_pairwise=20, **scranpy.score_markers_defaults())
+    for nm in ["mean", "detected"]:
+        assert (blocked[nm] == bdefs[nm]).all()
+    for nm in ["cohens_d", "delta_detected", "delta_mean"]:
+        assert blocked[nm] == bdefs[nm]
