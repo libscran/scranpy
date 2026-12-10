@@ -22,6 +22,14 @@ def test_summarize_effects():
     assert (asumm[3]["max"] == summ["auc"][3]["max"]).all()
     assert (asumm[0]["min_rank"] == summ["auc"][0]["min_rank"]).all()
 
+    # Check it works with the defualts.
+    dsumm = scranpy.summarize_effects(full["auc"], **scranpy.summarize_effects_defaults())
+    assert (dsumm[0]["min"] == summ["auc"][0]["min"]).all()
+    assert (dsumm[1]["mean"] == summ["auc"][1]["mean"]).all()
+    assert (dsumm[2]["median"] == summ["auc"][2]["median"]).all()
+    assert (dsumm[3]["max"] == summ["auc"][3]["max"]).all()
+    assert (dsumm[0]["min_rank"] == summ["auc"][0]["min_rank"]).all()
+
 
 def test_summarize_effects_quantiles():
     x = numpy.random.rand(1000, 100)

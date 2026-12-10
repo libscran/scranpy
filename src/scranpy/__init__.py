@@ -34,7 +34,7 @@ from ._cluster_graph import cluster_graph, cluster_graph_defaults
 from ._cluster_kmeans import cluster_kmeans, cluster_kmeans_defaults
 from ._run_all_neighbor_steps import run_all_neighbor_steps
 from ._score_markers import score_markers, score_markers_defaults
-from ._summarize_effects import summarize_effects
+from ._summarize_effects import summarize_effects, summarize_effects_defaults
 from ._aggregate_across_cells import aggregate_across_cells, aggregate_across_cells_defaults
 from ._aggregate_across_genes import aggregate_across_genes, aggregate_across_genes_defaults
 from ._combine_factors import combine_factors

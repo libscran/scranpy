@@ -14,13 +14,13 @@
 
 pybind11::list summarize_effects(
     pybind11::array effects,
-    bool compute_min,
-    bool compute_mean,
-    bool compute_median,
-    bool compute_max,
+    std::optional<bool> compute_min_raw,
+    std::optional<bool> compute_mean_raw,
+    std::optional<bool> compute_median_raw,
+    std::optional<bool> compute_max_raw,
     std::optional<pybind11::array> compute_quantiles,
-    bool compute_min_rank,
-    int num_threads
+    std::optional<bool> compute_min_rank_raw,
+    std::optional<int> num_threads
 ) {
     if (!effects.dtype().is(pybind11::dtype::of<double>())) {
         throw std::runtime_error("unexpected dtype for the effects array");
@@ -40,8 +40,13 @@ pybind11::list summarize_effects(
     const auto eptr = static_cast<const double*>(ebuffer.ptr);
 
     scran_markers::SummarizeEffectsOptions opt;
-    opt.num_threads = num_threads;
+    set_optional(opt.compute_min, compute_min_raw);
+    set_optional(opt.compute_mean, compute_mean_raw);
+    set_optional(opt.compute_median, compute_median_raw);
+    set_optional(opt.compute_max, compute_max_raw);
     const std::size_t num_quantiles = setup_quantile_options(compute_quantiles, opt.compute_quantiles);
+    set_optional(opt.compute_min_rank, compute_min_rank_raw);
+    set_optional(opt.num_threads, num_threads);
 
     std::vector<pybind11::array_t<double> > min, mean, median, max;
     std::vector<std::vector<pybind11::array_t<double> > > quantiles;
@@ -52,17 +57,17 @@ pybind11::list summarize_effects(
         num_groups,
         num_genes,
         groupwise,
-        compute_min,
+        opt.compute_min,
         min,
-        compute_mean,
+        opt.compute_mean,
         mean,
-        compute_median,
+        opt.compute_median,
         median,
-        compute_max,
+        opt.compute_max,
         max,
         num_quantiles,
         quantiles,
-        compute_min_rank,
+        opt.compute_min_rank,
         min_rank 
     );
 
@@ -70,21 +75,42 @@ pybind11::list summarize_effects(
 
     return format_summary_output(
         num_groups,
-        compute_min,
+        opt.compute_min,
         min,
-        compute_mean,
+        opt.compute_mean,
         mean,
-        compute_median,
+        opt.compute_median,
         median,
-        compute_max,
+        opt.compute_max,
         max,
         opt.compute_quantiles.has_value(),
         quantiles,
-        compute_min_rank,
+        opt.compute_min_rank,
         min_rank
     );
 }
 
+pybind11::dict summarize_effects_defaults() {
+    pybind11::dict output;
+
+    scran_markers::SummarizeEffectsOptions opt;
+    output["compute_min"] = opt.compute_min;
+    output["compute_mean"] = opt.compute_mean;
+    output["compute_median"] = opt.compute_median;
+    output["compute_max"] = opt.compute_max;
+
+    if (opt.compute_quantiles.has_value()) {
+        throw std::runtime_error("unexpected default for 'compute_quantiles'");
+    } else {
+        output["compute_quantiles"] = pybind11::none();
+    }
+    output["compute_min_rank"] = opt.compute_min_rank;
+    output["num_threads"] = opt.num_threads;
+
+    return output;
+}
+
 void init_summarize_effects(pybind11::module& m) {
     m.def("summarize_effects", &summarize_effects);
+    m.def("summarize_effects_defaults", &summarize_effects_defaults);
 }
