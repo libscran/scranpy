@@ -19,12 +19,19 @@ def test_center_size_factors():
     assert (sf2 == out).all()
     assert not numpy.allclose(sf2, sf)
 
-    # Works with a little bit of blocking.
+    # Works with defaults.
+    defs = scranpy.center_size_factors(sf, **scranpy.center_size_factors_defaults())
+    assert (out == defs).all()
+
+
+def test_center_size_factors_blocked():
+    sf = numpy.random.rand(100)
     block_levels = ["A", "B", "C"]
     block = []
     for i in range(len(sf)):
         block.append(block_levels[i % len(block_levels)])
 
+    out = scranpy.center_size_factors(sf)
     bout = scranpy.center_size_factors(sf, block=block)
     assert not numpy.allclose(bout, out)
 
@@ -32,7 +39,13 @@ def test_center_size_factors():
     Bmean = bout[[b == "B" for b in block]].mean()
     Cmean = bout[[b == "C" for b in block]].mean()
     assert numpy.allclose(min(Amean, Bmean, Cmean), 1)
+    assert not numpy.allclose(max(Amean, Bmean, Cmean), 1)
 
+    # Works with defaults.
+    defs = scranpy.center_size_factors(sf, block=block, **scranpy.center_size_factors_defaults())
+    assert (bout == defs).all()
+
+    # Works with other blocking modes.
     bout = scranpy.center_size_factors(sf, block=block, mode="per-block")
     assert not numpy.allclose(bout, out)
 

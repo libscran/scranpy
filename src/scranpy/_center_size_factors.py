@@ -76,7 +76,7 @@ def center_size_factors(
         local_sf, 
         blockind,
         nblocks,
-        mode == "lowest"
+        mode
     )
 
     return local_sf

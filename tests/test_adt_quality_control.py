@@ -27,6 +27,12 @@ def test_compute_adt_qc_metrics():
     named_qc = scranpy.compute_adt_qc_metrics(y, { "IgG": named_sub }, row_names=names)
     assert (qc["subset_sum"][0] == named_qc["subset_sum"][0]).all()
 
+    # Works with default values.
+    defs = scranpy.compute_adt_qc_metrics(y, { "IgG": sub }, **scranpy.compute_adt_qc_metrics_defaults())
+    assert (qc["sum"] == defs["sum"]).all()
+    assert (qc["detected"] == defs["detected"]).all()
+    assert (qc["subset_sum"]["IgG"] == defs["subset_sum"]["IgG"]).all()
+
 
 def test_suggest_adt_qc_thresholds_basic():
     y = (numpy.random.rand(100, 1000) * 5).astype(numpy.uint32)
@@ -48,6 +54,10 @@ def test_suggest_adt_qc_thresholds_basic():
     observed = scranpy.filter_adt_qc_metrics(nd_thresholds, qc)
     assert observed.dtype == numpy.dtype("bool")
     assert (expected == observed).all()
+
+    # Works with default values.
+    defs = scranpy.suggest_adt_qc_thresholds(qc, **scranpy.suggest_adt_qc_thresholds_defaults())
+    assert thresholds == defs
 
 
 def test_suggest_adt_qc_thresholds_blocked():
@@ -81,3 +91,8 @@ def test_suggest_adt_qc_thresholds_blocked():
     last = block == 2 
     last_observed = scranpy.filter_adt_qc_metrics(thresholds, qc[last,:], block=block[last])
     assert (observed[last] == last_observed).all()
+
+    # Works with default values.
+    res = scranpy.suggest_adt_qc_thresholds(qc, block=block)
+    defs = scranpy.suggest_adt_qc_thresholds(qc, block=block, **scranpy.suggest_adt_qc_thresholds_defaults())
+    assert res == defs

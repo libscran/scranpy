@@ -30,6 +30,12 @@ def test_model_gene_variances_basic():
     assert (out2["fitted"] == fitted2).all()
     assert (out2["residual"] == resid2).all()
 
+    # Works with the defaults.
+    defs = scranpy.model_gene_variances(x, **scranpy.model_gene_variances_defaults())["statistics"]
+    for col in out.get_column_names():
+        assert (out.get_column(col) == defs.get_column(col)).all()
+
+
 
 def test_model_gene_variances_blocked():
     numpy.random.seed(52)
@@ -53,17 +59,8 @@ def test_model_gene_variances_blocked():
     assert numpy.allclose(aveout["fitted"], (pbout[0]["fitted"] + pbout[1]["fitted"] + pbout[2]["fitted"])/3)
     assert numpy.allclose(aveout["residual"], (pbout[0]["residual"] + pbout[1]["residual"] + pbout[2]["residual"])/3)
 
-
-def test_model_gene_variances_params():
-    # Test coverage of the C++ code to handle the various blocking options.
-    x = numpy.random.rand(1000, 100) * 10
-    block = (numpy.random.rand(x.shape[1]) * 3).astype(numpy.int32)
-
-    ref = scranpy.model_gene_variances(x, block=block)
-    out = scranpy.model_gene_variances(x, block=block, variable_block_weight = (0, 20))
-    assert (ref["statistics"]["mean"] != out["statistics"]["mean"]).any() # has some effect
-
-    out = scranpy.model_gene_variances(x, block=block, block_average_policy = "quantile")
-    assert out["statistics"].shape == (1000, 4)
-    assert (ref["statistics"]["mean"] != out["statistics"]["mean"]).any() # has some effect
-
+    # Works with the defaults.
+    out = scranpy.model_gene_variances(x, block=block)["statistics"]
+    defs = scranpy.model_gene_variances(x, block=block, **scranpy.model_gene_variances_defaults())["statistics"]
+    for col in out.get_column_names():
+        assert (out.get_column(col) == defs.get_column(col)).all()

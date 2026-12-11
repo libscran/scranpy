@@ -16,6 +16,10 @@ def test_cluster_graph_multilevel():
         assert (lev >= 0).all()
         assert (lev < 1000).all()
 
+    # Same results with defaults.
+    defs = scranpy.cluster_graph(g, method="multilevel", **scranpy.cluster_graph_defaults())
+    assert (clust["membership"] == defs["membership"]).all()
+
     # Works without weights.
     ug = copy.copy(g)
     ug.weights = None
@@ -36,6 +40,10 @@ def test_cluster_graph_leiden():
     assert (clust["membership"] >= 0).all()
     assert (clust["membership"] < 1000).all()
 
+    # Same results with defaults.
+    defs = scranpy.cluster_graph(g, method="leiden", **scranpy.cluster_graph_defaults())
+    assert (clust["membership"] == defs["membership"]).all()
+
     # Works without weights.
     ug = copy.copy(g)
     ug.weights = None
@@ -55,6 +63,10 @@ def test_cluster_graph_walktrap():
     clust = scranpy.cluster_graph(g, method="walktrap")
     assert (clust["membership"] >= 0).all()
     assert (clust["membership"] < 1000).all()
+
+    # Same results with defaults.
+    defs = scranpy.cluster_graph(g, method="walktrap", **scranpy.cluster_graph_defaults())
+    assert (clust["membership"] == defs["membership"]).all()
 
     # Works without weights.
     ug = copy.copy(g)

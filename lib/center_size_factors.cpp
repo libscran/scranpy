@@ -15,7 +15,7 @@ void center_size_factors(
     pybind11::array size_factors,
     std::optional<pybind11::array> maybe_block,
     std::optional<Block> maybe_num_blocks,
-    bool lowest
+    std::optional<std::string> mode
 ) {
     const auto ncells = size_factors.size();
     auto iptr = const_cast<double*>(check_numpy_vector<double>(size_factors));
@@ -32,8 +32,17 @@ void center_size_factors(
         }
 
         scran_norm::CenterSizeFactorsBlockedOptions opt;
-        opt.block_mode = (lowest ? scran_norm::CenterBlockMode::LOWEST : scran_norm::CenterBlockMode::PER_BLOCK);
         opt.ignore_invalid = true;
+        if (mode.has_value()) {
+            if (*mode == "lowest") {
+                opt.block_mode = scran_norm::CenterBlockMode::LOWEST;
+            } else if (*mode == "per-block") {
+                opt.block_mode = scran_norm::CenterBlockMode::PER_BLOCK;
+            } else {
+                throw std::runtime_error("unknown choice '" + *mode + "' for 'mode'");
+            }
+        }
+
         scran_norm::center_size_factors_blocked(ncells, iptr, bptr, *maybe_num_blocks, opt);
 
     } else {

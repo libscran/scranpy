@@ -1,4 +1,4 @@
-from typing import Sequence, Any, Union
+from typing import Sequence, Any, Union, Optional
 
 import delayedarray
 import mattress
@@ -20,7 +20,8 @@ def normalize_counts(
     preserve_sparsity: Optional[bool] = None,
     delayed: bool = True
 ) -> Union[delayedarray.DelayedArray, mattress.InitializedMatrix]:
-    """Create a matrix of (log-transformed) normalized expression values.
+    """
+    Create a matrix of (log-transformed) normalized expression values.
     The normalization removes uninteresting per-cell differences due to sequencing efficiency and library size.
     The log-transformation ensures that any differences represent log-fold changes in downstream analysis steps; such relative changes in expression are more relevant than absolute changes.
 

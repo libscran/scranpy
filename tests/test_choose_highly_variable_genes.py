@@ -11,6 +11,12 @@ def test_choose_highly_variable_genes():
     other[out] = False
     assert stats[out].min() > stats[other].max()
 
+    # Check that defaults make sense.
+    out = scranpy.choose_highly_variable_genes(stats)
+    defs = scranpy.choose_highly_variable_genes(stats, **scranpy.choose_highly_variable_genes_defaults())
+    assert (out == defs).all()
+
+    # Correct behavior with Infs.
     out = scranpy.choose_highly_variable_genes(stats, top=numpy.inf)
     assert (out == numpy.array(range(len(stats)))).all()
 

@@ -12,6 +12,13 @@ def test_compute_crispr_qc_metrics():
     assert (qc["max_value"] == y.max(axis=0)).all()
     assert (qc["max_value"] == [y[m, i] for i, m in enumerate(qc["max_index"])]).all()
 
+    # Same results with the default parameters.
+    defs = scranpy.compute_crispr_qc_metrics(y, **scranpy.compute_crispr_qc_metrics_defaults())
+    assert (qc["sum"] == defs["sum"]).all()
+    assert (qc["detected"] == defs["detected"]).all()
+    assert (qc["max_value"] == defs["max_value"]).all()
+    assert (qc["max_index"] == defs["max_index"]).all()
+
 
 def test_suggest_crispr_qc_filters_basic():
     y = (numpy.random.rand(25, 1000) * 5).astype(numpy.uint32)
@@ -21,6 +28,10 @@ def test_suggest_crispr_qc_filters_basic():
     expected = qc["max_value"] >= thresholds["max_value"]
     observed = scranpy.filter_crispr_qc_metrics(thresholds, qc)
     assert (expected == observed).all()
+
+    # Works with default values.
+    defs = scranpy.suggest_crispr_qc_thresholds(qc, **scranpy.suggest_crispr_qc_thresholds_defaults())
+    assert thresholds == defs
 
 
 def test_suggest_crispr_qc_filters_blocked():
@@ -40,3 +51,8 @@ def test_suggest_crispr_qc_filters_blocked():
     last = block == 2 
     last_observed = scranpy.filter_crispr_qc_metrics(thresholds, qc[last,:], block=block[last])
     assert (observed[last] == last_observed).all()
+
+    # Works with default values.
+    res = scranpy.suggest_crispr_qc_thresholds(qc, block=block)
+    defs = scranpy.suggest_crispr_qc_thresholds(qc, block=block, **scranpy.suggest_crispr_qc_thresholds_defaults())
+    assert res == defs
