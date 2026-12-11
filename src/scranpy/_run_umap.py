@@ -9,29 +9,29 @@ from . import _lib_scranpy as lib
 def run_umap(
     x: Union[numpy.ndarray, knncolle.FindKnnResults, knncolle.Index],
     num_dim: int = 2,
-    parallel_optimization: bool = False,
-    local_connectivity: float = 1,
-    bandwidth: float = 1,
-    mix_ratio: float = 1,
-    spread: float = 1,
-    min_dist: float = 0.1, 
+    local_connectivity: Optional[float] = None,
+    bandwidth: Optional[float] = None,
+    mix_ratio: Optional[float] = None,
+    spread: Optional[float] = None,
+    min_dist: Optional[float] = None, 
     a: Optional[float] = None,
     b: Optional[float] = None,
-    repulsion_strength: float = 1,
-    initialize_method: Literal["spectral", "random", "none"] = "spectral",
+    repulsion_strength: Optional[float] = None,
+    initialize_method: Optional[str] = None,
     initial_coordinates: Optional[numpy.array] = None,
-    initialize_random_on_spectral_fail: bool = True,
-    initialize_spectral_scale: float = 10,
-    initialize_spectral_jitter: bool = False,
-    initialize_spectral_jitter_sd: float = 0.0001,
-    initialize_random_scale: float = 10,
-    initialize_seed: int = 9876543210,
+    initialize_random_on_spectral_fail: Optional[bool] = None,
+    initialize_spectral_scale: Optional[float] = None,
+    initialize_spectral_jitter: Optional[bool] = None,
+    initialize_spectral_jitter_sd: Optional[float] = None, 
+    initialize_random_scale: Optional[float] = None,
+    initialize_seed: Optional[int] = None, 
     num_epochs: Optional[int] = None,
-    learning_rate: float = 1,
-    negative_sample_rate: float = 5,
-    num_neighbors: int = 15, 
-    optimize_seed: int = 1234567890, 
-    num_threads: int = 1,
+    learning_rate: Optional[float] = None,
+    negative_sample_rate: Optional[float] = None,
+    num_neighbors: Optional[int] = None, 
+    optimize_seed: Optional[int] = None, 
+    num_threads: Optional[int] = None,
+    num_threads_optimize: Optional[int] = None,
     nn_parameters: knncolle.Parameters = knncolle.AnnoyParameters()
 ) -> numpy.ndarray:
     """Compute UMAP coordinates to visualize similarities between cells.
@@ -51,24 +51,31 @@ def run_umap(
             Number of nearest neighbors that are assumed to be always connected, with maximum membership confidence.
             Larger values increase the connectivity of the embedding and reduce the focus on local structure.
             This may be a fractional number of neighbors, in which case interpolation is performed when computing the membership confidence.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
 
         bandwidth:
             Effective bandwidth of the kernel when converting the distance to a neighbor into a fuzzy set membership confidence.
             Larger values reduce the decay in confidence with respect to distance, increasing connectivity and favoring global structure. 
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
 
         mix_ratio
             Number between 0 and 1 specifying the mixing ratio when combining fuzzy sets.
             A mixing ratio of 1 will take the union of confidences, a ratio of 0 will take the intersection, and intermediate values will interpolate between them.
             Larger values favor connectivity and more global structure.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
 
         spread:
             Scale of the coordinates of the final low-dimensional embedding.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Ignored if ``a`` and ``b`` are provided.
 
         min_dist:
             Minimum distance between observations in the final low-dimensional embedding.
             Smaller values will increase local clustering while larger values favor a more even distribution of observations throughout the low-dimensional space.
             This is interpreted relative to ``spread``.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Ignored if ``a`` and ``b`` are provided.
 
         a:
@@ -84,66 +91,92 @@ def run_umap(
         repulsion_strength
             Modifier for the repulsive force.
             Larger values increase repulsion and favor local structure.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
 
         initialize_method:
             How to initialize the embedding.
 
-            - ``spectral``: spectral decomposition of the normalized graph Laplacian.
+            - ``"spectral"``: spectral decomposition of the normalized graph Laplacian.
               Specifically, the initial coordinates are defined from the eigenvectors corresponding to the smallest non-zero eigenvalues.
               This fails in the presence of multiple graph components or if the approximate SVD fails to converge.
-            - ``random``:  fills the embedding with random draws from a normal distribution.
-            - ``none``: uses initial values from ``initial_coordinates``.
+            - ``"random"``:  fills the embedding with random draws from a normal distribution.
+            - ``"none"``: uses initial values from ``initial_coordinates``.
+
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
 
         initialize_random_on_spectral_fail:
             Whether to fall back to random sampling (i.e., ``random``) if spectral initialization fails due to the presence of multiple components in the graph.
-            If False, the values in ``initial_coordinates`` will be used instead, i.e., same as ``none``.
+            If ``False``, the values in ``initial_coordinates`` will be used instead, i.e., same as ``none``.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Only relevant if ``initialize_method = "spectral"`` and spectral initialization fails.
 
         initialize_spectral_scale:
             Maximum absolute magnitude of the coordinates after spectral initialization.
             The default is chosen to avoid outlier observations with large absolute distances that may interfere with optimization.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Only relevant if ``initialize_method = "spectral"`` and spectral initialization does not fail.
 
         initialize_spectral_jitter:
             Whether to jitter coordinates after spectral initialization to separate duplicate observations (e.g., to avoid overplotting).
             This is done using normally-distributed noise of mean zero and standard deviation of ``initialize_spectral_jitter_sd``.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Only relevant if ``initialize_method = "spectral"`` and spectral initialization does not fail.
 
         initialize_spectral_jitter_sd
             Standard deviation of the jitter to apply after spectral initialization.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Only relevant if ``initialize_method = "spectral"`` and spectral initialization does not fail and ``initialize_spectral_jitter = True``.
 
         initialize.random.scale:
             Scale of the randomly generated initial coordinates.
             Coordinates are sampled from a uniform distribution from [-x, x) where x is ``initialize_random_scale``.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Only relevant if ``initialize_method = "random"``,
             or ``initialize_method = "spectral"`` and spectral initialization fails and ``initialize_random_on_spectral_fail = True``.
 
         initialize_seed:
             Seed for the random number generation during initialization.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Only relevant if ``initialize_method = "random"``,
             or ``initialize_method = "spectral"`` and ``initialize_spectral_jitter = True``;
             or ``initialize_method = "spectral"`` and spectral initialization fails and ``initialize_random_on_spectral_fail = True``.
 
         initial_coordinates:
             Double-precision matrix of initial coordinates with number of rows and columns equal to the number of observations and ``num_dim``, respectively.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Only relevant if ``initialize_method = "none"``;
             or ``initialize_method = "spectral"`` and spectral initialization fails and ``initialize_random_on_spectral_fail = False``.
 
         num_epochs:
             Number of epochs to perform.
-            If set to None, an appropriate number of epochs is chosen based on the number of points in ``x``.
+            If ``None``, an appropriate number of epochs is chosen based on the number of points in ``x``.
 
         num_neighbors:
             Number of neighbors to use in the UMAP algorithm.
             Larger values cause the embedding to focus on global structure.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
             Ignored if ``x`` is a :py:class:`~knncolle.find_knn.FindKnnResults` object.
 
         optimize_seed:
             Integer scalar specifying the seed to use. 
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
 
         num_threads:
-            Number of threads to use.
+            Number of threads to use, mostly for UMAP initialization.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
+
+        num_threads_optimize:
+            Number of threads to use for parallelized layout optimization.
+            This uses busy-waiting so the numebr of available cores should be no less than ``num_threads_optimize``.
+            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.
 
         nn_parameters:
             The algorithm to use for the nearest-neighbor search.
@@ -170,12 +203,19 @@ def run_umap(
     else:
         if not isinstance(x, knncolle.Index):
             x = knncolle.build_index(nn_parameters, x.T)
+
+        defs = run_umap_defaults()
+        if num_neighbors is None:
+            num_neighbors = defs["num_neighbors"]
+        if num_threads is None:
+            num_threads = defs["num_threads"]
+
         x = knncolle.find_knn(x, num_neighbors=num_neighbors, num_threads=num_threads)
         nnidx = x.index
         nndist = x.distance
 
     if initial_coordinates is not None:
-        initial_coordinates = initial_coordinates.T
+        initial_coordinates = numpy.array(initial_coordinates.T, copy=None, order="F", dtype=numpy.float64)
 
     out = lib.run_umap(
         nnidx,
@@ -201,7 +241,20 @@ def run_umap(
         learning_rate,
         negative_sample_rate,
         optimize_seed,
-        num_threads
+        num_threads,
+        num_threads_optimize
     )
 
     return out.transpose()
+
+
+def run_umap_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~run_umap`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.run_umap_defaults()
+    """
+    return lib.run_umap_defaults()

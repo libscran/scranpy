@@ -20,14 +20,20 @@ def test_aggregate_across_genes_unweighted():
     for i, ss in enumerate(sets):
         assert numpy.allclose(agg[i], x[ss,:].sum(axis=0))
 
-    agg = scranpy.aggregate_across_genes(x, sets, average=True)
+    # Works with averaging.
+    aveagg = scranpy.aggregate_across_genes(x, sets, average=True)
     for i, ss in enumerate(sets):
-        assert numpy.allclose(agg[i], x[ss,:].mean(axis=0))
+        assert numpy.allclose(aveagg[i], x[ss,:].mean(axis=0))
 
     # Works with set names.
     names = ["foo", "bar", "whee"]
-    agg = scranpy.aggregate_across_genes(x, biocutils.NamedList(sets, names))
-    assert agg.get_names().as_list() == names
+    namedagg = scranpy.aggregate_across_genes(x, biocutils.NamedList(sets, names))
+    assert namedagg.get_names().as_list() == names
+
+    # Works with default values.
+    defs = scranpy.aggregate_across_genes(x, sets, **scranpy.aggregate_across_genes_defaults())
+    for i, dvec in enumerate(defs):
+        assert (dvec == agg[i]).all()
 
 
 def test_aggregate_across_genes_weighted():

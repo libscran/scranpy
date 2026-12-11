@@ -4,7 +4,7 @@ import numpy
 
 def test_run_pca_simple():
     normed = numpy.random.rand(1000, 100) * 10
-    pcs = scranpy.run_pca(normed, number=25)
+    pcs = scranpy.run_pca(normed)
     assert "block_ids" not in pcs.get_names()
 
     assert (numpy.abs(pcs["components"].mean(axis=1)) < 1e-8).all()
@@ -23,12 +23,16 @@ def test_run_pca_simple():
     spcs = scranpy.run_pca(normed, scale=True)
     assert len(spcs["scale"]) == 1000
 
+    # Same results with defaults.
+    defaults = scranpy.run_pca(normed, **scranpy.run_pca_defaults())
+    assert (pcs["components"] == defaults["components"]).all()
+    assert (pcs["rotation"] == defaults["rotation"]).all()
+
 
 def test_run_pca_blocked():
-    numpy.random.seed(52)
     normed = numpy.random.rand(1000, 100) * 10
     block = (numpy.random.rand(normed.shape[1]) * 3).astype(numpy.int32)
-    pcs = scranpy.run_pca(normed, number=25, block=block)
+    pcs = scranpy.run_pca(normed, block=block)
     assert pcs["block_ids"] == [0,1,2]
 
     assert (numpy.abs(pcs["components"].mean(axis=1)) < 1e-8).all()
@@ -46,14 +50,25 @@ def test_run_pca_blocked():
     assert pcs["rotation"].shape == (1000, 25)
 
     # Check that the PCs are different from the unblocked case.
-    ref = scranpy.run_pca(normed, number=25)
+    ref = scranpy.run_pca(normed)
     assert (ref["components"] != pcs["components"]).all()
+
+    # Same results with defaults.
+    defaults = scranpy.run_pca(normed, block=block, **scranpy.run_pca_defaults())
+    assert (pcs["components"] == defaults["components"]).all()
+    assert (pcs["rotation"] == defaults["rotation"]).all()
+
+    # Trying some other options.
+    pcs2 = scranpy.run_pca(normed, block=block, block_weight_policy="equal")
+    assert (pcs["components"] != pcs2["components"]).all()
+    pcs2 = scranpy.run_pca(normed, block=block, variable_block_weight=(0.0, 20.0))
+    assert (pcs["components"] != pcs2["components"]).all()
 
 
 def test_run_pca_residuals():
     normed = numpy.random.rand(1000, 100) * 10
     block = (numpy.random.rand(normed.shape[1]) * 3).astype(numpy.int32)
-    pcs = scranpy.run_pca(normed, number=10, block=block, components_from_residuals=True)
+    pcs = scranpy.run_pca(normed, number=10, block=block, center_scores_by_block=True)
 
     assert (numpy.abs(pcs["components"].mean(axis=1)) < 1e-8).all()
     assert pcs["components"].shape[0] == 10

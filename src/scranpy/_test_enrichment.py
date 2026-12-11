@@ -1,4 +1,4 @@
-from typing import Sequence, Union
+from typing import Sequence, Union, Optional
 
 import numpy
 
@@ -20,10 +20,11 @@ def test_enrichment(
     x: Sequence,
     sets: Union[dict, Sequence],
     universe: Union[int, Sequence],
-    log: bool = False,
+    log: Optional[bool] = None,
     num_threads: int = 1
 ) -> numpy.ndarray:
-    """Perform a hypergeometric test for enrichment of interesting genes (e.g., markers) in one or more pre-defined gene sets.
+    """
+    Perform a hypergeometric test for enrichment of interesting genes (e.g., markers) in one or more pre-defined gene sets.
 
     Args:
         x: 
@@ -43,6 +44,7 @@ def test_enrichment(
 
         log:
             Whether to report the log-transformed p-values.
+            If ``None``, the default value from :py:func:`~test_enrichment_defaults` is used.
 
         num_threads: 
             Number of threads to use.
@@ -87,3 +89,15 @@ def test_enrichment(
         log,
         num_threads
     )
+
+
+def test_enrichment_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~test_enrichment`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.test_enrichment_defaults()
+    """
+    return lib.test_enrichment_defaults()

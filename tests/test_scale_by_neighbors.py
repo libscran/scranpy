@@ -15,6 +15,11 @@ def test_scale_by_neighbors():
     assert len(out["scaling"]) == 3
     assert out["combined"].shape == (65, 200)
 
+    # Trying with all defaults.
+    defs = scranpy.scale_by_neighbors(embeddings, nn_parameters=knncolle.VptreeParameters(), **scranpy.scale_by_neighbors_defaults())
+    assert (out["scaling"] == defs["scaling"]).all()
+    assert (out["combined"] == defs["combined"]).all()
+
     # Comparing it to a reference calculation.
     manual_knn_dist = []
     k = 20
@@ -41,3 +46,7 @@ def test_scale_by_neighbors_blocked():
     assert len(out["scaling"]) == 3
     assert out["combined"].shape == (65, 200)
 
+    # Trying with all defaults.
+    defs = scranpy.scale_by_neighbors(embeddings, block=block, nn_parameters=knncolle.VptreeParameters(), **scranpy.scale_by_neighbors_defaults())
+    assert (out["scaling"] == defs["scaling"]).all()
+    assert (out["combined"] == defs["combined"]).all()

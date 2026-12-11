@@ -16,12 +16,20 @@ def test_cluster_graph_multilevel():
         assert (lev >= 0).all()
         assert (lev < 1000).all()
 
+    # Same results with defaults.
+    defs = scranpy.cluster_graph(g, method="multilevel", **scranpy.cluster_graph_defaults())
+    assert (clust["membership"] == defs["membership"]).all()
+
     # Works without weights.
     ug = copy.copy(g)
     ug.weights = None
     uclust = scranpy.cluster_graph(ug, method="multilevel")
     assert (uclust["membership"] >= 0).all()
     assert (uclust["membership"] < 1000).all()
+
+    # Works with a different seed
+    sclust = scranpy.cluster_graph(g, method="multilevel", seed=99)
+    assert (sclust["membership"] == scranpy.cluster_graph(g, method="multilevel", multilevel_seed=99)["membership"]).all()
 
 
 def test_cluster_graph_leiden():
@@ -32,12 +40,20 @@ def test_cluster_graph_leiden():
     assert (clust["membership"] >= 0).all()
     assert (clust["membership"] < 1000).all()
 
+    # Same results with defaults.
+    defs = scranpy.cluster_graph(g, method="leiden", **scranpy.cluster_graph_defaults())
+    assert (clust["membership"] == defs["membership"]).all()
+
     # Works without weights.
     ug = copy.copy(g)
     ug.weights = None
     uclust = scranpy.cluster_graph(ug, leiden_objective="cpm", method="leiden")
     assert (uclust["membership"] >= 0).all()
     assert (uclust["membership"] < 1000).all()
+
+    # Works with a different seed
+    sclust = scranpy.cluster_graph(g, method="leiden", seed=99)
+    assert (sclust["membership"] == scranpy.cluster_graph(g, method="leiden", leiden_seed=99)["membership"]).all()
 
 
 def test_cluster_graph_walktrap():
@@ -47,6 +63,10 @@ def test_cluster_graph_walktrap():
     clust = scranpy.cluster_graph(g, method="walktrap")
     assert (clust["membership"] >= 0).all()
     assert (clust["membership"] < 1000).all()
+
+    # Same results with defaults.
+    defs = scranpy.cluster_graph(g, method="walktrap", **scranpy.cluster_graph_defaults())
+    assert (clust["membership"] == defs["membership"]).all()
 
     # Works without weights.
     ug = copy.copy(g)

@@ -9,11 +9,11 @@ from . import _lib_scranpy as lib
 
 def scale_by_neighbors(
     x: Sequence,
-    num_neighbors: int = 20,
+    num_neighbors: Optional[int] = None,
     block: Optional[Sequence] = None,
-    block_weight_policy: Literal["variable", "equal", "none"] = "variable",
-    variable_block_weight: Tuple = (0, 1000),
-    num_threads: int = 1,
+    block_weight_policy: Optional[str] = None,
+    variable_block_weight: Optional[Tuple] = None,
+    num_threads: Optional[int] = None,
     weights: Optional[Sequence] = None,
     nn_parameters: knncolle.Parameters = knncolle.AnnoyParameters()
 ) -> biocutils.NamedList:
@@ -29,6 +29,23 @@ def scale_by_neighbors(
 
         num_neighbors:
             Number of neighbors to use to define the scaling factor.
+
+        block:
+           Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.
+           Alternatively ``None``, if all cells are from the same block.
+
+        block_weight_policy:
+            Policy to use for weighting different blocks when computing the average for each statistic.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
+
+            Only used if ``block`` is provided.
+
+        variable_block_weight:
+            Parameters for variable block weighting.
+            This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
+
+            Only used if ``block`` is provided and ``block_weight_policy = "variable"``.
 
         num_threads
             Number of threads to use.
@@ -99,3 +116,15 @@ def scale_by_neighbors(
     combined = numpy.concatenate(copies, axis=0)
 
     return biocutils.NamedList([scaling, combined], ["scaling", "combined"])
+
+
+def scale_by_neighbors_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~scale_by_neighbors`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.scale_by_neighbors_defaults()
+    """
+    return lib.scale_by_neighbors_defaults()

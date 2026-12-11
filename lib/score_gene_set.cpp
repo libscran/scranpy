@@ -15,30 +15,30 @@
 
 pybind11::tuple score_gene_set(
     std::uintptr_t x,
-    int rank,
+    std::optional<int> rank,
+    std::optional<bool> scale,
+    std::optional<int> irlba_work,
+    std::optional<int> irlba_iterations,
+    std::optional<int> irlba_seed,
     std::optional<pybind11::array> maybe_block,
     std::optional<Block> maybe_num_blocks,
-    std::string block_weight_policy,
-    pybind11::tuple variable_block_weight,
-    bool scale,
-    bool realized,
-    int irlba_work,
-    int irlba_iterations,
-    int irlba_seed,
-    int num_threads
+    std::optional<std::string> block_weight_policy,
+    std::optional<pybind11::tuple> variable_block_weight,
+    std::optional<bool> realized,
+    std::optional<int> num_threads
 ) {
     const auto& matrix = *(mattress::cast(x)->ptr);
 
     gsdecon::Options opt;
-    opt.rank = rank;
-    opt.scale = scale;
-    opt.block_weight_policy = parse_block_weight_policy(block_weight_policy);
-    opt.variable_block_weight_parameters = parse_variable_block_weight(variable_block_weight);
-    opt.realize_matrix = realized;
-    opt.irlba_options.extra_work = irlba_work;
-    opt.irlba_options.max_iterations = irlba_iterations;
-    opt.irlba_options.seed = irlba_seed;
-    opt.num_threads = num_threads;
+    set_optional(opt.rank, rank);
+    set_optional(opt.scale, scale);
+    set_optional(opt.irlba_options.extra_work, irlba_work);
+    set_optional(opt.irlba_options.max_iterations, irlba_iterations);
+    set_optional(opt.irlba_options.seed, irlba_seed);
+    set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+    set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
+    set_optional(opt.realize_matrix, realized);
+    set_optional(opt.num_threads, num_threads);
 
     const auto NR = matrix.nrow();
     const auto NC = matrix.ncol();
@@ -67,6 +67,22 @@ pybind11::tuple score_gene_set(
     return output;
 }
 
+pybind11::dict score_gene_set_defaults() {
+    gsdecon::Options opt;
+    pybind11::dict output;
+    output["rank"] = opt.rank;
+    output["scale"] = opt.scale;
+    output["extra_work"] = opt.irlba_options.extra_work;
+    output["iterations"] = opt.irlba_options.max_iterations;
+    output["seed"] = opt.irlba_options.seed;
+    output["block_weight_policy"] = report_block_weight_policy(opt.block_weight_policy);
+    output["variable_block_weight"] = report_variable_block_weight(opt.variable_block_weight_parameters);
+    output["realized"] = opt.realize_matrix;
+    output["num_threads"] = opt.num_threads;
+    return output;
+}
+
 void init_score_gene_set(pybind11::module& m) {
     m.def("score_gene_set", &score_gene_set);
+    m.def("score_gene_set_defaults", &score_gene_set_defaults);
 }

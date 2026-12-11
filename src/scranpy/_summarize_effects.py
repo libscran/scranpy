@@ -18,17 +18,17 @@ def _fix_summary_quantiles(payload: dict, ngenes: int, qin: Optional[Sequence[fl
 
 def summarize_effects(
     effects: numpy.ndarray,
-    compute_min: bool = True,
-    compute_mean: bool = True,
-    compute_median: bool = True,
-    compute_max: bool = True,
+    compute_min: Optional[bool] = None,
+    compute_mean: Optional[bool] = None,
+    compute_median: Optional[bool] = None,
+    compute_max: Optional[bool] = None,
     compute_quantiles: Optional[Sequence] = None,
-    compute_min_rank: bool = True,
-    num_threads: int = 1
+    compute_min_rank: Optional[bool] = None,
+    num_threads: Optional[int] = None 
 ) -> biocutils.NamedList: 
-    """For each group, summarize the effect sizes for all pairwise comparisons
-    to other groups. This yields a set of summary statistics that can be used
-    to rank marker genes for each group.
+    """
+    For each group, summarize the effect sizes for all pairwise comparisons to other groups.
+    This yields a set of summary statistics that can be used to rank marker genes for each group.
 
     Args:
         effects:
@@ -39,15 +39,19 @@ def summarize_effects(
 
         compute_min:
             Whether to compute the minimum as a summary statistic for each effect size.
+            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.
 
         compute_mean:
             Whether to compute the mean as a summary statistic for each effect size.
+            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.
 
         compute_median:
             Whether to compute the median as a summary statistic for each effect size.
+            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.
 
         compute_max:
             Whether to compute the maximum as a summary statistic for each effect size.
+            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.
 
         compute_quantiles:
             Probabilities of quantiles to compute as summary statistics for each effect size.
@@ -56,10 +60,11 @@ def summarize_effects(
 
         compute_min_rank:
             Whether to compute the mininum rank as a summary statistic for each effect size.
-            If ``None``, no quantiles are computed.
+            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` of length equal to the number of groups (i.e., the extents of the first two dimensions of ``effects``).
@@ -113,3 +118,15 @@ def summarize_effects(
         output.append(biocframe.BiocFrame(val, number_of_rows=ngenes))
 
     return output
+
+
+def summarize_effects_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~summarize_effects`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.summarize_effects_defaults()
+    """
+    return lib.summarize_effects_defaults()

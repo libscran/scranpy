@@ -26,6 +26,12 @@ def test_aggregate_across_cells_single():
         detected_expected = (submat > 0).sum(axis=1)
         assert numpy.allclose(detected_expected, agg["detected"][:,u])
 
+    # Works with default values.
+    defs = scranpy.aggregate_across_cells(x, (clusters,), **scranpy.aggregate_across_cells_defaults())
+    assert agg["combinations"] == defs["combinations"]
+    assert (agg["sum"] == defs["sum"]).all()
+    assert (agg["detected"] == defs["detected"]).all()
+
 
 def test_aggregate_across_cells_multiple():
     numpy.random.seed(692)

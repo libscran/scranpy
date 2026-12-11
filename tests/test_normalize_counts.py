@@ -19,6 +19,11 @@ def test_normalize_counts():
     assert numpy.isclose(y[0,:], ptr2.get(True, 0)).all()
     assert numpy.isclose(y[:,99], ptr2.get(False, 99)).all()
 
+    # Same results with defaults.
+    defs = scranpy.normalize_counts(ptr, sf, **scranpy.normalize_counts_defaults())
+    assert numpy.isclose(y[0,:], defs.get(True, 0)).all()
+    assert numpy.isclose(y[:,99], defs.get(False, 99)).all()
+
     y = scranpy.normalize_counts(x, sf, delayed=False)
     assert isinstance(y, numpy.ndarray)
     assert numpy.isclose(y[0,:], ptr2.get(True, 0)).all()

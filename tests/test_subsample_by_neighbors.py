@@ -8,11 +8,19 @@ def test_subsample_by_neighbors():
     numpy.random.seed(10000)
     x = numpy.asfortranarray(numpy.random.randn(10, 1000))
 
-    keep = scranpy.subsample_by_neighbors(x, num_neighbors=5, min_remaining=2)
-    assert len(keep) < x.shape[1]
-    assert keep.min() >= 0
-    assert keep.max() < x.shape[1]
+    res = scranpy.subsample_by_neighbors(x)
+    assert len(res) < x.shape[1]
+    assert res.min() >= 0
+    assert res.max() < x.shape[1]
 
+    par = scranpy.subsample_by_neighbors(x, num_threads = 2)
+    assert (res == par).all()
+
+    defs = scranpy.subsample_by_neighbors(x, **scranpy.subsample_by_neighbors_defaults())
+    assert (res == defs).all()
+
+    # Check that number of neighbors has an effect.
+    keep = scranpy.subsample_by_neighbors(x, num_neighbors=5, min_remaining=2)
     keep2 = scranpy.subsample_by_neighbors(x, num_neighbors=10, min_remaining=2)
     assert len(keep2) < len(keep)
     assert keep.min() >= 0

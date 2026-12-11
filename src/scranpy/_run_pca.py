@@ -9,18 +9,18 @@ from . import _lib_scranpy as lib
 
 def run_pca(
     x: Any,
-    number: int = 25,
-    scale: bool = False,
+    number: Optional[int] = None,
+    scale: Optional[bool] = None,
+    extra_work: Optional[int] = None,
+    iterations: Optional[int] = None,
+    seed: Optional[int] = None,
     block: Optional[Sequence] = None, 
-    block_weight_policy: Literal["variable", "equal", "none"] = "variable",
-    variable_block_weight: Tuple = (0, 1000),
+    block_weight_policy: Optional[str] = None,
+    variable_block_weight: Optional[Tuple] = None,
+    center_scores_by_block: Optional[bool] = None,
     subset: Optional[Sequence] = None,
-    components_from_residuals: bool = False,
-    extra_work: int = 7,
-    iterations: int = 1000,
-    seed: int = 5489,
-    realized: bool = True,
-    num_threads: int =1
+    realized: Optional[bool] = None,
+    num_threads: Optional[int] = None
 ) -> biocutils.NamedList:
     """
     Run a PCA on the gene-by-cell log-expression matrix to obtain a low-dimensional representation for downstream analyses.
@@ -32,9 +32,23 @@ def run_pca(
 
         number:
             Number of PCs to retain.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
 
         scale:
             Whether to scale all genes to have the same variance.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
+
+        extra_work:
+            Number of extra dimensions for the IRLBA workspace.
+            If ``None``, it defaults to ``number``.
+
+        iterations:
+            Maximum number of restart iterations for IRLBA.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
+
+        seed:
+            Seed for the initial random vector in IRLBA.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
 
         block:
            Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.
@@ -42,33 +56,38 @@ def run_pca(
 
         block_weight_policy:
             Policy to use for weighting different blocks when computing the average for each statistic.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
+
             Only used if ``block`` is provided.
 
         variable_block_weight:
             Parameters for variable block weighting.
             This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
+
             Only used if ``block`` is provided and ``block_weight_policy = "variable"``.
 
-        components_from_residuals:
-            Whether to compute the PC scores from the residuals in the presence of a blocking factor.
-            If ``False``, the residuals are only used to compute the rotation matrix, and the original expression values of the cells are projected onto this new space.
+        center_scores_by_block:
+            Whether to center the PC scores in each block to remove systematic differences.
+            This assumes that all blocks have the same subpopulation composition and the inter-block differences are consistent for all cell subpopulations.
+            If ``False``, the centroid of all cells is shifted to the origin, and no attempt is made to explicitly remove any differences between blocks.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
+
             Only used if ``block`` is provided.
 
-        extra_work:
-            Number of extra dimensions for the IRLBA workspace.
-
-        iterations:
-            Maximum number of restart iterations for IRLBA.
-
-        seed:
-            Seed for the initial random vector in IRLBA.
+        subset:
+           Array containing the row indices of the subset of genes to use in the PCA.
+           This is different from just providing ``x[subset,:]`` as all genes will still be reported in the rotation matrix, including those not in the subset.
+           Alternatively ``None``, if all genes are to be used.
 
         realized:
             Whether to realize ``x`` into an optimal memory layout for IRLBA.
             This speeds up computation at the cost of increased memory usage.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.
@@ -112,18 +131,18 @@ def run_pca(
     mat = mattress.initialize(x)
     output = lib.run_pca(
         mat.ptr,
-        number,
         blockind,
         nblocks,
-        block_weight_policy,
-        variable_block_weight,
-        components_from_residuals,
-        scale,
         subset,
-        realized,
+        number,
+        scale,
         extra_work,
         iterations,
         seed,
+        block_weight_policy,
+        variable_block_weight,
+        center_scores_by_block,
+        realized,
         num_threads
     )
 
@@ -131,3 +150,15 @@ def run_pca(
         output["block_ids"] = blocklev
 
     return biocutils.NamedList.from_dict(output)
+
+
+def run_pca_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~run_pca`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.run_pca_defaults()
+    """
+    return lib.run_pca_defaults()

@@ -15,34 +15,34 @@ except PackageNotFoundError:  # pragma: no cover
 finally:
     del version, PackageNotFoundError
 
-from ._adt_quality_control import compute_adt_qc_metrics, suggest_adt_qc_thresholds, filter_adt_qc_metrics
-from ._rna_quality_control import compute_rna_qc_metrics, suggest_rna_qc_thresholds, filter_rna_qc_metrics
-from ._crispr_quality_control import compute_crispr_qc_metrics, suggest_crispr_qc_thresholds, filter_crispr_qc_metrics
-from ._normalize_counts import normalize_counts
-from ._center_size_factors import center_size_factors
-from ._sanitize_size_factors import sanitize_size_factors
-from ._compute_clrm1_factors import compute_clrm1_factors
-from ._choose_pseudo_count import choose_pseudo_count
-from ._model_gene_variances import model_gene_variances
-from ._fit_variance_trend import fit_variance_trend
-from ._choose_highly_variable_genes import choose_highly_variable_genes
-from ._run_pca import run_pca
-from ._run_tsne import run_tsne, tsne_perplexity_to_neighbors
-from ._run_umap import run_umap
-from ._build_snn_graph import build_snn_graph
-from ._cluster_graph import cluster_graph
-from ._cluster_kmeans import cluster_kmeans
+from ._adt_quality_control import compute_adt_qc_metrics, compute_adt_qc_metrics_defaults, suggest_adt_qc_thresholds, suggest_adt_qc_thresholds_defaults, filter_adt_qc_metrics
+from ._rna_quality_control import compute_rna_qc_metrics, compute_rna_qc_metrics_defaults, suggest_rna_qc_thresholds, suggest_rna_qc_thresholds_defaults, filter_rna_qc_metrics
+from ._crispr_quality_control import compute_crispr_qc_metrics, compute_crispr_qc_metrics_defaults, suggest_crispr_qc_thresholds, suggest_crispr_qc_thresholds_defaults, filter_crispr_qc_metrics
+from ._normalize_counts import normalize_counts, normalize_counts_defaults
+from ._center_size_factors import center_size_factors, center_size_factors_defaults
+from ._sanitize_size_factors import sanitize_size_factors, sanitize_size_factors_defaults
+from ._compute_clrm1_factors import compute_clrm1_factors, compute_clrm1_factors_defaults
+from ._choose_pseudo_count import choose_pseudo_count, choose_pseudo_count_defaults
+from ._model_gene_variances import model_gene_variances, model_gene_variances_defaults
+from ._fit_variance_trend import fit_variance_trend, fit_variance_trend_defaults
+from ._choose_highly_variable_genes import choose_highly_variable_genes, choose_highly_variable_genes_defaults
+from ._run_pca import run_pca, run_pca_defaults
+from ._run_tsne import run_tsne, tsne_perplexity_to_neighbors, run_tsne_defaults
+from ._run_umap import run_umap, run_umap_defaults
+from ._build_snn_graph import build_snn_graph, build_snn_graph_defaults
+from ._cluster_graph import cluster_graph, cluster_graph_defaults
+from ._cluster_kmeans import cluster_kmeans, cluster_kmeans_defaults
 from ._run_all_neighbor_steps import run_all_neighbor_steps
-from ._score_markers import score_markers
-from ._summarize_effects import summarize_effects
-from ._aggregate_across_cells import aggregate_across_cells
-from ._aggregate_across_genes import aggregate_across_genes
+from ._score_markers import score_markers, score_markers_defaults
+from ._summarize_effects import summarize_effects, summarize_effects_defaults
+from ._aggregate_across_cells import aggregate_across_cells, aggregate_across_cells_defaults
+from ._aggregate_across_genes import aggregate_across_genes, aggregate_across_genes_defaults
 from ._combine_factors import combine_factors
-from ._correct_mnn import correct_mnn
-from ._subsample_by_neighbors import subsample_by_neighbors
-from ._scale_by_neighbors import scale_by_neighbors
-from ._score_gene_set import score_gene_set
-from ._test_enrichment import test_enrichment
+from ._correct_mnn import correct_mnn, correct_mnn_defaults
+from ._subsample_by_neighbors import subsample_by_neighbors, subsample_by_neighbors_defaults
+from ._scale_by_neighbors import scale_by_neighbors, scale_by_neighbors_defaults
+from ._score_gene_set import score_gene_set, score_gene_set_defaults
+from ._test_enrichment import test_enrichment, test_enrichment_defaults
 
 
 import biocutils

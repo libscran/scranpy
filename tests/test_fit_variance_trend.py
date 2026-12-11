@@ -14,11 +14,16 @@ def test_fit_variance_trend():
     assert (out2["residual"] == out["residual"]).all()
 
     # Responds to the various options.
-    out2["fitted"], resids2 = scranpy.fit_variance_trend(x, y, use_min_width=True, min_width=0.5)
+    out2["fitted"], resids2 = scranpy.fit_variance_trend(x, y, min_width=0.5)
     assert (out["fitted"] != out2["fitted"]).any()
 
     out2["fitted"], resids2 = scranpy.fit_variance_trend(x, y, transform=False)
     assert (out["fitted"] != out2["fitted"]).any()
 
-    out2["fitted"], resids2 = scranpy.fit_variance_trend(x, y, span=0.5)
+    out2["fitted"], resids2 = scranpy.fit_variance_trend(x, y, use_min_width=False, span=0.5)
     assert (out["fitted"] != out2["fitted"]).any()
+
+    # Works with the default options.
+    defs = scranpy.fit_variance_trend(x, y, **scranpy.fit_variance_trend_defaults())
+    assert (out["fitted"] == defs["fitted"]).all()
+    assert (out["residual"] == defs["residual"]).all()

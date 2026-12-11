@@ -10,11 +10,13 @@ from ._build_snn_graph import build_snn_graph
 def cluster_graph(
     x: biocutils.NamedList,
     method: Literal["multilevel", "leiden", "walktrap"] = "multilevel",
-    multilevel_resolution: float = 1, 
-    leiden_resolution: float = 1, 
-    leiden_objective: Literal["modularity", "cpm", "er"] = "modularity",
-    walktrap_steps: int = 4,
-    seed: int = 42
+    seed: Optional[int] = None,
+    multilevel_resolution: Optional[float] = None, 
+    multilevel_seed: Optional[int] = None,
+    leiden_resolution: Optional[float] = None, 
+    leiden_objective: Optional[str] = None,
+    leiden_seed: Optional[int] = None,
+    walktrap_steps: Optional[int] = 4
 ) -> biocutils.NamedList:
     """
     Identify clusters of cells using a variety of community detection methods from a graph where similar cells are connected.
@@ -27,22 +29,38 @@ def cluster_graph(
         method:
             Community detection algorithm to use.
 
+        seed:
+            Random seed to use for ``method = "multilevel"`` or ``"leiden"``.
+            If provided, this is used to set ``multilevel_seed`` and ``leiden_seed``.
+
         multilevel_resolution:
             Resolution of the clustering when ``method = "multilevel"``.
             Larger values result in finer clusters.
+            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used.
+
+        multilevel_seed:
+            Random seed to use for ``method = "multilevel"``.
+            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used;
+            unless ``seed`` is provided, in which case it is set to that value.
 
         leiden_resolution:
             Resolution of the clustering when ``method = "leiden"``.
             Larger values result in finer clusters.
+            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used.
 
         leiden_objective:
             Objective function to use when ``method = "leiden"``.
+            This should be one of ``"modularity"``, ``"cpm"`` or ``"er"``.
+            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used.
+
+        leiden_seed:
+            Random seed to use for ``method = "leiden"``.
+            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used;
+            unless ``seed`` is provided, in which case it is set to that value.
 
         walktrap_steps:
             Number of steps to use when ``method = "walktrap"``.
-
-        seed:
-            Random seed to use for ``method = "multilevel"`` or ``"leiden"``.
+            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.
@@ -82,15 +100,19 @@ def cluster_graph(
         >>> import biocutils
         >>> print(biocutils.table(clust["membership"]))
     """
+    
+    if seed is not None:
+        multilevel_seed = seed
+        leiden_seed = seed
 
     graph = (x["vertices"], x["edges"], x["weights"])
 
     if method == "multilevel":
-        out = lib.cluster_multilevel(graph, multilevel_resolution, seed)
+        out = lib.cluster_multilevel(graph, multilevel_resolution, multilevel_seed)
         return biocutils.NamedList.from_dict(out)
 
     elif method == "leiden":
-        out = lib.cluster_leiden(graph, leiden_resolution, leiden_objective, seed)
+        out = lib.cluster_leiden(graph, leiden_resolution, leiden_objective, leiden_seed)
         return biocutils.NamedList.from_dict(out)
 
     elif method == "walktrap":
@@ -99,3 +121,15 @@ def cluster_graph(
 
     else:
         raise NotImplementedError("unsupported community detection method '" + method + "'")
+
+
+def cluster_graph_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~cluster_graph`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.cluster_graph_defaults()
+    """
+    return lib.cluster_graph_defaults()

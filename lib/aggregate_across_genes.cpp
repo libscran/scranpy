@@ -12,7 +12,7 @@
 #include "mattress.h"
 #include "utils.h"
 
-pybind11::list aggregate_across_genes(std::uintptr_t x, pybind11::list sets, bool average, int nthreads) {
+pybind11::list aggregate_across_genes(std::uintptr_t x, pybind11::list sets, std::optional<bool> average, std::optional<int> nthreads) {
     const auto& mat = mattress::cast(x)->ptr;
     const auto NC = mat->ncol();
 
@@ -70,13 +70,22 @@ pybind11::list aggregate_across_genes(std::uintptr_t x, pybind11::list sets, boo
     }
 
     scran_aggregate::AggregateAcrossGenesOptions opt;
-    opt.average = average;
-    opt.num_threads = nthreads;
+    set_optional(opt.average, average);
+    set_optional(opt.num_threads, nthreads);
     scran_aggregate::aggregate_across_genes(*mat, converted_sets, buffers, opt);
 
     return output;
 }
 
+pybind11::dict aggregate_across_genes_defaults() {
+    pybind11::dict output;
+    scran_aggregate::AggregateAcrossGenesOptions opt;
+    output["average"] = opt.average;
+    output["num_threads"] = opt.num_threads;
+    return output;
+}
+
 void init_aggregate_across_genes(pybind11::module& m) {
     m.def("aggregate_across_genes", &aggregate_across_genes);
+    m.def("aggregate_across_genes_defaults", &aggregate_across_genes_defaults);
 }

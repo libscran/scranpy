@@ -13,7 +13,7 @@ def compute_rna_qc_metrics(
     x: Any,
     subsets: Union[dict, Sequence, biocutils.NamedList],
     row_names: Optional[Sequence] = None,
-    num_threads: int = 1
+    num_threads: Optional[int] = None
 ) -> biocframe.BiocFrame:
     """
     Compute quality control metrics from RNA count data.
@@ -46,6 +46,7 @@ def compute_rna_qc_metrics(
 
         num_threads:
             Number of threads to use.
+            If ``None``, the default value in :py:func:`~compute_rna_qc_metrics_defaults` is used.
 
     Returns:
         A :py:class:`~biocframe.BiocFrame.BiocFrame` with number of rows equal to the number of cells (i.e., columns) in ``x``.
@@ -82,10 +83,25 @@ def compute_rna_qc_metrics(
     })
 
 
+def compute_rna_qc_metrics_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~compute_rna_qc_metrics`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.compute_rna_qc_metrics_defaults()
+    """
+    return lib.compute_rna_qc_metrics_defaults()
+
+
 def suggest_rna_qc_thresholds(
     metrics: biocframe.BiocFrame,
     block: Optional[Sequence] = None,
-    num_mads: float = 3.0,
+    num_mads: Optional[float] = None,
+    sum_num_mads: Optional[float] = None,
+    detected_num_mads: Optional[float] = None,
+    subset_proportion_num_mads: Optional[float] = None
 ) -> biocutils.NamedList:
     """
     Suggest filter thresholds for the RNA-derived QC metrics, typically generated from :py:func:`~compute_rna_qc_metrics`.
@@ -102,6 +118,22 @@ def suggest_rna_qc_thresholds(
 
         num_mads:
             Number of MADs from the median to define the threshold for outliers in each QC metric.
+            If provided, this is used to set the values of ``sum_num_mads``, ``detected_num_mads`` and ``subset_proportion_num_mads``.
+
+        sum_num_mads:
+            Number of MADs from the median to define the threshold for outliers in the sum of counts.
+            If ``None``, the default value from :py:func:`~suggest_rna_qc_thresholds_defaults` is used;
+            unless ``num_mads`` is provided, in which case it it set to that value.
+
+        detected_num_mads:
+            Number of MADs from the median to define the threshold for outliers in the number of detected genes.
+            If ``None``, the default value from :py:func:`~suggest_rna_qc_thresholds_defaults` is used;
+            unless ``num_mads`` is provided, in which case it it set to that value.
+
+        subset_proportion_num_mads:
+            Number of MADs from the median to define the threshold for outliers in the number of detected genes.
+            If ``None``, the default value from :py:func:`~suggest_rna_qc_thresholds_defaults` is used;
+            unless ``num_mads`` is provided, in which case it it set to that value.
 
     Returns:
         If ``block = None``, a :py:class:`~biocutils.NamedList.NamedList` is returned, containing the following entries.
@@ -135,6 +167,11 @@ def suggest_rna_qc_thresholds(
         >>> print(filt)
     """
 
+    if num_mads is not None:
+        sum_num_mads = num_mads
+        detected_num_mads = num_mads
+        subset_proportion_num_mads = num_mads
+
     if block is not None:
         blocklev, blockind = biocutils.factorize(block, sort_levels=True, dtype=numpy.uint32, fail_missing=True)
         nblocks = len(blocklev)
@@ -151,7 +188,9 @@ def suggest_rna_qc_thresholds(
         ),
         blockind,
         nblocks,
-        num_mads
+        sum_num_mads,
+        detected_num_mads,
+        subset_proportion_num_mads
     )
 
     output = biocutils.NamedList()
@@ -169,6 +208,18 @@ def suggest_rna_qc_thresholds(
         output["subset_proportion"] = biocutils.FloatList(subset_proportions, submet.get_column_names())
 
     return output
+
+
+def suggest_rna_qc_thresholds_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~suggest_rna_qc_thresholds`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.suggest_rna_qc_thresholds_defaults()
+    """
+    return lib.suggest_rna_qc_thresholds_defaults()
 
 
 def filter_rna_qc_metrics(

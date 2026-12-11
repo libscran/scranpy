@@ -21,7 +21,7 @@ def test_choose_rna_hvgs_se():
     assert not out.get_row_data()["hvg"].all()
 
     # Works with a prefix.
-    out = scranpy.choose_rna_hvgs_se(se, top=2000, output_prefix="VAR_")
+    out = scranpy.choose_rna_hvgs_se(se, top=2000, output_prefix="VAR_", more_choose_args={ "use_bound": False })
     assert numpy.issubdtype(out.get_row_data()["VAR_mean"].dtype, numpy.dtype("double"))
     assert numpy.issubdtype(out.get_row_data()["VAR_variance"].dtype, numpy.dtype("double"))
     assert out.get_row_data()["VAR_hvg"].all()

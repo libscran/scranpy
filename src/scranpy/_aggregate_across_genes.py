@@ -13,10 +13,11 @@ def aggregate_across_genes(
     x: Any,
     sets: Union[dict, Sequence, biocutils.NamedList],
     row_names: Optional[Sequence] = None,
-    average: bool = False,
-    num_threads: int = 1
+    average: Optional[bool] = None,
+    num_threads: Optional[int] = None 
 ) -> biocutils.NamedList:
-    """Aggregate expression values across genes, potentially with weights.
+    """
+    Aggregate expression values across genes, potentially with weights.
     This is typically used to summarize expression values for gene sets into a single per-cell score.
 
     Args:
@@ -51,9 +52,12 @@ def aggregate_across_genes(
 
         average:
             Whether to compute the average rather than the sum.
+            For weighted sets, this will compute a weighted average instead of the weighted sum.
+            If ``None``, the default value in :py:func:`~aggregate_across_genes_defaults` is used.
 
         num_threads: 
             Number of threads to be used for aggregation.
+            If ``None``, the default value in :py:func:`~aggregate_across_genes_defaults` is used.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` of length equal to that of ``sets``.
@@ -194,3 +198,15 @@ def _sanitize_gene_set(y: Sequence, mapping: dict, row_names: Optional[Sequence]
                 x = found[x]
             collected.append(x)
         return numpy.array(collected, dtype=numpy.uint32)
+
+
+def aggregate_across_genes_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default parameter values for :py:func:`~aggregate_across_genes`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.aggregate_across_genes_defaults()
+    """
+    return lib.aggregate_across_genes_defaults()

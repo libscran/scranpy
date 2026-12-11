@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Optional
 
 import mattress
 import numpy
@@ -6,8 +6,9 @@ import numpy
 from . import _lib_scranpy as lib
 
 
-def compute_clrm1_factors(x: Any, num_threads: int = 1) -> numpy.ndarray:
-    """Compute size factors from an ADT count matrix using the CLRm1 method.
+def compute_clrm1_factors(x: Any, num_threads: Optional[int] = None) -> numpy.ndarray:
+    """
+    Compute size factors from an ADT count matrix using the CLRm1 method.
 
     Args:
         x:
@@ -34,3 +35,15 @@ def compute_clrm1_factors(x: Any, num_threads: int = 1) -> numpy.ndarray:
 
     ptr = mattress.initialize(x)
     return lib.compute_clrm1_factors(ptr.ptr, num_threads)
+
+
+def compute_clrm1_factors_defaults() -> dict:
+    """
+    Returns:
+        Dictionary of default values for optional arguments in :py:func:`~compute_clrm1_factors`.
+
+    Examples:
+        >>> import scranpy
+        >>> scranpy.compute_clrm1_factors_defaults()
+    """
+    return lib.compute_clrm1_factors_defaults()

@@ -11,24 +11,24 @@
 pybind11::dict fit_variance_trend(
     pybind11::array means,
     pybind11::array variances,
-    bool mean_filter,
-    double min_mean,
-    bool transform,
-    double span,
-    bool use_min_width,
-    double min_width,
-    int min_window_count,
-    int num_threads
+    std::optional<bool> mean_filter,
+    std::optional<double> min_mean,
+    std::optional<bool> transform,
+    std::optional<double> span,
+    std::optional<bool> use_min_width,
+    std::optional<double> min_width,
+    std::optional<int> min_window_count,
+    std::optional<int> num_threads
 ) {
     scran_variances::FitVarianceTrendOptions opt;
-    opt.mean_filter = mean_filter;
-    opt.minimum_mean = min_mean;
-    opt.transform = transform;
-    opt.span = span;
-    opt.use_minimum_width = use_min_width;
-    opt.minimum_width = min_width;
-    opt.minimum_window_count = min_window_count;
-    opt.num_threads = num_threads;
+    set_optional(opt.mean_filter, mean_filter);
+    set_optional(opt.minimum_mean, min_mean);
+    set_optional(opt.transform, transform);
+    set_optional(opt.span, span);
+    set_optional(opt.use_minimum_width, use_min_width);
+    set_optional(opt.minimum_width, min_width);
+    set_optional(opt.minimum_window_count, min_window_count);
+    set_optional(opt.num_threads, num_threads);
 
     const auto ngenes = means.size();
     if (!sanisizer::is_equal(ngenes, variances.size())) {
@@ -54,6 +54,21 @@ pybind11::dict fit_variance_trend(
     return output;
 }
 
+pybind11::dict fit_variance_trend_defaults() {
+    scran_variances::FitVarianceTrendOptions opt;
+    pybind11::dict output;
+    output["mean_filter"] = opt.mean_filter;
+    output["min_mean"] = opt.minimum_mean;
+    output["transform"] = opt.transform;
+    output["span"] = opt.span;
+    output["use_min_width"] = opt.use_minimum_width;
+    output["min_width"] = opt.minimum_width;
+    output["min_window_count"] = opt.minimum_window_count;
+    output["num_threads"] = opt.num_threads;
+    return output;
+}
+
 void init_fit_variance_trend(pybind11::module& m) {
     m.def("fit_variance_trend", &fit_variance_trend);
+    m.def("fit_variance_trend_defaults", &fit_variance_trend_defaults);
 }

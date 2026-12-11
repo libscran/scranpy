@@ -16,7 +16,7 @@
 #include "block.h"
 #include "qc.h"
 
-pybind11::tuple compute_adt_qc_metrics(std::uintptr_t x, pybind11::list subsets, int num_threads) {
+pybind11::tuple compute_adt_qc_metrics(std::uintptr_t x, pybind11::list subsets, std::optional<int> num_threads) {
     const auto& mat = mattress::cast(x)->ptr;
     const auto nc = mat->ncol();
     const auto nr = mat->nrow();
@@ -39,13 +39,20 @@ pybind11::tuple compute_adt_qc_metrics(std::uintptr_t x, pybind11::list subsets,
 
     // Running QC code.
     scran_qc::ComputeAdtQcMetricsOptions opt;
-    opt.num_threads = num_threads;
+    set_optional(opt.num_threads, num_threads);
     scran_qc::compute_adt_qc_metrics(*mat, subptrs, buffers, opt);
 
     pybind11::tuple output(3);
     output[0] = std::move(sum);
     output[1] = std::move(detected);
     output[2] = std::move(out_subsets);
+    return output;
+}
+
+pybind11::dict compute_adt_qc_metrics_defaults() {
+    scran_qc::ComputeAdtQcMetricsOptions opt;
+    pybind11::dict output;
+    output["num_threads"] = opt.num_threads;
     return output;
 }
 
@@ -98,17 +105,18 @@ pybind11::tuple suggest_adt_qc_thresholds(
     pybind11::tuple metrics,
     std::optional<pybind11::array> maybe_block,
     std::optional<Block> maybe_num_blocks,
-    double min_detected_drop,
-    double num_mads
+    std::optional<double> detected_min_drop,
+    std::optional<double> detected_num_mads,
+    std::optional<double> subset_sum_num_mads
 ) {
     ConvertedAdtQcMetrics all_metrics(metrics);
     auto buffers = all_metrics.to_buffer();
     const auto ncells = all_metrics.size();
 
     scran_qc::ComputeAdtQcFiltersOptions opt;
-    opt.detected_num_mads = num_mads;
-    opt.subset_sum_num_mads = num_mads;
-    opt.detected_min_drop = min_detected_drop;
+    set_optional(opt.detected_min_drop, detected_min_drop);
+    set_optional(opt.detected_num_mads, detected_num_mads);
+    set_optional(opt.subset_sum_num_mads, subset_sum_num_mads);
 
     pybind11::tuple output(2);
 
@@ -136,6 +144,15 @@ pybind11::tuple suggest_adt_qc_thresholds(
         output[1] = create_numpy_vector<double>(ssout.size(), ssout.data());
     }
 
+    return output;
+}
+
+pybind11::dict suggest_adt_qc_thresholds_defaults() {
+    scran_qc::ComputeAdtQcFiltersOptions opt;
+    pybind11::dict output;
+    output["detected_num_mads"] = opt.detected_num_mads;
+    output["subset_sum_num_mads"] = opt.subset_sum_num_mads;
+    output["detected_min_drop"] = opt.detected_min_drop;
     return output;
 }
 
@@ -185,6 +202,8 @@ pybind11::array filter_adt_qc_metrics(
 
 void init_adt_quality_control(pybind11::module& m) {
     m.def("compute_adt_qc_metrics", &compute_adt_qc_metrics);
+    m.def("compute_adt_qc_metrics_defaults", &compute_adt_qc_metrics_defaults);
     m.def("suggest_adt_qc_thresholds", &suggest_adt_qc_thresholds);
+    m.def("suggest_adt_qc_thresholds_defaults", &suggest_adt_qc_thresholds_defaults);
     m.def("filter_adt_qc_metrics", &filter_adt_qc_metrics);
 }

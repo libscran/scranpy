@@ -26,14 +26,15 @@ static void configure_group_vectors(
     }
 }
 
-static scran_markers::BlockAveragePolicy process_average_policy(const std::string& block_average_policy) {
-    if (block_average_policy == "mean") {
-        return scran_markers::BlockAveragePolicy::MEAN;
-    } else if (block_average_policy == "quantile") {
-        return scran_markers::BlockAveragePolicy::QUANTILE;
-    } else {
-        throw std::runtime_error("block average policy should be either 'mean' or 'quantile'");
-        return scran_markers::BlockAveragePolicy::MEAN;
+static void set_block_average_policy(scran_markers::BlockAveragePolicy& val, const std::optional<std::string>& block_average_policy) {
+    if (block_average_policy.has_value()) {
+        if (*block_average_policy == "mean") {
+            val = scran_markers::BlockAveragePolicy::MEAN;
+        } else if (*block_average_policy == "quantile") {
+            val = scran_markers::BlockAveragePolicy::QUANTILE;
+        } else {
+            throw std::runtime_error("block average policy should be either 'mean' or 'quantile'");
+        }
     }
 }
 
@@ -43,25 +44,25 @@ pybind11::dict score_markers_summary(
     Group num_groups,
     std::optional<pybind11::array> maybe_block,
     std::optional<Block> maybe_num_blocks,
-    std::string block_average_policy,
-    std::string block_weight_policy,
-    const pybind11::tuple& variable_block_weight,
-    double block_quantile,
-    double threshold,
-    int num_threads,
-    bool compute_group_mean,
-    bool compute_group_detected,
-    bool compute_cohens_d,
-    bool compute_auc,
-    bool compute_delta_mean,
-    bool compute_delta_detected,
-    bool compute_summary_min,
-    bool compute_summary_mean,
-    bool compute_summary_median,
-    bool compute_summary_max,
+    std::optional<std::string> block_average_policy,
+    std::optional<std::string> block_weight_policy,
+    std::optional<pybind11::tuple> variable_block_weight,
+    std::optional<double> block_quantile,
+    std::optional<double> threshold,
+    std::optional<int> num_threads,
+    std::optional<bool> compute_group_mean_raw,
+    std::optional<bool> compute_group_detected_raw,
+    std::optional<bool> compute_cohens_d_raw,
+    std::optional<bool> compute_auc_raw,
+    std::optional<bool> compute_delta_mean_raw,
+    std::optional<bool> compute_delta_detected_raw,
+    std::optional<bool> compute_summary_min_raw,
+    std::optional<bool> compute_summary_mean_raw,
+    std::optional<bool> compute_summary_median_raw,
+    std::optional<bool> compute_summary_max_raw,
     std::optional<pybind11::array> compute_summary_quantiles,
-    bool compute_summary_min_rank,
-    int min_rank_limit
+    std::optional<bool> compute_summary_min_rank_raw,
+    std::optional<int> min_rank_limit
 ) {
     const auto& mat = mattress::cast(x)->ptr;
     const auto NC = mat->ncol();
@@ -71,21 +72,34 @@ pybind11::dict score_markers_summary(
     }
 
     scran_markers::ScoreMarkersSummaryOptions opt;
-    opt.threshold = threshold;
-    opt.num_threads = num_threads;
-    opt.block_average_policy = process_average_policy(block_average_policy);
-    opt.block_weight_policy = parse_block_weight_policy(block_weight_policy);
-    opt.variable_block_weight_parameters = parse_variable_block_weight(variable_block_weight);
-    opt.block_quantile = block_quantile;
+    set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+    set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
+    set_optional(opt.block_quantile, block_quantile);
+    set_optional(opt.threshold, threshold);
+    set_optional(opt.num_threads, num_threads);
+
+    // None of these options are actually used but we set it for consistency nonetheless.
+    set_optional(opt.compute_group_mean, compute_group_mean_raw);
+    set_optional(opt.compute_group_detected, compute_group_detected_raw);
+    set_optional(opt.compute_cohens_d, compute_cohens_d_raw);
+    set_optional(opt.compute_auc, compute_auc_raw);
+    set_optional(opt.compute_delta_mean, compute_delta_mean_raw);
+    set_optional(opt.compute_delta_detected, compute_delta_detected_raw);
+    set_optional(opt.compute_summary_min, compute_summary_min_raw);
+    set_optional(opt.compute_summary_max, compute_summary_max_raw);
+    set_optional(opt.compute_summary_mean, compute_summary_mean_raw);
+    set_optional(opt.compute_summary_median, compute_summary_median_raw);
+    set_optional(opt.compute_summary_min_rank, compute_summary_min_rank_raw);
+
     const std::size_t num_quantiles = setup_quantile_options(compute_summary_quantiles, opt.compute_summary_quantiles);
-    opt.min_rank_limit = min_rank_limit;
+    set_optional(opt.min_rank_limit, min_rank_limit);
 
     scran_markers::ScoreMarkersSummaryBuffers<double, mattress::Index> buffers;
     pybind11::array_t<double, pybind11::array::f_style> means, detected;
-    if (compute_group_mean) {
+    if (opt.compute_group_mean) {
        configure_group_vectors(means, buffers.mean, NR, num_groups);
     }
-    if (compute_group_detected) {
+    if (opt.compute_group_detected) {
         configure_group_vectors(detected, buffers.detected, NR, num_groups);
     }
 
@@ -96,82 +110,82 @@ pybind11::dict score_markers_summary(
     std::vector<std::vector<pybind11::array_t<double> > > cohens_quant, auc_quant, dm_quant, dd_quant;
     std::vector<pybind11::array_t<mattress::Index> > cohens_mr, auc_mr, dm_mr, dd_mr;
 
-    if (compute_cohens_d) {
+    if (opt.compute_cohens_d) {
         initialize_summary_buffers(
             num_groups,
             NR,
             buffers.cohens_d,
-            compute_summary_min,
+            opt.compute_summary_min,
             cohens_min,
-            compute_summary_mean,
+            opt.compute_summary_mean,
             cohens_mean,
-            compute_summary_median,
+            opt.compute_summary_median,
             cohens_median,
-            compute_summary_max,
+            opt.compute_summary_max,
             cohens_max,
             num_quantiles,
             cohens_quant,
-            compute_summary_min_rank,
+            opt.compute_summary_min_rank,
             cohens_mr
         );
     }
 
-    if (compute_auc) {
+    if (opt.compute_auc) {
         initialize_summary_buffers(
             num_groups,
             NR,
             buffers.auc,
-            compute_summary_min,
+            opt.compute_summary_min,
             auc_min,
-            compute_summary_mean,
+            opt.compute_summary_mean,
             auc_mean,
-            compute_summary_median,
+            opt.compute_summary_median,
             auc_median,
-            compute_summary_max,
+            opt.compute_summary_max,
             auc_max,
             num_quantiles,
             auc_quant,
-            compute_summary_min_rank,
+            opt.compute_summary_min_rank,
             auc_mr
         );
     }
 
-    if (compute_delta_mean) {
+    if (opt.compute_delta_mean) {
         initialize_summary_buffers(
             num_groups,
             NR,
             buffers.delta_mean,
-            compute_summary_min,
+            opt.compute_summary_min,
             dm_min,
-            compute_summary_mean,
+            opt.compute_summary_mean,
             dm_mean,
-            compute_summary_median,
+            opt.compute_summary_median,
             dm_median,
-            compute_summary_max,
+            opt.compute_summary_max,
             dm_max,
             num_quantiles,
             dm_quant,
-            compute_summary_min_rank,
+            opt.compute_summary_min_rank,
             dm_mr
         );
     }
 
-    if (compute_delta_detected) {
+    if (opt.compute_delta_detected) {
         initialize_summary_buffers(
             num_groups,
             NR,
             buffers.delta_detected,
-            compute_summary_min,
+            opt.compute_summary_min,
             dd_min,
-            compute_summary_mean,
+            opt.compute_summary_mean,
             dd_mean,
-            compute_summary_median,
+            opt.compute_summary_median,
             dd_median,
-            compute_summary_max,
+            opt.compute_summary_max,
             dd_max,
             num_quantiles,
             dd_quant,
-            compute_summary_min_rank,
+            opt.compute_summary_min_rank,
             dd_mr
         );
     }
@@ -192,81 +206,81 @@ pybind11::dict score_markers_summary(
     }
 
     pybind11::dict output;
-    if (compute_group_mean) {
+    if (opt.compute_group_mean) {
         output["mean"] = std::move(means);
     }
-    if (compute_group_detected) {
+    if (opt.compute_group_detected) {
         output["detected"] = std::move(detected);
     }
 
-    if (compute_cohens_d) {
+    if (opt.compute_cohens_d) {
         output["cohens_d"] = format_summary_output(
             num_groups,
-            compute_summary_min,
+            opt.compute_summary_min,
             cohens_min,
-            compute_summary_mean,
+            opt.compute_summary_mean,
             cohens_mean,
-            compute_summary_median,
+            opt.compute_summary_median,
             cohens_median,
-            compute_summary_max,
+            opt.compute_summary_max,
             cohens_max,
             opt.compute_summary_quantiles.has_value(),
             cohens_quant,
-            compute_summary_min_rank,
+            opt.compute_summary_min_rank,
             cohens_mr
         );
     }
 
-    if (compute_auc) {
+    if (opt.compute_auc) {
         output["auc"] = format_summary_output(
             num_groups,
-            compute_summary_min,
+            opt.compute_summary_min,
             auc_min,
-            compute_summary_mean,
+            opt.compute_summary_mean,
             auc_mean,
-            compute_summary_median,
+            opt.compute_summary_median,
             auc_median,
-            compute_summary_max,
+            opt.compute_summary_max,
             auc_max,
             opt.compute_summary_quantiles.has_value(),
             auc_quant, 
-            compute_summary_min_rank,
+            opt.compute_summary_min_rank,
             auc_mr
         );
     }
 
-    if (compute_delta_mean) {
+    if (opt.compute_delta_mean) {
         output["delta_mean"] = format_summary_output(
             num_groups,
-            compute_summary_min,
+            opt.compute_summary_min,
             dm_min,
-            compute_summary_mean,
+            opt.compute_summary_mean,
             dm_mean,
-            compute_summary_median,
+            opt.compute_summary_median,
             dm_median,
-            compute_summary_max,
+            opt.compute_summary_max,
             dm_max,
             opt.compute_summary_quantiles.has_value(),
             dm_quant,
-            compute_summary_min_rank,
+            opt.compute_summary_min_rank,
             dm_mr
         );
     }
 
-    if (compute_delta_detected) {
+    if (opt.compute_delta_detected) {
         output["delta_detected"] = format_summary_output(
             num_groups,
-            compute_summary_min,
+            opt.compute_summary_min,
             dd_min,
-            compute_summary_mean,
+            opt.compute_summary_mean,
             dd_mean,
-            compute_summary_median,
+            opt.compute_summary_median,
             dd_median,
-            compute_summary_max,
+            opt.compute_summary_max,
             dd_max,
             opt.compute_summary_quantiles.has_value(),
             dd_quant,
-            compute_summary_min_rank,
+            opt.compute_summary_min_rank,
             dd_mr
         );
     }
@@ -291,18 +305,18 @@ pybind11::dict score_markers_pairwise(
     Group num_groups,
     std::optional<pybind11::array> maybe_block,
     std::optional<Block> maybe_num_blocks,
-    std::string block_average_policy,
-    std::string block_weight_policy,
-    const pybind11::tuple& variable_block_weight,
-    double block_quantile,
-    double threshold,
-    int num_threads,
-    bool compute_group_mean,
-    bool compute_group_detected,
-    bool compute_cohens_d,
-    bool compute_auc,
-    bool compute_delta_mean,
-    bool compute_delta_detected
+    std::optional<std::string> block_average_policy,
+    std::optional<std::string> block_weight_policy,
+    std::optional<pybind11::tuple> variable_block_weight,
+    std::optional<double> block_quantile,
+    std::optional<double> threshold,
+    std::optional<int> num_threads,
+    std::optional<bool> compute_group_mean_raw,
+    std::optional<bool> compute_group_detected_raw,
+    std::optional<bool> compute_cohens_d_raw,
+    std::optional<bool> compute_auc_raw,
+    std::optional<bool> compute_delta_mean_raw,
+    std::optional<bool> compute_delta_detected_raw
 ) {
     const auto& mat = mattress::cast(x)->ptr;
     const auto NC = mat->ncol();
@@ -312,36 +326,44 @@ pybind11::dict score_markers_pairwise(
     }
 
     scran_markers::ScoreMarkersPairwiseOptions opt;
-    opt.threshold = threshold;
-    opt.num_threads = num_threads;
-    opt.block_average_policy = process_average_policy(block_average_policy);
-    opt.block_weight_policy = parse_block_weight_policy(block_weight_policy);
-    opt.variable_block_weight_parameters = parse_variable_block_weight(variable_block_weight);
-    opt.block_quantile = block_quantile;
+    set_block_average_policy(opt.block_average_policy, block_average_policy);
+    set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+    set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
+    set_optional(opt.block_quantile, block_quantile);
+    set_optional(opt.threshold, threshold);
+    set_optional(opt.num_threads, num_threads);
+
+    // None of these options are actually used but we set it for consistency nonetheless.
+    set_optional(opt.compute_group_mean, compute_group_mean_raw);
+    set_optional(opt.compute_group_detected, compute_group_detected_raw);
+    set_optional(opt.compute_cohens_d, compute_cohens_d_raw);
+    set_optional(opt.compute_auc, compute_auc_raw);
+    set_optional(opt.compute_delta_mean, compute_delta_mean_raw);
+    set_optional(opt.compute_delta_detected, compute_delta_detected_raw);
 
     scran_markers::ScoreMarkersPairwiseBuffers<double> buffers;
     pybind11::array_t<double, pybind11::array::f_style> means, detected;
-    if (compute_group_mean) {
+    if (opt.compute_group_mean) {
         configure_group_vectors(means, buffers.mean, NR, num_groups);
     }
-    if (compute_group_detected) {
+    if (opt.compute_group_detected) {
         configure_group_vectors(detected, buffers.detected, NR, num_groups);
     }
 
     pybind11::array_t<double, pybind11::array::f_style> cohen, auc, delta_mean, delta_detected;
-    if (compute_cohens_d) {
+    if (opt.compute_cohens_d) {
         cohen = create_numpy_array<double>(num_groups, num_groups, NR);
         buffers.cohens_d = static_cast<double*>(cohen.request().ptr);
     }
-    if (compute_auc) {
+    if (opt.compute_auc) {
         auc = create_numpy_array<double>(num_groups, num_groups, NR);
         buffers.auc = static_cast<double*>(auc.request().ptr);
     }
-    if (compute_delta_mean) {
+    if (opt.compute_delta_mean) {
         delta_mean = create_numpy_array<double>(num_groups, num_groups, NR);
         buffers.delta_mean = static_cast<double*>(delta_mean.request().ptr);
     }
-    if (compute_delta_detected) {
+    if (opt.compute_delta_detected) {
         delta_detected = create_numpy_array<double>(num_groups, num_groups, NR);
         buffers.delta_detected = static_cast<double*>(delta_detected.request().ptr);
     }
@@ -361,22 +383,22 @@ pybind11::dict score_markers_pairwise(
     }
 
     pybind11::dict output;
-    if (compute_group_mean) {
+    if (opt.compute_group_mean) {
         output["mean"] = std::move(means);
     }
-    if (compute_group_detected) {
+    if (opt.compute_group_detected) {
         output["detected"] = std::move(detected);
     }
-    if (compute_cohens_d) {
+    if (opt.compute_cohens_d) {
         output["cohens_d"] = std::move(cohen);
     }
-    if (compute_auc) {
+    if (opt.compute_auc) {
         output["auc"] = std::move(auc);
     }
-    if (compute_delta_mean) {
+    if (opt.compute_delta_mean) {
         output["delta_mean"] = std::move(delta_mean);
     }
-    if (compute_delta_detected) {
+    if (opt.compute_delta_detected) {
         output["delta_detected"] = std::move(delta_detected);
     }
 
@@ -389,18 +411,18 @@ pybind11::dict score_markers_best(
     Group num_groups,
     std::optional<pybind11::array> maybe_block,
     std::optional<Block> maybe_num_blocks,
-    std::string block_average_policy,
-    std::string block_weight_policy,
-    pybind11::tuple variable_block_weight,
-    double block_quantile,
-    double threshold,
-    int num_threads,
-    bool compute_group_mean,
-    bool compute_group_detected,
-    bool compute_cohens_d,
-    bool compute_auc,
-    bool compute_delta_mean,
-    bool compute_delta_detected,
+    std::optional<std::string> block_average_policy,
+    std::optional<std::string> block_weight_policy,
+    std::optional<pybind11::tuple> variable_block_weight,
+    std::optional<double> block_quantile,
+    std::optional<double> threshold,
+    std::optional<int> num_threads,
+    std::optional<bool> compute_group_mean_raw,
+    std::optional<bool> compute_group_detected_raw,
+    std::optional<bool> compute_cohens_d_raw,
+    std::optional<bool> compute_auc_raw,
+    std::optional<bool> compute_delta_mean_raw,
+    std::optional<bool> compute_delta_detected_raw,
     mattress::Index top
 ) {
     const auto& mat = mattress::cast(x)->ptr;
@@ -411,19 +433,18 @@ pybind11::dict score_markers_best(
     }
 
     scran_markers::ScoreMarkersBestOptions opt;
-    opt.threshold = threshold;
-    opt.num_threads = num_threads;
-    opt.block_average_policy = process_average_policy(block_average_policy);
-    opt.block_weight_policy = parse_block_weight_policy(block_weight_policy);
-    opt.variable_block_weight_parameters = parse_variable_block_weight(variable_block_weight);
-    opt.block_quantile = block_quantile;
-
-    opt.compute_group_mean = compute_group_mean;
-    opt.compute_group_detected = compute_group_detected;
-    opt.compute_cohens_d = compute_cohens_d;
-    opt.compute_auc = compute_auc;
-    opt.compute_delta_mean = compute_delta_mean;
-    opt.compute_delta_detected = compute_delta_detected;
+    set_block_average_policy(opt.block_average_policy, block_average_policy);
+    set_block_weight_policy(opt.block_weight_policy, block_weight_policy);
+    set_variable_block_weight(opt.variable_block_weight_parameters, variable_block_weight);
+    set_optional(opt.block_quantile, block_quantile);
+    set_optional(opt.threshold, threshold);
+    set_optional(opt.num_threads, num_threads);
+    set_optional(opt.compute_group_mean, compute_group_mean_raw);
+    set_optional(opt.compute_group_detected, compute_group_detected_raw);
+    set_optional(opt.compute_cohens_d, compute_cohens_d_raw);
+    set_optional(opt.compute_auc, compute_auc_raw);
+    set_optional(opt.compute_delta_mean, compute_delta_mean_raw);
+    set_optional(opt.compute_delta_detected, compute_delta_detected_raw);
 
     auto gptr = check_numpy_vector<Group>(groups);
     scran_markers::ScoreMarkersBestResults<double, mattress::Index> res;
@@ -449,10 +470,10 @@ pybind11::dict score_markers_best(
     };
 
     pybind11::array_t<double, pybind11::array::f_style> means, detected;
-    if (compute_group_mean) {
+    if (opt.compute_group_mean) {
         transfer_groupwise(means, res.mean);
     }
-    if (compute_group_detected) {
+    if (opt.compute_group_detected) {
         transfer_groupwise(detected, res.detected);
     }
 
@@ -492,38 +513,78 @@ pybind11::dict score_markers_best(
     };
 
     pybind11::list cohens_d, auc, delta_mean, delta_detected;
-    if (compute_cohens_d) {
+    if (opt.compute_cohens_d) {
         transfer_effects(cohens_d, res.cohens_d);
     }
-    if (compute_auc) {
+    if (opt.compute_auc) {
         transfer_effects(auc, res.auc);
     }
-    if (compute_delta_mean) {
+    if (opt.compute_delta_mean) {
         transfer_effects(delta_mean, res.delta_mean);
     }
-    if (compute_delta_detected) {
+    if (opt.compute_delta_detected) {
         transfer_effects(delta_detected, res.delta_detected);
     }
 
     pybind11::dict output;
-    if (compute_group_mean) {
+    if (opt.compute_group_mean) {
         output["mean"] = std::move(means);
     }
-    if (compute_group_detected) {
+    if (opt.compute_group_detected) {
         output["detected"] = std::move(detected);
     }
-    if (compute_cohens_d) {
+    if (opt.compute_cohens_d) {
         output["cohens_d"] = std::move(cohens_d);
     }
-    if (compute_auc) {
+    if (opt.compute_auc) {
         output["auc"] = std::move(auc);
     }
-    if (compute_delta_mean) {
+    if (opt.compute_delta_mean) {
         output["delta_mean"] = std::move(delta_mean);
     }
-    if (compute_delta_detected) {
+    if (opt.compute_delta_detected) {
         output["delta_detected"] = std::move(delta_detected);
     }
+
+    return output;
+}
+
+pybind11::dict score_markers_defaults() {
+    pybind11::dict output;
+
+    scran_markers::ScoreMarkersSummaryOptions opt;
+
+    if (opt.block_average_policy != scran_markers::BlockAveragePolicy::MEAN) {
+        throw std::runtime_error("unexpected default for 'block_average_policy'");
+    } else {
+        output["block_average_policy"] = "mean";
+    }
+    output["block_weight_policy"] = report_block_weight_policy(opt.block_weight_policy);
+    output["variable_block_weight"] = report_variable_block_weight(opt.variable_block_weight_parameters);
+    output["block_quantile"] = opt.block_quantile;
+    output["threshold"] = opt.threshold;
+
+    output["compute_group_mean"] = opt.compute_group_mean;
+    output["compute_group_detected"] = opt.compute_group_detected;
+    output["compute_cohens_d"] = opt.compute_cohens_d;
+    output["compute_auc"] = opt.compute_auc;
+    output["compute_delta_mean"] = opt.compute_delta_mean;
+    output["compute_delta_detected"] = opt.compute_delta_detected;
+
+    output["compute_summary_min"] = opt.compute_summary_min;
+    output["compute_summary_mean"] = opt.compute_summary_mean;
+    output["compute_summary_median"] = opt.compute_summary_median;
+    output["compute_summary_max"] = opt.compute_summary_max;
+
+    if (opt.compute_summary_quantiles.has_value()) {
+        throw std::runtime_error("unexpected default for 'compute_summary_quantiles'");
+    } else {
+        output["compute_summary_quantiles"] = pybind11::none();
+    }
+    output["compute_summary_min_rank"] = opt.compute_summary_min_rank;
+
+    output["min_rank_limit"] = opt.min_rank_limit;
+    output["num_threads"] = opt.num_threads;
 
     return output;
 }
@@ -532,4 +593,5 @@ void init_score_markers(pybind11::module& m) {
     m.def("score_markers_summary", &score_markers_summary);
     m.def("score_markers_pairwise", &score_markers_pairwise);
     m.def("score_markers_best", &score_markers_best);
+    m.def("score_markers_defaults", &score_markers_defaults);
 }

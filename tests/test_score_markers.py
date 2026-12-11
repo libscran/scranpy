@@ -1,9 +1,10 @@
 import scranpy
 import numpy
 import biocframe
+import biocutils
 
 
-def _check_summaries(summary):
+def _check_summaries(summary, auc = False):
     for x in summary:
         assert (x["min"] <= x["max"]).all()
         assert (x["min"] <= x["mean"] + 1e-8).all() # add some tolerance for numerical imprecision when averaging identical effects.
@@ -14,8 +15,36 @@ def _check_summaries(summary):
         assert (x["min_rank"] < 1000).sum() >= 500 # default min_rank_limit.
         assert (x["min_rank"] >= 0).all()
 
+        if auc:
+            assert (x["min"] >= 0).all() and (x["min"] <= 1).all()
+            assert (x["mean"] >= 0).all() and (x["mean"] <= 1).all()
+            assert (x["median"] >= 0).all() and (x["median"] <= 1).all()
+            assert (x["max"] >= 0).all() and (x["max"] <= 1).all()
 
-def test_score_markers_simple():
+
+def _identical_summary_results(x, y):
+    assert (x["mean"] == y["mean"]).all()
+    assert (x["detected"] == y["detected"]).all()
+
+    assert x.get_names() == y.get_names()
+    for nm in x.get_names():
+        xres = x[nm]
+        yres = y[nm]
+        if isinstance(xres, biocutils.NamedList):
+            assert xres.get_names() == yres.get_names()
+            for gr in xres.get_names():
+                xdf = xres[gr]
+                ydf = yres[gr]
+                assert xdf.get_column_names() == ydf.get_column_names()
+                for st in xdf.get_column_names():
+                    assert (xdf[st] == ydf[st]).all()
+        elif isinstance(xres, numpy.ndarray):
+            assert (xres == yres).all()
+        else:
+            assert xres == yres
+
+
+def test_score_markers_summary():
     numpy.random.seed(42)
     x = numpy.random.rand(1000, 100)
     g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
@@ -27,26 +56,19 @@ def test_score_markers_simple():
     assert numpy.allclose(out["detected"][:,3], (x[:,g==3] > 0).mean(axis=1))
 
     _check_summaries(out["cohens_d"])
-    _check_summaries(out["auc"])
+    _check_summaries(out["auc"], auc = True)
     _check_summaries(out["delta_mean"])
     _check_summaries(out["delta_detected"])
 
     assert out["cohens_d"].get_names().as_list() == ["0", "1", "2", "3"]
 
-    for aeff in out["auc"]:
-        assert (aeff["min"] >= 0).all() and (aeff["min"] <= 1).all()
-        assert (aeff["mean"] >= 0).all() and (aeff["mean"] <= 1).all()
-        assert (aeff["median"] >= 0).all() and (aeff["median"] <= 1).all()
-        assert (aeff["max"] >= 0).all() and (aeff["max"] <= 1).all()
-
     # Works with multiple threads.
     pout = scranpy.score_markers(x, g, num_threads=2)
-    assert (out["mean"] == pout["mean"]).all()
-    assert (out["detected"] == pout["detected"]).all()
-    assert (out["cohens_d"][0]["mean"] == pout["cohens_d"][0]["mean"]).all()
-    assert (out["delta_detected"][1]["median"] == pout["delta_detected"][1]["median"]).all()
-    assert (out["delta_mean"][2]["max"] == pout["delta_mean"][2]["max"]).all()
-    assert (out["auc"][3]["min_rank"] == pout["auc"][3]["min_rank"]).all()
+    _identical_summary_results(out, pout)
+
+    # Works with default parameters.
+    defs = scranpy.score_markers(x, g, **scranpy.score_markers_defaults())
+    _identical_summary_results(out, defs)
 
 
 def test_score_markers_quantiles():
@@ -125,15 +147,23 @@ def test_score_markers_blocked():
     )/3)
 
     _check_summaries(out["cohens_d"])
-    _check_summaries(out["auc"])
+    _check_summaries(out["auc"], auc = True)
     _check_summaries(out["delta_mean"])
     _check_summaries(out["delta_detected"])
 
-    for aeff in out["auc"]:
-        assert (aeff["min"] >= 0).all() and (aeff["min"] <= 1).all()
-        assert (aeff["mean"] >= 0).all() and (aeff["mean"] <= 1).all()
-        assert (aeff["median"] >= 0).all() and (aeff["median"] <= 1).all()
-        assert (aeff["max"] >= 0).all() and (aeff["max"] <= 1).all()
+    # Works with default parameters.
+    bout = scranpy.score_markers(x, g, block=b)
+    defs = scranpy.score_markers(x, g, block=b, **scranpy.score_markers_defaults())
+    _identical_summary_results(bout, defs)
+
+
+def _identical_pairwise_results(x, y):
+    assert x.get_names() == y.get_names()
+    for nm in x.get_names():
+        if isinstance(x[nm], numpy.ndarray):
+            assert (x[nm] == y[nm]).all()
+        else:
+            assert x[nm] == y[nm]
 
 
 def test_score_markers_pairwise():
@@ -168,12 +198,61 @@ def test_score_markers_pairwise():
     assert (empty["mean"] == full["mean"]).all()
     assert (empty["detected"] == full["detected"]).all()
 
-    # Works with blocking.
+    # Same results with defaults.
+    defs = scranpy.score_markers(x, g, all_pairwise=True, **scranpy.score_markers_defaults())
+    _identical_pairwise_results(full, defs)
+
+
+def test_score_markers_pairwise_blocked():
+    numpy.random.seed(422)
+    x = numpy.random.rand(1000, 100)
+    g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
     b = (numpy.random.rand(x.shape[1]) * 3).astype(numpy.int32)
-    bout = scranpy.score_markers(x, g, block=b, block_weight_policy="equal", all_pairwise=True)
-    sbout = scranpy.score_markers(x, g, block=b, block_weight_policy="equal")
+
+    bout = scranpy.score_markers(x, g, block=b, all_pairwise=True)
+    sbout = scranpy.score_markers(x, g, block=b)
     assert (bout["mean"] == sbout["mean"]).all()
     assert (bout["detected"] == sbout["detected"]).all()
+
+    # Same results with defaults.
+    blocked = scranpy.score_markers(x, g, block=b, all_pairwise=True)
+    bdefs = scranpy.score_markers(x, g, block=b, all_pairwise=True, **scranpy.score_markers_defaults())
+    _identical_pairwise_results(blocked, bdefs)
+
+
+def _compare_to_best(observed, pairwise, n, bound):
+    nlabels = pairwise.shape[0]
+    output = [None] * nlabels
+    assert len(observed) == nlabels
+
+    for g1 in range(nlabels):
+        curobs = observed[g1]
+        assert len(curobs) == nlabels
+        current = [None] * nlabels
+
+        for g2 in range(nlabels):
+            curtop = curobs[g2]
+            if g1 == g2:
+                assert curtop is None
+                continue
+
+            stats = pairwise[g2, g1, :] # remember, second dimension is the first group in the comparison.
+            keep = numpy.where(stats > bound)[0]
+            o = sorted(zip(-stats[keep], keep)) # don't use reverse= as we want a stable sort on the index in case of ties.
+            if n < len(o):
+                o = o[:n]
+
+            refbest = numpy.array([p[1] for p in o], dtype=numpy.dtype("uint32"))
+            refstat = numpy.array([-p[0] for p in o], dtype=numpy.dtype("double")) # -1 to cancel out the previous operation.
+            assert (refbest == curtop.get_column("index")).all()
+            assert (refstat == curtop.get_column("effect")).all()
+
+
+def _identical_best_results(x, y):
+    for nm in ["mean", "detected"]:
+        assert (x[nm] == y[nm]).all()
+    for nm in ["auc", "cohens_d", "delta_detected", "delta_mean"]:
+        assert x[nm] == y[nm]
 
 
 def test_score_markers_best():
@@ -182,51 +261,42 @@ def test_score_markers_best():
     g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
     full = scranpy.score_markers(x, g, all_pairwise=True)
 
-    def convert_to_best(observed, pairwise, n, bound):
-        nlabels = pairwise.shape[0]
-        output = [None] * nlabels
-        assert len(observed) == nlabels
-
-        for g1 in range(nlabels):
-            curobs = observed[g1]
-            assert len(curobs) == nlabels
-            current = [None] * nlabels
-
-            for g2 in range(nlabels):
-                curtop = curobs[g2]
-                if g1 == g2:
-                    assert curtop is None
-                    continue
-
-                stats = pairwise[g2, g1, :] # remember, second dimension is the first group in the comparison.
-                keep = numpy.where(stats > bound)[0]
-                o = sorted(zip(-stats[keep], keep)) # don't use reverse= as we want a stable sort on the index in case of ties.
-                if n < len(o):
-                    o = o[:n]
-
-                refbest = numpy.array([p[1] for p in o], dtype=numpy.dtype("uint32"))
-                refstat = numpy.array([-p[0] for p in o], dtype=numpy.dtype("double")) # -1 to cancel out the previous operation.
-                assert (refbest == curtop.get_column("index")).all()
-                assert (refstat == curtop.get_column("effect")).all()
-
     best = scranpy.score_markers(x, g, all_pairwise=10)
     assert (best["mean"] == full["mean"]).all()
     assert (best["detected"] == full["detected"]).all()
-    convert_to_best(best["cohens_d"], full["cohens_d"], 10, 0)
-    convert_to_best(best["auc"], full["auc"], 10, 0.5)
-    convert_to_best(best["delta_mean"], full["delta_mean"], 10, 0)
-    convert_to_best(best["delta_detected"], full["delta_detected"], 10, 0)
+    _compare_to_best(best["cohens_d"], full["cohens_d"], 10, 0)
+    _compare_to_best(best["auc"], full["auc"], 10, 0.5)
+    _compare_to_best(best["delta_mean"], full["delta_mean"], 10, 0)
+    _compare_to_best(best["delta_detected"], full["delta_detected"], 10, 0)
 
     # Works without AUCs and the groupwise means.
     aout = scranpy.score_markers(x, g, all_pairwise=10, compute_auc=False, compute_group_mean=False, compute_group_detected=False)
     assert "auc" not in aout.get_names()
     assert "mean" not in aout.get_names()
     assert "detected" not in aout.get_names()
-    convert_to_best(best["cohens_d"], full["cohens_d"], 10, 0)
+    _compare_to_best(best["cohens_d"], full["cohens_d"], 10, 0)
 
-    # Works with blocking.
+    # Works with the defaults.
+    defs = scranpy.score_markers(x, g, all_pairwise=10, **scranpy.score_markers_defaults())
+    _identical_best_results(best, defs)
+
+
+def test_score_markers_best_blocked():
+    numpy.random.seed(422)
+    x = numpy.random.rand(1000, 100)
+    g = (numpy.random.rand(x.shape[1]) * 4).astype(numpy.int32)
     b = (numpy.random.rand(x.shape[1]) * 3).astype(numpy.int32)
-    bout = scranpy.score_markers(x, g, block=b, block_weight_policy="equal", all_pairwise=10)
-    sbout = scranpy.score_markers(x, g, block=b, block_weight_policy="equal")
-    assert (bout["mean"] == sbout["mean"]).all()
-    assert (bout["detected"] == sbout["detected"]).all()
+    full = scranpy.score_markers(x, g, block=b, all_pairwise=True)
+
+    best = scranpy.score_markers(x, g, block=b, all_pairwise=10)
+    assert (best["mean"] == full["mean"]).all()
+    assert (best["detected"] == full["detected"]).all()
+    _compare_to_best(best["cohens_d"], full["cohens_d"], 10, 0)
+    _compare_to_best(best["auc"], full["auc"], 10, 0.5)
+    _compare_to_best(best["delta_mean"], full["delta_mean"], 10, 0)
+    _compare_to_best(best["delta_detected"], full["delta_detected"], 10, 0)
+
+    # Works with the defaults.
+    blocked = scranpy.score_markers(x, g, block=b, all_pairwise=10)
+    bdefs = scranpy.score_markers(x, g, block=b, all_pairwise=10, **scranpy.score_markers_defaults())
+    _identical_best_results(blocked, bdefs)
