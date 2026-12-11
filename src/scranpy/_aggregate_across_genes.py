@@ -15,7 +15,7 @@ def aggregate_across_genes(
     row_names: Optional[Sequence] = None,
     average: Optional[bool] = None,
     num_threads: Optional[int] = None 
-) -> biocutils.NamedList:
+) -> numpy.ndarray:
     """
     Aggregate expression values across genes, potentially with weights.
     This is typically used to summarize expression values for gene sets into a single per-cell score.
@@ -60,9 +60,8 @@ def aggregate_across_genes(
             If ``None``, the default value in :py:func:`~aggregate_across_genes_defaults` is used.
 
     Returns:
-        A :py:class:`~biocutils.NamedList.NamedList` of length equal to that of ``sets``.
-        Each entry is a numeric vector of length equal to the number of columns in ``x``,
-        containing the (weighted) sum/mean of expression values for the corresponding set across all cells.
+        A double-precision NumPy array where each row corresponds to a set of ``sets`` and each column corresponds to a cell in ``x``.
+        Each row contains the (weighted) sum/mean of expression values for the corresponding set across all cells.
 
     References:
         The ``aggregate_across_genes`` function in the `scran_aggregate <https://libscran.github.io/scran_aggregate>`_ C++ library, which implements the aggregation.
@@ -100,7 +99,7 @@ def aggregate_across_genes(
         num_threads
     )
 
-    return biocutils.NamedList(output, sets.get_names())
+    return output
 
 
 def _sanitize_gene_set(y: Sequence, mapping: dict, row_names: Optional[Sequence], nrow: int, weights: Optional[numpy.ndarray]):

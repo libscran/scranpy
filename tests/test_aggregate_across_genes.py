@@ -18,22 +18,16 @@ def test_aggregate_across_genes_unweighted():
 
     agg = scranpy.aggregate_across_genes(x, sets)
     for i, ss in enumerate(sets):
-        assert numpy.allclose(agg[i], x[ss,:].sum(axis=0))
+        assert numpy.allclose(agg[i,:], x[ss,:].sum(axis=0))
 
     # Works with averaging.
     aveagg = scranpy.aggregate_across_genes(x, sets, average=True)
     for i, ss in enumerate(sets):
-        assert numpy.allclose(aveagg[i], x[ss,:].mean(axis=0))
-
-    # Works with set names.
-    names = ["foo", "bar", "whee"]
-    namedagg = scranpy.aggregate_across_genes(x, biocutils.NamedList(sets, names))
-    assert namedagg.get_names().as_list() == names
+        assert numpy.allclose(aveagg[i,:], x[ss,:].mean(axis=0))
 
     # Works with default values.
     defs = scranpy.aggregate_across_genes(x, sets, **scranpy.aggregate_across_genes_defaults())
-    for i, dvec in enumerate(defs):
-        assert (dvec == agg[i]).all()
+    assert (defs == agg).all()
 
 
 def test_aggregate_across_genes_weighted():
@@ -56,16 +50,15 @@ def test_aggregate_across_genes_weighted():
 
     agg = scranpy.aggregate_across_genes(x, sets)
     for i, ss in enumerate(sets):
-        assert numpy.allclose(agg[i], (x[ss[0],:].T * ss[1]).sum(axis=1))
+        assert numpy.allclose(agg[i,:], (x[ss[0],:].T * ss[1]).sum(axis=1))
 
     dfsets = [biocframe.BiocFrame({"index": s[0], "weight": s[1] }) for s in sets]
     dfagg = scranpy.aggregate_across_genes(x, dfsets)
-    for i in range(len(sets)):
-        assert (agg[i] == dfagg[i]).all()
+    assert (agg == dfagg).all()
 
     agg = scranpy.aggregate_across_genes(x, sets, average=True)
     for i, ss in enumerate(sets):
-        assert numpy.allclose(agg[i], (x[ss[0],:].T * ss[1]).sum(axis=1) / ss[1].sum())
+        assert numpy.allclose(agg[i,:], (x[ss[0],:].T * ss[1]).sum(axis=1) / ss[1].sum())
 
     with pytest.raises(Exception, match = "equal length"):
         scranpy.aggregate_across_genes(x, [([0], [1,2,3])])

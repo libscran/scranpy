@@ -12,7 +12,7 @@
 #include "mattress.h"
 #include "utils.h"
 
-pybind11::list aggregate_across_genes(std::uintptr_t x, pybind11::list sets, std::optional<bool> average, std::optional<int> nthreads) {
+pybind11::array aggregate_across_genes(std::uintptr_t x, pybind11::list sets, std::optional<bool> average, std::optional<int> nthreads) {
     const auto& mat = mattress::cast(x)->ptr;
     const auto NC = mat->ncol();
 
@@ -60,13 +60,18 @@ pybind11::list aggregate_across_genes(std::uintptr_t x, pybind11::list sets, std
         }
     }
 
+
+    typedef pybind11::array_t<double, pybind11::array::c_style> Matrix;
+    typedef I<decltype(std::declval<Matrix>().size())> Size;
+    Matrix output({ sanisizer::cast<Size>(nsets), sanisizer::cast<Size>(NC) });
     scran_aggregate::AggregateAcrossGenesBuffers<double> buffers;
-    buffers.sum.reserve(nsets);
-    auto output = sanisizer::create<pybind11::list>(nsets);
-    for (I<decltype(nsets)> s = 0; s < nsets; ++s) {
-        auto current = sanisizer::create<pybind11::array_t<double> >(NC);
-        output[s] = current;
-        buffers.sum.push_back(static_cast<double*>(current.request().ptr));
+    {
+        buffers.sum.reserve(nsets);
+        auto optr = static_cast<double*>(output.request().ptr);
+        sanisizer::product<std::size_t>(nsets, NC); // make sure the products inside the loop are safe.
+        for (I<decltype(nsets)> s = 0; s < nsets; ++s) {
+            buffers.sum.push_back(optr + sanisizer::product_unsafe<std::size_t>(s, NC));
+        }
     }
 
     scran_aggregate::AggregateAcrossGenesOptions opt;

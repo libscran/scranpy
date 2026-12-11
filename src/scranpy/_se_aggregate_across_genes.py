@@ -58,17 +58,13 @@ def aggregate_across_genes_se(
         >>> aggregated.get_assay(0)[:,:10]
     """
 
-    vecs = aggregate_across_genes(
+    output = aggregate_across_genes(
         x.get_assay(assay_type),
         sets,
         num_threads=num_threads,
         row_names = x.get_row_names(),
         **more_aggr_args
     )
-
-    output = numpy.ndarray((len(vecs), x.shape[1]))
-    for i, val in enumerate(vecs):
-        output[i,:] = val
 
     if output_name is None:
         if isinstance(assay_type, str):
@@ -81,5 +77,5 @@ def aggregate_across_genes_se(
     return summarizedexperiment.SummarizedExperiment(
         assays,
         column_data = x.get_column_data(),
-        row_data = biocframe.BiocFrame(number_of_rows=len(sets), row_names=vecs.get_names())
+        row_data = biocframe.BiocFrame(number_of_rows=len(sets), row_names=sets.get_names())
     )
