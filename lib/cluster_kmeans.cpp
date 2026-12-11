@@ -6,7 +6,9 @@
 #include "pybind11/pybind11.h"
 #include "pybind11/numpy.h"
 #include "pybind11/stl.h"
+
 #include "kmeans/kmeans.hpp"
+#include "kmeans_tatami/kmeans_tatami.hpp"
 
 #include "utils.h"
 
@@ -14,7 +16,7 @@ typedef std::uint32_t KmeansIndex;
 typedef std::uint32_t KmeansCluster;
 
 pybind11::dict cluster_kmeans(
-    pybind11::array data,
+    pybind11::object raw_data,
     KmeansCluster num_clusters,
     std::string init_method,
     std::string refine_method,
@@ -28,10 +30,23 @@ pybind11::dict cluster_kmeans(
     std::optional<bool> hartigan_wong_quit_quick_transfer_failure,
     std::optional<int> nthreads
 ) {
-    const auto dinfo = check_column_major_matrix<double>(data);
-    const auto ndims = sanisizer::cast<std::size_t>(dinfo.nrow);
-    const auto nobs = sanisizer::cast<KmeansIndex>(dinfo.ncol);
+    std::unique_ptr<kmeans::Matrix<KmeansIndex, double> > mptr;
+    if (pybind11::isinstance<pybind11::array>(raw_data)) {
+        auto data = raw_data.template cast<pybind11::array>();
+        const auto dinfo = check_column_major_matrix<double>(data);
+        const auto ndims = sanisizer::cast<std::size_t>(dinfo.nrow);
+        const auto nobs = sanisizer::cast<KmeansIndex>(dinfo.ncol);
+        mptr.reset(new kmeans::SimpleMatrix<KmeansIndex, double>(ndims, nobs, dinfo.ptr));
+    } else if (pybind11::isinstance<pybind11::int_>(raw_data)) {
+        auto data = raw_data.template cast<std::uintptr_t>();
+        const auto& ptr = mattress::cast(data)->ptr;
+        mptr.reset(new kmeans_tatami::Matrix<KmeansIndex, double, mattress::Value, mattress::Index>(ptr));
+    } else {
+        throw std::runtime_error("unsupported type for the input matrix");
+    }
 
+    const auto ndims = mptr->num_dimensions();
+    const auto nobs = mptr->num_observations();
     auto centers = create_numpy_matrix<double>(ndims, num_clusters);
     auto clusters = sanisizer::create<pybind11::array_t<KmeansCluster> >(nobs);
     auto center_ptr = static_cast<double*>(centers.request().ptr);
@@ -72,7 +87,7 @@ pybind11::dict cluster_kmeans(
     }
 
     auto out = kmeans::compute(
-        kmeans::SimpleMatrix<KmeansIndex, double>(ndims, nobs, dinfo.ptr),
+        *mptr,
         *iptr,
         *rptr,
         num_clusters,

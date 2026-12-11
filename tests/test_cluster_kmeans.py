@@ -14,6 +14,11 @@ def test_cluster_kmeans_basic():
     assert (again["clusters"] == clustering["clusters"]).all()
     assert (again["centers"] == clustering["centers"]).all()
 
+    # Same results with defaults.
+    defs = scranpy.cluster_kmeans(x, 10, **scranpy.cluster_kmeans_defaults())
+    assert (again["clusters"] == clustering["clusters"]).all()
+    assert (again["centers"] == clustering["centers"]).all()
+
 
 def test_cluster_kmeans_alt():
     x = numpy.random.randn(20, 1000)
@@ -35,3 +40,17 @@ def test_cluster_kmeans_seed():
 
     kclustering = scranpy.cluster_kmeans(x, 8, init_method="kmeans++", seed=99)
     assert (kclustering["clusters"] == scranpy.cluster_kmeans(x, 8, init_method="kmeans++", kmeanspp_seed=99)["clusters"]).all()
+
+
+def test_cluster_kmeans_tatami():
+    x = numpy.random.randn(20, 1000)
+    ref = clustering = scranpy.cluster_kmeans(x * 2, 7)
+
+    # delayedarray should already be installed as it is a requirement for mattress.
+    # We throw in a delayed operation just to make things exciting.
+    import delayedarray
+    mat = delayedarray.DelayedArray(x) * 2
+    res = clustering = scranpy.cluster_kmeans(mat, 7)
+
+    assert (res["clusters"] == ref["clusters"]).all()
+    assert (res["centers"] == ref["centers"]).all()

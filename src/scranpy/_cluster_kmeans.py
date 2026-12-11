@@ -1,13 +1,14 @@
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 import numpy
 import biocutils
+import mattress
 
 from . import _lib_scranpy as lib
 
 
 def cluster_kmeans(
-    x: numpy.ndarray,
+    x: Any,
     k: int,
     init_method: Literal["var-part", "kmeans++", "random"] = "var-part",
     refine_method: Literal["hartigan-wong", "lloyd"] = "hartigan-wong",
@@ -28,8 +29,9 @@ def cluster_kmeans(
 
     Args:
         x: 
-            Input data matrix where rows are dimensions and columns are observations (i.e., cells).
-            This will be coerced into a column-major double-precision matrix, if it is not one already.
+            A matrix-like object where rows correspond to dimensions and columns correspond to observations (e.g., cells).
+            This is most typically a low-dimensional representation from, e.g., :py:func:`~scranpy.run_pca`.
+            However, it may also be a log-expression matrix filtered to relevant (e.g., highly variable) genes.
 
         k: 
             Number of clusters.
@@ -133,8 +135,14 @@ def cluster_kmeans(
         random_seed = seed
         kmeanspp_seed = seed
 
+    if isinstance(x, numpy.ndarray):
+        x = numpy.array(x, copy=None, dtype=numpy.float64, order="F")
+    else:
+        mat = mattress.initialize(x) # hold onto this to avoid premature GC.
+        x = mat.ptr
+
     out = lib.cluster_kmeans(
-        numpy.array(x, copy=None, dtype=numpy.float64, order="F"),
+        x,
         k,
         init_method,
         refine_method,
