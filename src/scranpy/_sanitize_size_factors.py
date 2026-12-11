@@ -34,7 +34,7 @@ def sanitize_size_factors(
             How to handle negative size factors.
             This should be one of:
 
-            - `"sanitize"`: negative size factors are replaced with the lowest positive factor in \code{size.factors}.
+            - `"sanitize"`: negative size factors are replaced with the lowest positive factor in ``size_factors``.
               This ensures that the normalized values will be large to reflect the extremity of the scaling, but still finite for sensible downstream processing. 
             - `"error"`: an error is raised upon encountering a negative size factor. 
             - `"ignore"`: no action is taken.
@@ -45,7 +45,7 @@ def sanitize_size_factors(
             How to handle infinite size factors.
             This should be one of:
 
-            - `"sanitize"`: infinite size factors are replaced with the largest positive factor in \code{size.factors}.
+            - `"sanitize"`: infinite size factors are replaced with the largest positive factor in ``size_factors``.
               This ensures that any normalized values will be, at least, finite; the choice of a relatively large replacement value reflects the extremity of the scaling.
             - `"error"`: an error is raised upon encountering an infinite size factor. 
             - `"ignore"`: no action is taken.

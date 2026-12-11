@@ -12,14 +12,14 @@ jobs:
     strategy:
       matrix:
         os: ["ubuntu-latest", "macos-latest"]
-        python-version: ["oldest", "3.14"]
+        python-version: ["oldest", "latest"]
         build-type: [ 'default' ]
         include:
           - os: 'ubuntu-latest'
-            python-version: '3.14'
+            python-version: 'latest'
             build-type: 'no-gil'
           - os: 'macos-latest'
-            python-version: '3.14'
+            python-version: 'latest'
             build-type: 'no-gil'
 
     name: ${{ matrix.os}}, ${{ matrix.python-version }} Python, ${{ matrix.build-type }}
@@ -57,9 +57,17 @@ jobs:
           key: installed-${{ matrix.os }}-${{ matrix.python-version }}
 
       - name: Install the package
+        if: ${{ matrix.python-version != 'latest' }}
         run: python3 -m pip install --group test .[extra]
 
+      - name: Install the package
+        if: ${{ matrix.python-version == 'latest' }} # no h5py support for 3.15 yet, so we'll just skip this.
+        run: |
+            python3 -m pip install --group test .
+            python3 -m pip install singlecellexperiment scipy
+
       - name: Extract examples from docstrings
+        if: ${{ matrix.python-version != 'latest' }} # no h5py support for 3.15 yet, so we'll just skip this.
         run: |
           echo "def test_docstrings():" > tests/test_docstrings.py
           cat src/scranpy/*.py | sed "s/^/#/" | sed "s/^# *>>> /    /" >> tests/test_docstrings.py
