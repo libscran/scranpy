@@ -30,7 +30,6 @@ def test_run_pca_simple():
 
 
 def test_run_pca_blocked():
-    numpy.random.seed(52)
     normed = numpy.random.rand(1000, 100) * 10
     block = (numpy.random.rand(normed.shape[1]) * 3).astype(numpy.int32)
     pcs = scranpy.run_pca(normed, block=block)
@@ -62,7 +61,7 @@ def test_run_pca_blocked():
     # Trying some other options.
     pcs2 = scranpy.run_pca(normed, block=block, block_weight_policy="equal")
     assert (pcs["components"] != pcs2["components"]).all()
-    pcs2 = scranpy.run_pca(normed, block=block, variable_block_weight=(0.0, 200.0))
+    pcs2 = scranpy.run_pca(normed, block=block, variable_block_weight=(0.0, 20.0))
     assert (pcs["components"] != pcs2["components"]).all()
 
 
