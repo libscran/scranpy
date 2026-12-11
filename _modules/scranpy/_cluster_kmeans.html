@@ -236,12 +236,13 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">biocutils</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mattress</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_lib_scranpy</span> <span class="k">as</span> <span class="n">lib</span>
 
 
-<div class="viewcode-block" id="cluster_kmeans"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.cluster_kmeans">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">cluster_kmeans</span><span class="p">(</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cluster_kmeans</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">init_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"var-part"</span><span class="p">,</span> <span class="s2">"kmeans++"</span><span class="p">,</span> <span class="s2">"random"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"var-part"</span><span class="p">,</span>
     <span class="n">refine_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"hartigan-wong"</span><span class="p">,</span> <span class="s2">"lloyd"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"hartigan-wong"</span><span class="p">,</span>
@@ -262,8 +263,9 @@
 
 <span class="sd">    Args:</span>
 <span class="sd">        x: </span>
-<span class="sd">            Input data matrix where rows are dimensions and columns are observations (i.e., cells).</span>
-<span class="sd">            This will be coerced into a column-major double-precision matrix, if it is not one already.</span>
+<span class="sd">            A matrix-like object where rows correspond to dimensions and columns correspond to observations (e.g., cells).</span>
+<span class="sd">            This is most typically a low-dimensional representation from, e.g., :py:func:`~scranpy.run_pca`.</span>
+<span class="sd">            However, it may also be a log-expression matrix filtered to relevant (e.g., highly variable) genes.</span>
 
 <span class="sd">        k: </span>
 <span class="sd">            Number of clusters.</span>
@@ -367,8 +369,14 @@
         <span class="n">random_seed</span> <span class="o">=</span> <span class="n">seed</span>
         <span class="n">kmeanspp_seed</span> <span class="o">=</span> <span class="n">seed</span>
 
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">mat</span> <span class="o">=</span> <span class="n">mattress</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="c1"># hold onto this to avoid premature GC.</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">mat</span><span class="o">.</span><span class="n">ptr</span>
+
     <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span>
-        <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">),</span>
+        <span class="n">x</span><span class="p">,</span>
         <span class="n">k</span><span class="p">,</span>
         <span class="n">init_method</span><span class="p">,</span>
         <span class="n">refine_method</span><span class="p">,</span>
@@ -387,7 +395,7 @@
         <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"convergence failure for k-means"</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="cluster_kmeans_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.cluster_kmeans_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">cluster_kmeans_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
