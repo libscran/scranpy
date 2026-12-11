@@ -1,3 +1,4 @@
+from typing import Optional
 import numpy
 
 from . import _lib_scranpy as lib
