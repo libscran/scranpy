@@ -1,4 +1,3 @@
-# library(testthat); library(scrapper); source("test-clusterKmeans.R")
 import scranpy
 import numpy
 
