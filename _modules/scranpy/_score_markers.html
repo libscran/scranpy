@@ -247,26 +247,26 @@
     <span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> 
     <span class="n">groups</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> 
     <span class="n">block</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
-    <span class="n">block_average_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"quantile"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">,</span>
-    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"equal"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"variable"</span><span class="p">,</span>
-    <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span>
-    <span class="n">block_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> 
-    <span class="n">compute_group_mean</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_group_detected</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_cohens_d</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_auc</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_delta_mean</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_delta_detected</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_summary_min</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_summary_mean</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_summary_median</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_summary_max</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">block_average_policy</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">block_quantile</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">threshold</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+    <span class="n">compute_group_mean</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_group_detected</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_cohens_d</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_auc</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_delta_mean</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_delta_detected</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_summary_min</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_summary_mean</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_summary_median</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_summary_max</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">compute_summary_quantiles</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">compute_summary_min_rank</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">min_rank_limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span>
+    <span class="n">compute_summary_min_rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_rank_limit</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">all_pairwise</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> 
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span> 
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Score marker genes for each group using a variety of effect sizes from pairwise comparisons between groups.</span>
@@ -287,76 +287,102 @@
 
 <span class="sd">        block_average_policy</span>
 <span class="sd">            Policy to use for average statistics across blocks.</span>
-<span class="sd">            This can either be a (weighted) ``mean`` or a ``quantile``.</span>
+<span class="sd">            This can either be ``"mean"`` or ``"quantile"``.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is supplied.</span>
 
 <span class="sd">        block_weight_policy:</span>
 <span class="sd">            Policy to use for weighting different blocks when computing the average for each statistic.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is provided.</span>
 
 <span class="sd">        variable_block_weight:</span>
 <span class="sd">            Parameters for variable block weighting.</span>
 <span class="sd">            This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is provided and ``block_weight_policy = "variable"``.</span>
 
 <span class="sd">        block_quantile</span>
-<span class="sd">            Probability of the quantile of statistics across blocks. </span>
-<span class="sd">            Defaults to 0.5, i.e., the median of per-block statistics.</span>
+<span class="sd">            Probability of the quantile to combine statistics across blocks. </span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is provided and ``block_average_policy ="quantile"``.</span>
 
 <span class="sd">        threshold:</span>
 <span class="sd">            Non-negative value specifying the minimum threshold on the differences in means (i.e., the log-fold change, if ``x`` contains log-expression values).</span>
 <span class="sd">            This is incorporated into the calculation for Cohen's d and the AUC.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
 
 <span class="sd">        compute_group_mean:</span>
 <span class="sd">            Whether to compute the group-wise mean expression for each gene.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
 
 <span class="sd">        compute_group_detected:</span>
 <span class="sd">            Whether to compute the group-wise proportion of detected cells for each gene.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
 
 <span class="sd">        compute_cohens_d:</span>
 <span class="sd">            Whether to compute Cohen's d, i.e., the ratio of the difference in means to the standard deviation.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
 
 <span class="sd">        compute_auc:</span>
 <span class="sd">            Whether to compute the AUC.</span>
 <span class="sd">            Setting this to ``False`` can improve speed and memory efficiency.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
 
 <span class="sd">        compute_delta_mean:</span>
 <span class="sd">            Whether to compute the delta-means, i.e., the log-fold change when ``x`` contains log-expression values.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
 
 <span class="sd">        compute_delta_detected:</span>
 <span class="sd">            Whether to compute the delta-detected, i.e., differences in the proportion of cells with detected expression.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
 
 <span class="sd">        compute_summary_min:</span>
 <span class="sd">            Whether to compute the minimum as a summary statistic for each effect size.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``all_pairwise = False``.</span>
 
 <span class="sd">        compute_summary_mean:</span>
 <span class="sd">            Whether to compute the mean as a summary statistic for each effect size.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``all.pairwise = False``.</span>
 
 <span class="sd">        compute_summary_median:</span>
 <span class="sd">            Whether to compute the median as a summary statistic for each effect size.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``all_pairwise = False``.</span>
 
 <span class="sd">        compute_summary_max:</span>
 <span class="sd">            Whether to compute the maximum as a summary statistic for each effect size.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``all_pairwise = False``.</span>
 
 <span class="sd">        compute_summary_quantiles:</span>
 <span class="sd">            Probabilities of quantiles to compute as summary statistics for each effect size.</span>
 <span class="sd">            This should be in [0, 1] and sorted in order of increasing size.</span>
 <span class="sd">            If ``None``, no quantiles are computed.</span>
+
 <span class="sd">            Only used if ``all_pairwise = False``.</span>
 
 <span class="sd">        compute_summary_min_rank:</span>
 <span class="sd">            Whether to compute the mininum rank as a summary statistic for each effect size.</span>
-<span class="sd">            If ``None``, no quantiles are computed.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``all_pairwise = False``.</span>
 
 <span class="sd">        min_rank_limit:</span>
 <span class="sd">            Maximum value of the min-rank to report.</span>
 <span class="sd">            Lower values improve memory efficiency at the cost of discarding information about lower-ranked genes.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
+
 <span class="sd">            Only used if ``all_pairwise = False`` and ``compute_summary_min_rank = True``.</span>
 
 <span class="sd">        all_pairwise: </span>
@@ -366,6 +392,7 @@
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~score_markers_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.NamedList.NamedList` containing various marker statistics for each group.</span>
@@ -498,20 +525,32 @@
             <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">glev</span><span class="p">)</span>
 
     <span class="n">output</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">([</span> <span class="n">ptr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">glev</span> <span class="p">],</span> <span class="p">[</span> <span class="s2">"nrow"</span><span class="p">,</span> <span class="s2">"group_ids"</span> <span class="p">])</span>
-    <span class="k">if</span> <span class="n">compute_group_mean</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"mean"</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
         <span class="n">output</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">compute_group_detected</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"detected"</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
         <span class="n">output</span><span class="p">[</span><span class="s2">"detected"</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s2">"detected"</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">compute_cohens_d</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"cohens_d"</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
         <span class="n">output</span><span class="p">[</span><span class="s2">"cohens_d"</span><span class="p">]</span> <span class="o">=</span> <span class="n">san</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"cohens_d"</span><span class="p">])</span>
-    <span class="k">if</span> <span class="n">compute_auc</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"auc"</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
         <span class="n">output</span><span class="p">[</span><span class="s2">"auc"</span><span class="p">]</span> <span class="o">=</span> <span class="n">san</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"auc"</span><span class="p">])</span>
-    <span class="k">if</span> <span class="n">compute_delta_mean</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"delta_mean"</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
         <span class="n">output</span><span class="p">[</span><span class="s2">"delta_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">san</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"delta_mean"</span><span class="p">])</span>
-    <span class="k">if</span> <span class="n">compute_delta_detected</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"delta_detected"</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
         <span class="n">output</span><span class="p">[</span><span class="s2">"delta_detected"</span><span class="p">]</span> <span class="o">=</span> <span class="n">san</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"delta_detected"</span><span class="p">])</span>
 
     <span class="k">return</span> <span class="n">output</span></div>
+
+
+<div class="viewcode-block" id="score_markers_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.score_markers_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">score_markers_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~score_markers`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.score_markers_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">score_markers_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

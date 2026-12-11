@@ -243,22 +243,23 @@
 
 <div class="viewcode-block" id="run_tsne"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.run_tsne">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">run_tsne</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">FindKnnResults</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Index</span><span class="p">],</span>
-    <span class="n">perplexity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
-    <span class="n">theta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">early_exaggeration_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">250</span><span class="p">,</span>
-    <span class="n">exaggeration_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span>
-    <span class="n">momentum_switch_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">250</span><span class="p">,</span>
-    <span class="n">start_momentum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">final_momentum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span>
-    <span class="n">eta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
-    <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">7</span><span class="p">,</span>
-    <span class="n">leaf_approximation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span>
+    <span class="n">perplexity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">theta</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">early_exaggeration_iterations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">exaggeration_factor</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">momentum_switch_iterations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">start_momentum</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">final_momentum</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">eta</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_depth</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">7</span><span class="p">,</span>
+    <span class="n">leaf_approximation</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_iterations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
     <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
     <span class="n">nn_parameters</span><span class="p">:</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Parameters</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">AnnoyParameters</span><span class="p">()</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Compute t-SNE coordinates to visualize similarities between cells.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute t-SNE coordinates to visualize similarities between cells.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        x: </span>
@@ -271,55 +272,67 @@
 <span class="sd">        perplexity:</span>
 <span class="sd">            Perplexity to use in the t-SNE algorithm.</span>
 <span class="sd">            Larger values cause the embedding to focus on global structure.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        theta:</span>
-<span class="sd">             Approximation level for the Barnes-Hut calculation of repulsive forces.</span>
-<span class="sd">             Lower values increase accuracy at the cost of computational time.</span>
+<span class="sd">            Approximation level for the Barnes-Hut calculation of repulsive forces.</span>
+<span class="sd">            Lower values increase accuracy at the cost of computational time.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        early_exaggeration_iterations:</span>
-<span class="sd">             Number of iterations of the early exaggeration phase, where the conditional probabilities are multiplied by ``exaggeration_factor``.</span>
-<span class="sd">             In this phase, the empty space between clusters is increased so that clusters can easily relocate to find a good global organization.</span>
-<span class="sd">             Larger values improve convergence within this phase at the cost of reducing the remaining iterations in ``max_iterations``.</span>
+<span class="sd">            Number of iterations of the early exaggeration phase, where the conditional probabilities are multiplied by ``exaggeration_factor``.</span>
+<span class="sd">            In this phase, the empty space between clusters is increased so that clusters can easily relocate to find a good global organization.</span>
+<span class="sd">            Larger values improve convergence within this phase at the cost of reducing the remaining iterations in ``max_iterations``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        exaggeration_factor:</span>
-<span class="sd">             Exaggeration factor to scale the probabilities during the early exaggeration phase (see ``early_exaggeration_iterations``).</span>
-<span class="sd">             Larger values increase the attraction between nearest neighbors to favor local structure during this phase.</span>
+<span class="sd">            Exaggeration factor to scale the probabilities during the early exaggeration phase (see ``early_exaggeration_iterations``).</span>
+<span class="sd">            Larger values increase the attraction between nearest neighbors to favor local structure during this phase.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        momentum_switch_iterations:</span>
-<span class="sd">             Number of iterations to perform before switching from the starting momentum (``start_momentum``) to the final momentum (``final_momentum``).</span>
-<span class="sd">             Greater momentum can improve convergence by increasing the step size and smoothing over local oscillations, at the risk of potentially skipping over relevant minima.</span>
+<span class="sd">            Number of iterations to perform before switching from the starting momentum (``start_momentum``) to the final momentum (``final_momentum``).</span>
+<span class="sd">            Greater momentum can improve convergence by increasing the step size and smoothing over local oscillations, at the risk of potentially skipping over relevant minima.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        start_momentum:</span>
 <span class="sd">            Starting momentum in [0, 1) to be used in the iterations before the momentum switch at ``momentum_switch_iterations``.</span>
 <span class="sd">            This is usually lower than ``final_momentum`` to avoid skipping over suitable local minima.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        final_momentum:</span>
 <span class="sd">            Final momentum in [0, 1) to be used in the iterations after the momentum switch at ``momentum_switch_iterations``.</span>
 <span class="sd">            This is usually higher than ``start_momentum`` to accelerate convergence to the local minima once the observations are moderately well-organized.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        eta:</span>
 <span class="sd">            The learning rate, used to scale the updates to the coordinates at each iteration.</span>
 <span class="sd">            Larger values can speed up convergence at the cost of potentially skipping over local minima.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        max_depth:</span>
 <span class="sd">            Maximum depth of the Barnes-Hut quadtree.</span>
 <span class="sd">            If neighboring observations cannot be separated before the maximum depth is reached, they will be assigned to the same leaf node.</span>
 <span class="sd">            This effectively approximates each observation's coordinates with the center of mass of its leaf node.</span>
 <span class="sd">            Smaller values (7-10) improve speed at the cost of accuracy.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        leaf_approximation:</span>
 <span class="sd">            Whether to use the "leaf approximation" approach, which sacrifices some accuracy for greater speed.</span>
 <span class="sd">            This replaces a observation with the center of mass of its leaf node when computing the repulsive forces to all other observations.</span>
 <span class="sd">            Only effective when ``max_depth`` is small enough for multiple cells to be assigned to the same leaf node of the quadtree.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        max_iterations:</span>
 <span class="sd">            Maximum number of iterations to perform.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        seed:</span>
 <span class="sd">            Random seed to use for generating the initial coordinates.</span>
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_tsne_defaults` is used.</span>
 
 <span class="sd">        nn_parameters:</span>
 <span class="sd">            The algorithm to use for the nearest-neighbor search.</span>
@@ -346,6 +359,13 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Index</span><span class="p">):</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">build_index</span><span class="p">(</span><span class="n">nn_parameters</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+
+        <span class="n">defs</span> <span class="o">=</span> <span class="n">run_tsne_defaults</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">perplexity</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">perplexity</span> <span class="o">=</span> <span class="n">defs</span><span class="p">[</span><span class="s2">"perplexity"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">num_threads</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num_threads</span> <span class="o">=</span> <span class="n">defs</span><span class="p">[</span><span class="s2">"num_threads"</span><span class="p">]</span>
+
         <span class="n">num_neighbors</span> <span class="o">=</span> <span class="n">tsne_perplexity_to_neighbors</span><span class="p">(</span><span class="n">perplexity</span><span class="p">)</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">find_knn</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">num_neighbors</span><span class="o">=</span><span class="n">num_neighbors</span><span class="p">,</span> <span class="n">num_threads</span><span class="o">=</span><span class="n">num_threads</span><span class="p">)</span>
         <span class="n">nnidx</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">index</span>
@@ -365,16 +385,16 @@
         <span class="n">max_depth</span><span class="p">,</span>
         <span class="n">leaf_approximation</span><span class="p">,</span>
         <span class="n">max_iterations</span><span class="p">,</span>
-        <span class="n">seed</span><span class="p">,</span>
-        <span class="n">num_threads</span>
+        <span class="n">num_threads</span><span class="p">,</span>
+        <span class="n">seed</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="tsne_perplexity_to_neighbors"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.tsne_perplexity_to_neighbors">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">tsne_perplexity_to_neighbors</span><span class="p">(</span><span class="n">perplexity</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Determine the number of nearest neighbors required to support a given</span>
-<span class="sd">    perplexity in the t-SNE algorithm.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Determine the number of nearest neighbors required to support a given perplexity in the t-SNE algorithm.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        perplexity:</span>
@@ -390,6 +410,18 @@
 <span class="sd">        &gt;&gt;&gt; scranpy.tsne_perplexity_to_neighbors(50)</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">perplexity_to_neighbors</span><span class="p">(</span><span class="n">perplexity</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="run_tsne_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.run_tsne_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">run_tsne_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~run_tsne`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.run_tsne_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">run_tsne_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

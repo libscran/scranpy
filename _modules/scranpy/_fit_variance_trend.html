@@ -232,7 +232,8 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for scranpy._fit_variance_trend</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">biocutils</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_lib_scranpy</span> <span class="k">as</span> <span class="n">lib</span>
@@ -241,14 +242,14 @@
 <div class="viewcode-block" id="fit_variance_trend"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.fit_variance_trend">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">fit_variance_trend</span><span class="p">(</span>
     <span class="n">mean</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">variance</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">mean_filter</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">min_mean</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> 
-    <span class="n">transform</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> 
-    <span class="n">span</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span>
-    <span class="n">use_min_width</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">min_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">min_window_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">mean_filter</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_mean</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">transform</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">span</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">use_min_width</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_width</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_window_count</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fit a trend to the per-gene variances with respect to the mean.</span>
@@ -263,31 +264,42 @@
 
 <span class="sd">        mean_filter:</span>
 <span class="sd">            Whether to filter on the means before trend fitting.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.</span>
 
 <span class="sd">        min_mean:</span>
 <span class="sd">            The minimum mean of genes to use in trend fitting.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.</span>
+
 <span class="sd">            Only used if ``mean_filter = True``.</span>
 
 <span class="sd">        transform:</span>
 <span class="sd">            Whether a quarter-root transformation should be applied before trend fitting.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.</span>
 
 <span class="sd">        span:</span>
 <span class="sd">            Span of the LOWESS smoother.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.</span>
+
 <span class="sd">            Ignored if ``use_min_width = True``.</span>
 
 <span class="sd">        use_min_width:</span>
 <span class="sd">            Whether a minimum width constraint should be applied to the LOWESS smoother.</span>
 <span class="sd">            This is useful to avoid overfitting in high-density intervals.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.</span>
 
 <span class="sd">        min_width:</span>
 <span class="sd">            Minimum width of the window to use when ``use_min_width = True``.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.</span>
 
 <span class="sd">        min_window_count:</span>
 <span class="sd">            Minimum number of observations in each window.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.</span>
+
 <span class="sd">            Only used if ``use_min_width = True``.</span>
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~fit_variance_trend_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.</span>
@@ -326,6 +338,18 @@
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">);</span></div>
+
+
+<div class="viewcode-block" id="fit_variance_trend_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.fit_variance_trend_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">fit_variance_trend_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~fit_variance_trend`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.fit_variance_trend_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">fit_variance_trend_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

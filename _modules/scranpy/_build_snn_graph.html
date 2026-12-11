@@ -243,9 +243,9 @@
 
 <div class="viewcode-block" id="build_snn_graph"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.build_snn_graph">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">build_snn_graph</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">FindKnnResults</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Index</span><span class="p">],</span>
-    <span class="n">num_neighbors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
-    <span class="n">weight_scheme</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"ranked"</span><span class="p">,</span> <span class="s2">"number"</span><span class="p">,</span> <span class="s2">"jaccard"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ranked"</span><span class="p">,</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
+    <span class="n">num_neighbors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">weight_scheme</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
     <span class="n">nn_parameters</span><span class="p">:</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Parameters</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">AnnoyParameters</span><span class="p">()</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -264,13 +264,18 @@
 <span class="sd">        num_neighbors:</span>
 <span class="sd">            Number of neighbors in the nearest-neighbor graph.</span>
 <span class="sd">            Larger values generally result in broader clusters during community detection.</span>
-<span class="sd">            Ignored if ``x`` is a :py:class:`~knncolle.find_knn.FindKnnResults` object. </span>
+<span class="sd">            If ``None``, the default value from :py:func:`~build_snn_graph_defaults` is used.</span>
+
+<span class="sd">            Ignored if ``x`` is a :py:class:`~knncolle.FindKnnResults` object. </span>
 
 <span class="sd">        weight_scheme:</span>
-<span class="sd">            Weighting scheme to use for the edges of the SNN graph, based on the number or ranking of the shared nearest neighbors.</span>
+<span class="sd">            Weighting scheme to use for the edges of the SNN graph.</span>
+<span class="sd">            This should be one of ``"ranked"``, ``"number"`` or ``"jaccard"``, based on the number or ranking of the shared nearest neighbors between two cells.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~build_snn_graph_defaults` is used.</span>
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~build_snn_graph_defaults` is used.</span>
 
 <span class="sd">        nn_parameters:</span>
 <span class="sd">            The algorithm to use for the nearest-neighbor search.</span>
@@ -299,6 +304,11 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">FindKnnResults</span><span class="p">):</span>
         <span class="n">nnidx</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">uint32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
+        <span class="n">defs</span> <span class="o">=</span> <span class="n">build_snn_graph_defaults</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">num_threads</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num_threads</span> <span class="o">=</span> <span class="n">defs</span><span class="p">[</span><span class="s2">"num_threads"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">num_neighbors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num_neighbors</span> <span class="o">=</span> <span class="n">defs</span><span class="p">[</span><span class="s2">"num_neighbors"</span><span class="p">]</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Index</span><span class="p">):</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">build_index</span><span class="p">(</span><span class="n">nn_parameters</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">find_knn</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">num_neighbors</span><span class="o">=</span><span class="n">num_neighbors</span><span class="p">,</span> <span class="n">num_threads</span><span class="o">=</span><span class="n">num_threads</span><span class="p">)</span>
@@ -310,6 +320,18 @@
         <span class="s2">"edges"</span><span class="p">:</span> <span class="n">edges</span><span class="p">,</span>
         <span class="s2">"weights"</span><span class="p">:</span> <span class="n">weights</span>
     <span class="p">})</span></div>
+
+
+<div class="viewcode-block" id="build_snn_graph_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.build_snn_graph_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">build_snn_graph_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default parameter values for :py:func:`~build_snn_graph`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.build_snn_graph_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">build_snn_graph_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

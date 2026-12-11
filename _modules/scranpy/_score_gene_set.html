@@ -247,18 +247,19 @@
     <span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="nb">set</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
     <span class="n">row_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">rank</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
-    <span class="n">scale</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+    <span class="n">scale</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">block</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
-    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"equal"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"variable"</span><span class="p">,</span>
-    <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span>
-    <span class="n">extra_work</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">7</span><span class="p">,</span>
-    <span class="n">iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
-    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5489</span><span class="p">,</span>
-    <span class="n">realized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span><span class="mi">1</span>
+    <span class="n">extra_work</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">iterations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">realized</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Compute per-cell scores for a gene set, defined as the column sums of a rank-1 approximation to the submatrix for the feature set.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute per-cell scores for a gene set, defined as the column sums of a rank-1 approximation to the submatrix for the feature set.</span>
 <span class="sd">    This uses the same approach implemented in the GSDecon package by Jason Hackney.</span>
 
 <span class="sd">    Args:</span>
@@ -281,38 +282,49 @@
 
 <span class="sd">        rank:</span>
 <span class="sd">            Rank of the approximation.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.</span>
 
 <span class="sd">        scale:</span>
 <span class="sd">            Whether to scale all genes to have the same variance.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.</span>
+
+<span class="sd">        extra_work:</span>
+<span class="sd">            Number of extra dimensions for the IRLBA workspace.</span>
+<span class="sd">            If ``None``, it defaults to ``number``.</span>
+
+<span class="sd">        iterations:</span>
+<span class="sd">            Maximum number of restart iterations for IRLBA.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.</span>
+
+<span class="sd">        seed:</span>
+<span class="sd">            Seed for the initial random vector in IRLBA.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.</span>
 
 <span class="sd">        block:</span>
-<span class="sd">           Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.</span>
-<span class="sd">           Alternatively ``None``, if all cells are from the same block.</span>
+<span class="sd">            Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.</span>
+<span class="sd">            Alternatively ``None``, if all cells are from the same block.</span>
 
 <span class="sd">        block_weight_policy:</span>
 <span class="sd">            Policy to use for weighting different blocks when computing the average for each statistic.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is provided.</span>
 
 <span class="sd">        variable_block_weight:</span>
 <span class="sd">            Parameters for variable block weighting.</span>
 <span class="sd">            This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is provided and ``block_weight_policy = "variable"``.</span>
-
-<span class="sd">        extra_work:</span>
-<span class="sd">            Number of extra dimensions for the IRLBA workspace.</span>
-
-<span class="sd">        iterations:</span>
-<span class="sd">            Maximum number of restart iterations for IRLBA.</span>
-
-<span class="sd">        seed:</span>
-<span class="sd">            Seed for the initial random vector in IRLBA.</span>
 
 <span class="sd">        realized:</span>
 <span class="sd">            Whether to realize ``x`` into an optimal memory layout for IRLBA.</span>
 <span class="sd">            This speeds up computation at the cost of increased memory usage.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.</span>
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~score_gene_set_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.</span>
@@ -347,19 +359,31 @@
     <span class="n">scores</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">score_gene_set</span><span class="p">(</span>
         <span class="n">mat</span><span class="o">.</span><span class="n">ptr</span><span class="p">,</span>
         <span class="n">rank</span><span class="p">,</span>
+        <span class="n">scale</span><span class="p">,</span>
+        <span class="n">extra_work</span><span class="p">,</span>
+        <span class="n">iterations</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">,</span>
         <span class="n">blockind</span><span class="p">,</span>
         <span class="n">nblocks</span><span class="p">,</span>
         <span class="n">block_weight_policy</span><span class="p">,</span>
         <span class="n">variable_block_weight</span><span class="p">,</span>
-        <span class="n">scale</span><span class="p">,</span>
         <span class="n">realized</span><span class="p">,</span>
-        <span class="n">extra_work</span><span class="p">,</span>
-        <span class="n">iterations</span><span class="p">,</span>
-        <span class="n">seed</span><span class="p">,</span>
         <span class="n">num_threads</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">([</span><span class="n">scores</span><span class="p">,</span> <span class="n">weights</span><span class="p">],</span> <span class="p">[</span><span class="s2">"scores"</span><span class="p">,</span> <span class="s2">"weights"</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="score_gene_set_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.score_gene_set_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">score_gene_set_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~score_gene_set`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.score_gene_set_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">score_gene_set_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

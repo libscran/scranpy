@@ -243,11 +243,11 @@
 
 <div class="viewcode-block" id="scale_by_neighbors"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.scale_by_neighbors">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">scale_by_neighbors</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
-    <span class="n">num_neighbors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
+    <span class="n">num_neighbors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">block</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"equal"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"variable"</span><span class="p">,</span>
-    <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">weights</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">nn_parameters</span><span class="p">:</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Parameters</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">AnnoyParameters</span><span class="p">()</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
@@ -263,6 +263,23 @@
 
 <span class="sd">        num_neighbors:</span>
 <span class="sd">            Number of neighbors to use to define the scaling factor.</span>
+
+<span class="sd">        block:</span>
+<span class="sd">           Array of length equal to the number of columns of ``x``, containing the block of origin (e.g., batch, sample) for each cell.</span>
+<span class="sd">           Alternatively ``None``, if all cells are from the same block.</span>
+
+<span class="sd">        block_weight_policy:</span>
+<span class="sd">            Policy to use for weighting different blocks when computing the average for each statistic.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.</span>
+
+<span class="sd">            Only used if ``block`` is provided.</span>
+
+<span class="sd">        variable_block_weight:</span>
+<span class="sd">            Parameters for variable block weighting.</span>
+<span class="sd">            This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_pca_defaults` is used.</span>
+
+<span class="sd">            Only used if ``block`` is provided and ``block_weight_policy = "variable"``.</span>
 
 <span class="sd">        num_threads</span>
 <span class="sd">            Number of threads to use.</span>
@@ -333,6 +350,18 @@
     <span class="n">combined</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">copies</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">([</span><span class="n">scaling</span><span class="p">,</span> <span class="n">combined</span><span class="p">],</span> <span class="p">[</span><span class="s2">"scaling"</span><span class="p">,</span> <span class="s2">"combined"</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="scale_by_neighbors_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.scale_by_neighbors_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">scale_by_neighbors_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~scale_by_neighbors`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.scale_by_neighbors_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">scale_by_neighbors_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

@@ -252,17 +252,17 @@
 
 <div class="viewcode-block" id="summarize_effects"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.summarize_effects">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">summarize_effects</span><span class="p">(</span>
     <span class="n">effects</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">compute_min</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_mean</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_median</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">compute_max</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">compute_min</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_mean</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_median</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">compute_max</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">compute_quantiles</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">compute_min_rank</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">compute_min_rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span> 
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span> 
-<span class="w">    </span><span class="sd">"""For each group, summarize the effect sizes for all pairwise comparisons</span>
-<span class="sd">    to other groups. This yields a set of summary statistics that can be used</span>
-<span class="sd">    to rank marker genes for each group.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    For each group, summarize the effect sizes for all pairwise comparisons to other groups.</span>
+<span class="sd">    This yields a set of summary statistics that can be used to rank marker genes for each group.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        effects:</span>
@@ -273,15 +273,19 @@
 
 <span class="sd">        compute_min:</span>
 <span class="sd">            Whether to compute the minimum as a summary statistic for each effect size.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.</span>
 
 <span class="sd">        compute_mean:</span>
 <span class="sd">            Whether to compute the mean as a summary statistic for each effect size.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.</span>
 
 <span class="sd">        compute_median:</span>
 <span class="sd">            Whether to compute the median as a summary statistic for each effect size.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.</span>
 
 <span class="sd">        compute_max:</span>
 <span class="sd">            Whether to compute the maximum as a summary statistic for each effect size.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.</span>
 
 <span class="sd">        compute_quantiles:</span>
 <span class="sd">            Probabilities of quantiles to compute as summary statistics for each effect size.</span>
@@ -290,10 +294,11 @@
 
 <span class="sd">        compute_min_rank:</span>
 <span class="sd">            Whether to compute the mininum rank as a summary statistic for each effect size.</span>
-<span class="sd">            If ``None``, no quantiles are computed.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.</span>
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~summarize_effects_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.NamedList.NamedList` of length equal to the number of groups (i.e., the extents of the first two dimensions of ``effects``).</span>
@@ -347,6 +352,18 @@
         <span class="n">output</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">biocframe</span><span class="o">.</span><span class="n">BiocFrame</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">number_of_rows</span><span class="o">=</span><span class="n">ngenes</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">output</span></div>
+
+
+<div class="viewcode-block" id="summarize_effects_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.summarize_effects_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">summarize_effects_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~summarize_effects`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.summarize_effects_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">summarize_effects_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

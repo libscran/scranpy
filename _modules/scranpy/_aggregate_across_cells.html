@@ -246,7 +246,7 @@
 <div class="viewcode-block" id="aggregate_across_cells"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.aggregate_across_cells">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_across_cells</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="n">factors</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">dict</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">,</span> <span class="n">biocframe</span><span class="o">.</span><span class="n">BiocFrame</span><span class="p">],</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span>  <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Aggregate expression values across cells based on one or more grouping factors.</span>
@@ -263,6 +263,7 @@
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use for aggregation.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~aggregate_across_cells_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.named_list.NamedList` containing the following entries.</span>
@@ -312,6 +313,18 @@
     <span class="n">output</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">combind</span>
 
     <span class="k">return</span> <span class="n">output</span></div>
+
+
+<div class="viewcode-block" id="aggregate_across_cells_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.aggregate_across_cells_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_across_cells_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default parameter values for :py:func:`~aggregate_across_cells`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.aggregate_across_cells_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">aggregate_across_cells_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

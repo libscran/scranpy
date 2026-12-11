@@ -232,7 +232,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for scranpy._subsample_by_neighbors</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Optional</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">knncolle</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
@@ -242,10 +242,10 @@
 
 <div class="viewcode-block" id="subsample_by_neighbors"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.subsample_by_neighbors">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">subsample_by_neighbors</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">FindKnnResults</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Index</span><span class="p">],</span>
-    <span class="n">num_neighbors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
-    <span class="n">min_remaining</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="n">num_neighbors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_remaining</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">nn_parameters</span><span class="p">:</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Parameters</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">AnnoyParameters</span><span class="p">(),</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Subsample a dataset by selecting cells to represent all of their nearest neighbors.</span>
 
@@ -260,6 +260,8 @@
 <span class="sd">        num_neighbors:</span>
 <span class="sd">            Number of neighbors to use.</span>
 <span class="sd">            Larger values result in greater downsampling.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~subsample_by_neighbors_defaults` is used.</span>
+
 <span class="sd">            Ignored if ``x`` is a :py:class:`~knncolle.find_knn.FindKnnResults` object.</span>
 
 <span class="sd">        nn_parameters:</span>
@@ -269,9 +271,12 @@
 <span class="sd">        min_remaining:</span>
 <span class="sd">            Minimum number of remaining (i.e., unselected) neighbors that a cell must have in order to be considered for selection.</span>
 <span class="sd">            This should be less than or equal to ``num_neighbors``.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~subsample_by_neighbors_defaults` is used.</span>
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use for the nearest-neighbor search.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~subsample_by_neighbors_defaults` is used.</span>
+
 <span class="sd">            Only used if ``x`` does not contain existing neighbor search results.</span>
 
 <span class="sd">    Returns:</span>
@@ -294,6 +299,13 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Index</span><span class="p">):</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">build_index</span><span class="p">(</span><span class="n">nn_parameters</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+
+        <span class="n">defs</span> <span class="o">=</span> <span class="n">subsample_by_neighbors_defaults</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">num_neighbors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num_neighbors</span> <span class="o">=</span> <span class="n">defs</span><span class="p">[</span><span class="s2">"num_neighbors"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">num_threads</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num_threads</span> <span class="o">=</span> <span class="n">defs</span><span class="p">[</span><span class="s2">"num_threads"</span><span class="p">]</span>
+
         <span class="n">x</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">find_knn</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">num_neighbors</span><span class="o">=</span><span class="n">num_neighbors</span><span class="p">,</span> <span class="n">num_threads</span><span class="o">=</span><span class="n">num_threads</span><span class="p">)</span>
         <span class="n">nnidx</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">index</span>
         <span class="n">nndist</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">distance</span>
@@ -303,6 +315,18 @@
         <span class="n">nndist</span><span class="p">,</span>
         <span class="n">min_remaining</span>
     <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="subsample_by_neighbors_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.subsample_by_neighbors_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">subsample_by_neighbors_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~subsample_by_neighbors`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.subsample_by_neighbors_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">subsample_by_neighbors_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

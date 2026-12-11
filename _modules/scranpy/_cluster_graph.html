@@ -244,11 +244,13 @@
 <div class="viewcode-block" id="cluster_graph"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.cluster_graph">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">cluster_graph</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">,</span>
     <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"multilevel"</span><span class="p">,</span> <span class="s2">"leiden"</span><span class="p">,</span> <span class="s2">"walktrap"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"multilevel"</span><span class="p">,</span>
-    <span class="n">multilevel_resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
-    <span class="n">leiden_resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> 
-    <span class="n">leiden_objective</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"modularity"</span><span class="p">,</span> <span class="s2">"cpm"</span><span class="p">,</span> <span class="s2">"er"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"modularity"</span><span class="p">,</span>
-    <span class="n">walktrap_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
-    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">multilevel_resolution</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+    <span class="n">multilevel_seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">leiden_resolution</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+    <span class="n">leiden_objective</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">leiden_seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">walktrap_steps</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">4</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Identify clusters of cells using a variety of community detection methods from a graph where similar cells are connected.</span>
@@ -261,22 +263,38 @@
 <span class="sd">        method:</span>
 <span class="sd">            Community detection algorithm to use.</span>
 
+<span class="sd">        seed:</span>
+<span class="sd">            Random seed to use for ``method = "multilevel"`` or ``"leiden"``.</span>
+<span class="sd">            If provided, this is used to set ``multilevel_seed`` and ``leiden_seed``.</span>
+
 <span class="sd">        multilevel_resolution:</span>
 <span class="sd">            Resolution of the clustering when ``method = "multilevel"``.</span>
 <span class="sd">            Larger values result in finer clusters.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used.</span>
+
+<span class="sd">        multilevel_seed:</span>
+<span class="sd">            Random seed to use for ``method = "multilevel"``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used;</span>
+<span class="sd">            unless ``seed`` is provided, in which case it is set to that value.</span>
 
 <span class="sd">        leiden_resolution:</span>
 <span class="sd">            Resolution of the clustering when ``method = "leiden"``.</span>
 <span class="sd">            Larger values result in finer clusters.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used.</span>
 
 <span class="sd">        leiden_objective:</span>
 <span class="sd">            Objective function to use when ``method = "leiden"``.</span>
+<span class="sd">            This should be one of ``"modularity"``, ``"cpm"`` or ``"er"``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used.</span>
+
+<span class="sd">        leiden_seed:</span>
+<span class="sd">            Random seed to use for ``method = "leiden"``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used;</span>
+<span class="sd">            unless ``seed`` is provided, in which case it is set to that value.</span>
 
 <span class="sd">        walktrap_steps:</span>
 <span class="sd">            Number of steps to use when ``method = "walktrap"``.</span>
-
-<span class="sd">        seed:</span>
-<span class="sd">            Random seed to use for ``method = "multilevel"`` or ``"leiden"``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~cluster_graph_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.</span>
@@ -316,15 +334,19 @@
 <span class="sd">        &gt;&gt;&gt; import biocutils</span>
 <span class="sd">        &gt;&gt;&gt; print(biocutils.table(clust["membership"]))</span>
 <span class="sd">    """</span>
+    
+    <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">multilevel_seed</span> <span class="o">=</span> <span class="n">seed</span>
+        <span class="n">leiden_seed</span> <span class="o">=</span> <span class="n">seed</span>
 
     <span class="n">graph</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"vertices"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="s2">"weights"</span><span class="p">])</span>
 
     <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"multilevel"</span><span class="p">:</span>
-        <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_multilevel</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">multilevel_resolution</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_multilevel</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">multilevel_resolution</span><span class="p">,</span> <span class="n">multilevel_seed</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
     <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"leiden"</span><span class="p">:</span>
-        <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_leiden</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">leiden_resolution</span><span class="p">,</span> <span class="n">leiden_objective</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_leiden</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">leiden_resolution</span><span class="p">,</span> <span class="n">leiden_objective</span><span class="p">,</span> <span class="n">leiden_seed</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
     <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"walktrap"</span><span class="p">:</span>
@@ -333,6 +355,18 @@
 
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"unsupported community detection method '"</span> <span class="o">+</span> <span class="n">method</span> <span class="o">+</span> <span class="s2">"'"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="cluster_graph_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.cluster_graph_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">cluster_graph_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~cluster_graph`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.cluster_graph_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_graph_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

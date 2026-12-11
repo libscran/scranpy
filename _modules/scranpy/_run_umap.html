@@ -243,29 +243,29 @@
 <div class="viewcode-block" id="run_umap"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.run_umap">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">run_umap</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">FindKnnResults</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Index</span><span class="p">],</span>
     <span class="n">num_dim</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">parallel_optimization</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">local_connectivity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">bandwidth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">mix_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">spread</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">min_dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> 
+    <span class="n">local_connectivity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bandwidth</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">mix_ratio</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">spread</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_dist</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
     <span class="n">a</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">b</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">repulsion_strength</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">initialize_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"spectral"</span><span class="p">,</span> <span class="s2">"random"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"spectral"</span><span class="p">,</span>
+    <span class="n">repulsion_strength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initialize_method</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">initial_coordinates</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">initialize_random_on_spectral_fail</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">initialize_spectral_scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
-    <span class="n">initialize_spectral_jitter</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">initialize_spectral_jitter_sd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0001</span><span class="p">,</span>
-    <span class="n">initialize_random_scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
-    <span class="n">initialize_seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">9876543210</span><span class="p">,</span>
+    <span class="n">initialize_random_on_spectral_fail</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initialize_spectral_scale</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initialize_spectral_jitter</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initialize_spectral_jitter_sd</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+    <span class="n">initialize_random_scale</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initialize_seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
     <span class="n">num_epochs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">learning_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">negative_sample_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
-    <span class="n">num_neighbors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">15</span><span class="p">,</span> 
-    <span class="n">optimize_seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1234567890</span><span class="p">,</span> 
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">learning_rate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">negative_sample_rate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_neighbors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+    <span class="n">optimize_seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads_optimize</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">nn_parameters</span><span class="p">:</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Parameters</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">AnnoyParameters</span><span class="p">()</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Compute UMAP coordinates to visualize similarities between cells.</span>
@@ -285,24 +285,31 @@
 <span class="sd">            Number of nearest neighbors that are assumed to be always connected, with maximum membership confidence.</span>
 <span class="sd">            Larger values increase the connectivity of the embedding and reduce the focus on local structure.</span>
 <span class="sd">            This may be a fractional number of neighbors, in which case interpolation is performed when computing the membership confidence.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
 
 <span class="sd">        bandwidth:</span>
 <span class="sd">            Effective bandwidth of the kernel when converting the distance to a neighbor into a fuzzy set membership confidence.</span>
 <span class="sd">            Larger values reduce the decay in confidence with respect to distance, increasing connectivity and favoring global structure. </span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
 
 <span class="sd">        mix_ratio</span>
 <span class="sd">            Number between 0 and 1 specifying the mixing ratio when combining fuzzy sets.</span>
 <span class="sd">            A mixing ratio of 1 will take the union of confidences, a ratio of 0 will take the intersection, and intermediate values will interpolate between them.</span>
 <span class="sd">            Larger values favor connectivity and more global structure.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
 
 <span class="sd">        spread:</span>
 <span class="sd">            Scale of the coordinates of the final low-dimensional embedding.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Ignored if ``a`` and ``b`` are provided.</span>
 
 <span class="sd">        min_dist:</span>
 <span class="sd">            Minimum distance between observations in the final low-dimensional embedding.</span>
 <span class="sd">            Smaller values will increase local clustering while larger values favor a more even distribution of observations throughout the low-dimensional space.</span>
 <span class="sd">            This is interpreted relative to ``spread``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Ignored if ``a`` and ``b`` are provided.</span>
 
 <span class="sd">        a:</span>
@@ -318,66 +325,92 @@
 <span class="sd">        repulsion_strength</span>
 <span class="sd">            Modifier for the repulsive force.</span>
 <span class="sd">            Larger values increase repulsion and favor local structure.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
 
 <span class="sd">        initialize_method:</span>
 <span class="sd">            How to initialize the embedding.</span>
 
-<span class="sd">            - ``spectral``: spectral decomposition of the normalized graph Laplacian.</span>
+<span class="sd">            - ``"spectral"``: spectral decomposition of the normalized graph Laplacian.</span>
 <span class="sd">              Specifically, the initial coordinates are defined from the eigenvectors corresponding to the smallest non-zero eigenvalues.</span>
 <span class="sd">              This fails in the presence of multiple graph components or if the approximate SVD fails to converge.</span>
-<span class="sd">            - ``random``:  fills the embedding with random draws from a normal distribution.</span>
-<span class="sd">            - ``none``: uses initial values from ``initial_coordinates``.</span>
+<span class="sd">            - ``"random"``:  fills the embedding with random draws from a normal distribution.</span>
+<span class="sd">            - ``"none"``: uses initial values from ``initial_coordinates``.</span>
+
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
 
 <span class="sd">        initialize_random_on_spectral_fail:</span>
 <span class="sd">            Whether to fall back to random sampling (i.e., ``random``) if spectral initialization fails due to the presence of multiple components in the graph.</span>
-<span class="sd">            If False, the values in ``initial_coordinates`` will be used instead, i.e., same as ``none``.</span>
+<span class="sd">            If ``False``, the values in ``initial_coordinates`` will be used instead, i.e., same as ``none``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Only relevant if ``initialize_method = "spectral"`` and spectral initialization fails.</span>
 
 <span class="sd">        initialize_spectral_scale:</span>
 <span class="sd">            Maximum absolute magnitude of the coordinates after spectral initialization.</span>
 <span class="sd">            The default is chosen to avoid outlier observations with large absolute distances that may interfere with optimization.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Only relevant if ``initialize_method = "spectral"`` and spectral initialization does not fail.</span>
 
 <span class="sd">        initialize_spectral_jitter:</span>
 <span class="sd">            Whether to jitter coordinates after spectral initialization to separate duplicate observations (e.g., to avoid overplotting).</span>
 <span class="sd">            This is done using normally-distributed noise of mean zero and standard deviation of ``initialize_spectral_jitter_sd``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Only relevant if ``initialize_method = "spectral"`` and spectral initialization does not fail.</span>
 
 <span class="sd">        initialize_spectral_jitter_sd</span>
 <span class="sd">            Standard deviation of the jitter to apply after spectral initialization.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Only relevant if ``initialize_method = "spectral"`` and spectral initialization does not fail and ``initialize_spectral_jitter = True``.</span>
 
 <span class="sd">        initialize.random.scale:</span>
 <span class="sd">            Scale of the randomly generated initial coordinates.</span>
 <span class="sd">            Coordinates are sampled from a uniform distribution from [-x, x) where x is ``initialize_random_scale``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Only relevant if ``initialize_method = "random"``,</span>
 <span class="sd">            or ``initialize_method = "spectral"`` and spectral initialization fails and ``initialize_random_on_spectral_fail = True``.</span>
 
 <span class="sd">        initialize_seed:</span>
 <span class="sd">            Seed for the random number generation during initialization.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Only relevant if ``initialize_method = "random"``,</span>
 <span class="sd">            or ``initialize_method = "spectral"`` and ``initialize_spectral_jitter = True``;</span>
 <span class="sd">            or ``initialize_method = "spectral"`` and spectral initialization fails and ``initialize_random_on_spectral_fail = True``.</span>
 
 <span class="sd">        initial_coordinates:</span>
 <span class="sd">            Double-precision matrix of initial coordinates with number of rows and columns equal to the number of observations and ``num_dim``, respectively.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Only relevant if ``initialize_method = "none"``;</span>
 <span class="sd">            or ``initialize_method = "spectral"`` and spectral initialization fails and ``initialize_random_on_spectral_fail = False``.</span>
 
 <span class="sd">        num_epochs:</span>
 <span class="sd">            Number of epochs to perform.</span>
-<span class="sd">            If set to None, an appropriate number of epochs is chosen based on the number of points in ``x``.</span>
+<span class="sd">            If ``None``, an appropriate number of epochs is chosen based on the number of points in ``x``.</span>
 
 <span class="sd">        num_neighbors:</span>
 <span class="sd">            Number of neighbors to use in the UMAP algorithm.</span>
 <span class="sd">            Larger values cause the embedding to focus on global structure.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
 <span class="sd">            Ignored if ``x`` is a :py:class:`~knncolle.find_knn.FindKnnResults` object.</span>
 
 <span class="sd">        optimize_seed:</span>
 <span class="sd">            Integer scalar specifying the seed to use. </span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
 
 <span class="sd">        num_threads:</span>
-<span class="sd">            Number of threads to use.</span>
+<span class="sd">            Number of threads to use, mostly for UMAP initialization.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
+
+<span class="sd">        num_threads_optimize:</span>
+<span class="sd">            Number of threads to use for parallelized layout optimization.</span>
+<span class="sd">            This uses busy-waiting so the numebr of available cores should be no less than ``num_threads_optimize``.</span>
+<span class="sd">            If ``None``, the default value in :py:func:`~run_umap_defaults` is used.</span>
 
 <span class="sd">        nn_parameters:</span>
 <span class="sd">            The algorithm to use for the nearest-neighbor search.</span>
@@ -404,12 +437,19 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Index</span><span class="p">):</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">build_index</span><span class="p">(</span><span class="n">nn_parameters</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+
+        <span class="n">defs</span> <span class="o">=</span> <span class="n">run_umap_defaults</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">num_neighbors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num_neighbors</span> <span class="o">=</span> <span class="n">defs</span><span class="p">[</span><span class="s2">"num_neighbors"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">num_threads</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">num_threads</span> <span class="o">=</span> <span class="n">defs</span><span class="p">[</span><span class="s2">"num_threads"</span><span class="p">]</span>
+
         <span class="n">x</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">find_knn</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">num_neighbors</span><span class="o">=</span><span class="n">num_neighbors</span><span class="p">,</span> <span class="n">num_threads</span><span class="o">=</span><span class="n">num_threads</span><span class="p">)</span>
         <span class="n">nnidx</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">index</span>
         <span class="n">nndist</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">distance</span>
 
     <span class="k">if</span> <span class="n">initial_coordinates</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">initial_coordinates</span> <span class="o">=</span> <span class="n">initial_coordinates</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">initial_coordinates</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">initial_coordinates</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 
     <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">run_umap</span><span class="p">(</span>
         <span class="n">nnidx</span><span class="p">,</span>
@@ -435,10 +475,23 @@
         <span class="n">learning_rate</span><span class="p">,</span>
         <span class="n">negative_sample_rate</span><span class="p">,</span>
         <span class="n">optimize_seed</span><span class="p">,</span>
-        <span class="n">num_threads</span>
+        <span class="n">num_threads</span><span class="p">,</span>
+        <span class="n">num_threads_optimize</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="run_umap_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.run_umap_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">run_umap_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~run_umap`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.run_umap_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">run_umap_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

@@ -241,9 +241,10 @@
 
 <div class="viewcode-block" id="choose_highly_variable_genes"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.choose_highly_variable_genes">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">choose_highly_variable_genes</span><span class="p">(</span>
     <span class="n">stats</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">top</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4000</span><span class="p">,</span>
-    <span class="n">larger</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">keep_ties</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">top</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">larger</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">keep_ties</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">use_bound</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">bound</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Choose highly variable genes (HVGs), typically based on a variance-related statistic.</span>
@@ -260,15 +261,24 @@
 <span class="sd">        larger:</span>
 <span class="sd">            Whether larger values of ``stats`` represent more variable genes.</span>
 <span class="sd">            If true, HVGs are defined from the largest values of ``stats``.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~choose_highly_variable_genes` is used.</span>
 
 <span class="sd">        keep_ties: </span>
 <span class="sd">            Whether to keep ties at the ``top``-th most variable gene.</span>
 <span class="sd">            This avoids arbitrary breaking of tied values.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~choose_highly_variable_genes` is used.</span>
+
+<span class="sd">        use_bound:</span>
+<span class="sd">            Whether to set a lower bound (if ``larger = True``) or upper bound (otherwise) on the HVGs chosen from ``stats``.</span>
+<span class="sd">            The value of this bound is defined by ``bound``.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~choose_highly_variable_genes_default` is used.</span>
 
 <span class="sd">        bound:</span>
 <span class="sd">            The lower bound (if ``larger = True``) or upper bound (otherwise) to be applied to ``stats``.</span>
 <span class="sd">            Genes are not considered to be HVGs if they do not pass this bound, even if they are within the ``top`` genes.</span>
-<span class="sd">            Ignored if ``None``.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~choose_highly_variable_genes_default` is used.</span>
+
+<span class="sd">            Only used if ``use_bound = True``.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Integer NumPy array containing the indices of genes in ``stats`` that are considered to be highly variable.</span>
@@ -285,14 +295,34 @@
 <span class="sd">        &gt;&gt;&gt; chosen</span>
 <span class="sd">    """</span>
 
+    <span class="k">if</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">top</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">stats</span><span class="p">))</span> <span class="c1"># protect against top=Inf when casting to 'int' in pybind11.</span>
+    <span class="k">if</span> <span class="n">bound</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">use_bound</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"set 'use_bound=True' to enforce a bound with 'bound='"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="n">use_bound</span> <span class="o">=</span> <span class="kc">True</span> <span class="c1"># for back-compatibility.</span>
+
     <span class="n">local_s</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">choose_highly_variable_genes</span><span class="p">(</span>
         <span class="n">local_s</span><span class="p">,</span>
-        <span class="nb">min</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">local_s</span><span class="p">)),</span> <span class="c1"># protect against top=Inf when casting to 'int' in pybind11.</span>
+        <span class="n">top</span><span class="p">,</span>
         <span class="n">larger</span><span class="p">,</span>
         <span class="n">keep_ties</span><span class="p">,</span>
+        <span class="n">use_bound</span><span class="p">,</span>
         <span class="n">bound</span>
     <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="choose_highly_variable_genes_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.choose_highly_variable_genes_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">choose_highly_variable_genes_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default parameter values for :py:func:`~choose_highly_variable_genes`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.choose_highly_variable_genes_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">choose_highly_variable_genes_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

@@ -232,7 +232,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for scranpy._cluster_kmeans</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Optional</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">biocutils</span>
@@ -245,14 +245,17 @@
     <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">init_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"var-part"</span><span class="p">,</span> <span class="s2">"kmeans++"</span><span class="p">,</span> <span class="s2">"random"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"var-part"</span><span class="p">,</span>
     <span class="n">refine_method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"hartigan-wong"</span><span class="p">,</span> <span class="s2">"lloyd"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"hartigan-wong"</span><span class="p">,</span>
-    <span class="n">var_part_optimize_partition</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">var_part_size_adjustment</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">lloyd_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
-    <span class="n">hartigan_wong_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
-    <span class="n">hartigan_wong_quick_transfer_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
-    <span class="n">hartigan_wong_quit_quick_transfer_failure</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5489</span><span class="p">,</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">warn</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">random_seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">kmeanspp_seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">var_part_optimize_partition</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">var_part_size_adjustment</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">lloyd_iterations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">hartigan_wong_iterations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">hartigan_wong_quick_transfer_iterations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">hartigan_wong_quit_quick_transfer_failure</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Perform k-means clustering with a variety of different initialization and refinement algorithms.</span>
@@ -267,38 +270,71 @@
 
 <span class="sd">        init_method:</span>
 <span class="sd">            Initialization method for defining the initial centroid coordinates.</span>
-<span class="sd">            Choices are variance partitioning (``var-part``), kmeans++ (``kmeans++``) or random initialization (``random``).</span>
+<span class="sd">            Choices are variance partitioning (``"var-part"``), kmeans++ (``"kmeans++"``) or random initialization (``"random"``).</span>
 
 <span class="sd">        refine_method:</span>
 <span class="sd">            Method to use to refine the cluster assignments and centroid coordinates.</span>
-<span class="sd">            Choices are Lloyd's algorithm (``lloyd``) or the Hartigan-Wong algorithm (``hartigan-wong``).</span>
+<span class="sd">            Choices are Lloyd's algorithm (``"lloyd"``) or the Hartigan-Wong algorithm (``"hartigan-wong"``).</span>
+
+<span class="sd">        warn:</span>
+<span class="sd">            Whether a warning should be emitted if the k-means algorithm failed to converge.</span>
+
+<span class="sd">        seed:</span>
+<span class="sd">            Seed to use for random or kmeans++ initialization.</span>
+<span class="sd">            If provided, this is used to set ``random_seed`` and ``kmeanspp_seed``.</span>
+
+<span class="sd">        random_seed:</span>
+<span class="sd">            Seed to use for random initialization.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
+
+<span class="sd">            Only used if ``init_method = "random"``.</span>
+
+<span class="sd">        kmeanspp_seed:</span>
+<span class="sd">            Seed to use for kmeans++ initialization.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
+
+<span class="sd">            Only used if ``init_method = "kmeans++"``.</span>
 
 <span class="sd">        var_part_optimize_partition:</span>
 <span class="sd">            Whether each partition boundary should be optimized to reduce the sum of squares in the child partitions.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
+
 <span class="sd">            Only used if ``init_method = "var-part"``.</span>
 
 <span class="sd">        var_part_size_adjustment:</span>
 <span class="sd">            Floating-point value between 0 and 1, specifying the adjustment to the cluster size when prioritizing the next cluster to partition.</span>
 <span class="sd">            Setting this to 0 will ignore the cluster size while setting this to 1 will generally favor larger clusters.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
+
 <span class="sd">            Only used if ``init_method = "var-part"``.</span>
 
 <span class="sd">        lloyd_iterations:</span>
-<span class="sd">            Maximmum number of iterations for the Lloyd algorithm.</span>
+<span class="sd">            Maximum number of iterations for the Lloyd algorithm.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
+
+<span class="sd">            Only used if ``refine_method = "lloyd"``.</span>
 
 <span class="sd">        hartigan_wong_iterations:</span>
-<span class="sd">            Maximmum number of iterations for the Hartigan-Wong algorithm.</span>
+<span class="sd">            Maximum number of iterations for the Hartigan-Wong algorithm.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
+
+<span class="sd">            Only used if ``refine_method = "hartigan-wong"``.</span>
 
 <span class="sd">        hartigan_wong_quick_transfer_iterations:</span>
-<span class="sd">            Maximmum number of quick transfer iterations for the Hartigan-Wong algorithm.</span>
+<span class="sd">            Maximum number of quick transfer iterations for the Hartigan-Wong algorithm.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
+
+<span class="sd">            Only used if ``refine_method = "hartigan-wong"``.</span>
 
 <span class="sd">        hartigan_wong_quit_quick_transfer_failure</span>
 <span class="sd">            Whether to quit the Hartigan-Wong algorithm upon convergence failure during quick transfer iterations.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
 
-<span class="sd">        seed:</span>
-<span class="sd">            Seed to use for random or kmeans++ initialization.</span>
+<span class="sd">            Only used if ``refine_method = "hartigan-wong"``.</span>
 
-<span class="sd">        num.threads:</span>
+<span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~cluster_kmeans_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.</span>
@@ -316,7 +352,7 @@
 <span class="sd">            A value of 4 indicates convergence failure in the quick transfer iterations when ``hartigan_wong_quit_quick_transfer_failure = True``.</span>
 
 <span class="sd">    References:</span>
-<span class="sd">        https://ltla.github.io/CppKmeans, which describes the various initialization and refinement algorithms in more detail.</span>
+<span class="sd">        https://libscran.github.io/kmeans, which describes the various initialization and refinement algorithms in more detail.</span>
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; import numpy</span>
@@ -327,22 +363,43 @@
 <span class="sd">        &gt;&gt;&gt; print(biocutils.table(clust["clusters"]))</span>
 <span class="sd">    """</span>
 
+    <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">random_seed</span> <span class="o">=</span> <span class="n">seed</span>
+        <span class="n">kmeanspp_seed</span> <span class="o">=</span> <span class="n">seed</span>
+
     <span class="n">out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span>
         <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">),</span>
         <span class="n">k</span><span class="p">,</span>
         <span class="n">init_method</span><span class="p">,</span>
         <span class="n">refine_method</span><span class="p">,</span>
+        <span class="n">random_seed</span><span class="p">,</span>
+        <span class="n">kmeanspp_seed</span><span class="p">,</span>
         <span class="n">var_part_optimize_partition</span><span class="p">,</span>
         <span class="n">var_part_size_adjustment</span><span class="p">,</span>
         <span class="n">lloyd_iterations</span><span class="p">,</span>
         <span class="n">hartigan_wong_iterations</span><span class="p">,</span>
         <span class="n">hartigan_wong_quick_transfer_iterations</span><span class="p">,</span>
         <span class="n">hartigan_wong_quit_quick_transfer_failure</span><span class="p">,</span>
-        <span class="n">seed</span><span class="p">,</span> 
         <span class="n">num_threads</span>
     <span class="p">)</span>
 
+    <span class="k">if</span> <span class="n">out</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">warn</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"convergence failure for k-means"</span><span class="p">)</span>
+
     <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">out</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="cluster_kmeans_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.cluster_kmeans_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">cluster_kmeans_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~cluster_kmeans`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.cluster_kmeans_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">cluster_kmeans_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

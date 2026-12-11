@@ -245,18 +245,18 @@
 <div class="viewcode-block" id="model_gene_variances"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.model_gene_variances">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">model_gene_variances</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="n">block</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">block_average_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"quantile"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">,</span>
-    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">,</span> <span class="s2">"equal"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"variable"</span><span class="p">,</span>
-    <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span>
-    <span class="n">block_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span>
-    <span class="n">mean_filter</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">min_mean</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> 
-    <span class="n">transform</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> 
-    <span class="n">span</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span>
-    <span class="n">use_min_width</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">min_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">min_window_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">block_average_policy</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">block_weight_policy</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">variable_block_weight</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">block_quantile</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">mean_filter</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_mean</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">transform</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">span</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">use_min_width</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_width</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_window_count</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocframe</span><span class="o">.</span><span class="n">BiocFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compute the variance in (log-)expression values for each gene, and model the trend in the variances with respect to the mean.</span>
@@ -272,46 +272,63 @@
 
 <span class="sd">        block_average_policy:</span>
 <span class="sd">            Policy for averaging statistics across blocks.</span>
-<span class="sd">            This can either use a (weighted) ``mean`` or a ``quantile``.</span>
+<span class="sd">            This can either use the ``"mean"`` (default) or ``"quantile"``.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.</span>
+
+<span class="sd">            Only used if ``block`` is provided. </span>
 
 <span class="sd">        block_weight_policy:</span>
 <span class="sd">            Policy for weighting different blocks when computing the weighted mean across blocks for each statistic.</span>
+<span class="sd">            This should be one of ``"variable"``, ``"equal"`` or ``"none"``.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is provided and ``block_average_policy = "mean"``.</span>
 
 <span class="sd">        variable_block_weight:</span>
 <span class="sd">            Parameters for variable block weighting.</span>
 <span class="sd">            This should be a tuple of length 2 where the first and second values are used as the lower and upper bounds, respectively, for the variable weight calculation.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is provided, ``block_average_policy = "mean"``, and ``block_weight_policy = "variable"``.</span>
 
 <span class="sd">        block_quantile:</span>
 <span class="sd">            Probability for computing the quantile across blocks.</span>
 <span class="sd">            Defaults to 0.5, i.e., the median of per-block statistics.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.</span>
+
 <span class="sd">            Only used if ``block`` is provided and ``block_average_policy = "quantile"``.</span>
 
 <span class="sd">        mean_filter:</span>
-<span class="sd">            Whether to filter on the means before trend fitting.</span>
+<span class="sd">            Whether to filter on the means before trend fitting,</span>
+<span class="sd">            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.</span>
 
 <span class="sd">        min_mean:</span>
-<span class="sd">            The minimum mean of genes to use in trend fitting.</span>
-<span class="sd">            Only used if ``mean_filter = True``.</span>
+<span class="sd">            The minimum mean of genes to use in trend fitting,</span>
+<span class="sd">            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.</span>
 
 <span class="sd">        transform:</span>
-<span class="sd">            Whether a quarter-root transformation should be applied before trend fitting.</span>
+<span class="sd">            Whether a quarter-root transformation should be applied before trend fitting,</span>
+<span class="sd">            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.</span>
 
 <span class="sd">        span:</span>
-<span class="sd">            Span of the LOWESS smoother for trend fitting, see :py:func:`~scranpy.fit_variance_trend`.</span>
+<span class="sd">            Span of the LOWESS smoother for trend fitting,</span>
+<span class="sd">            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.</span>
 
 <span class="sd">        use_min_width:</span>
-<span class="sd">            Whether a minimum width constraint should be applied during trend fitting, see :py:func:`~scranpy.fit_variance_trend`.</span>
+<span class="sd">            Whether a minimum width constraint should be applied during trend fitting,</span>
+<span class="sd">            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.</span>
 
 <span class="sd">        min_width:</span>
-<span class="sd">            Minimum width of the smoothing window for trend fitting, see :py:func:`~scranpy.fit_variance_trend`.</span>
+<span class="sd">            Minimum width of the smoothing window for trend fitting,</span>
+<span class="sd">            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.</span>
 
 <span class="sd">        min_window_count:</span>
-<span class="sd">            Minimum number of observations in each smoothing window for trend fitting, see :py:func:`~scranpy.fit_variance_trend`.</span>
+<span class="sd">            Minimum number of observations in each smoothing window for trend fitting, </span>
+<span class="sd">            see the argument of the same name in :py:func:`~scranpy.fit_variance_trend`.</span>
 
 <span class="sd">        num_threads:</span>
 <span class="sd">            Number of threads to use.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~model_gene_variances_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A :py:class:`~biocutils.NamedList.NamedList` containing ``statistics``.</span>
@@ -382,6 +399,18 @@
         <span class="n">output</span><span class="p">[</span><span class="s2">"block_ids"</span><span class="p">]</span> <span class="o">=</span> <span class="n">blocklev</span>
 
     <span class="k">return</span> <span class="n">output</span></div>
+
+
+<div class="viewcode-block" id="model_gene_variances_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.model_gene_variances_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">model_gene_variances_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~model_gene_variances`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.model_gene_variances_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">model_gene_variances_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

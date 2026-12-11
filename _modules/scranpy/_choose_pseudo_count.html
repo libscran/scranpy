@@ -232,18 +232,20 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for scranpy._choose_pseudo_count</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_lib_scranpy</span> <span class="k">as</span> <span class="n">lib</span>
 
 
 <div class="viewcode-block" id="choose_pseudo_count"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.choose_pseudo_count">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">choose_pseudo_count</span><span class="p">(</span>
     <span class="n">size_factors</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span> 
-    <span class="n">max_bias</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">min_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">quantile</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+    <span class="n">max_bias</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_value</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span> 
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Choose a suitable pseudo-count to control the bias introduced by log-transformation of normalized counts.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Choose a suitable pseudo-count to control the bias introduced by log-transformation of normalized counts.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        size_factors:</span>
@@ -251,12 +253,15 @@
 
 <span class="sd">        quantile:</span>
 <span class="sd">            Quantile to use for defining extreme size factors.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~choose_pseudo_count_defaults` is used.</span>
 
 <span class="sd">        max_bias:</span>
 <span class="sd">            Maximum allowed bias in the log-fold changes between cells.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~choose_pseudo_count_defaults` is used.</span>
 
 <span class="sd">        min_value: </span>
 <span class="sd">            Minimum value for the pseudo-count.</span>
+<span class="sd">            If ``None``, the default value from :py:func:`~choose_pseudo_count_defaults` is used.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Choice of pseudo-count, for use in :py:func:`~scranpy.normalize_counts`.</span>
@@ -275,6 +280,18 @@
 
     <span class="n">local_sf</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">size_factors</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">choose_pseudo_count</span><span class="p">(</span><span class="n">local_sf</span><span class="p">,</span> <span class="n">quantile</span><span class="p">,</span> <span class="n">max_bias</span><span class="p">,</span> <span class="n">min_value</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="choose_pseudo_count_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.choose_pseudo_count_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">choose_pseudo_count_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default parameter values to use in :py:func:`~choose_pseudo_count`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.choose_pseudo_count_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">choose_pseudo_count_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>

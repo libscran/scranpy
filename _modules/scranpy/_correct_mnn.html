@@ -244,17 +244,11 @@
 <div class="viewcode-block" id="correct_mnn"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.correct_mnn">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">correct_mnn</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">block</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
-    <span class="n">num_neighbors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">15</span><span class="p">,</span>
-    <span class="n">num_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">merge_policy</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"rss"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">,</span> <span class="s2">"variance"</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"rss"</span><span class="p">,</span>
-    <span class="n">num_mads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">robust_iterations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">robust_trim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">mass_cap</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">order</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">reference_policy</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_neighbors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_steps</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">merge_policy</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">nn_parameters</span><span class="p">:</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">Parameters</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">AnnoyParameters</span><span class="p">(),</span>
-    <span class="n">num_threads</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">num_threads</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span> 
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Perform mutual nearest neighbor (MNN) correction to remove batch effects from a matrix of low-dimensional embeddings.</span>
@@ -288,25 +282,6 @@
 <span class="sd">            - ``rss`` merges batches in order of increasing residual sum of squares (RSS).</span>
 <span class="sd">              This is effectively a compromise between ``variance`` and ``size``.</span>
 
-<span class="sd">        num_mads:</span>
-<span class="sd">            Deprecated and ignored.</span>
-
-<span class="sd">        robust_iterations:</span>
-<span class="sd">            Deprecated and ignored.</span>
-
-<span class="sd">        robust_trim:</span>
-<span class="sd">            Deprecated and ignored.</span>
-
-<span class="sd">        mass_cap:</span>
-<span class="sd">            Deprecated and ignored.</span>
-
-<span class="sd">        order:</span>
-<span class="sd">            Deprecated and ignored.</span>
-<span class="sd">            Now the merge order is always determinted automatically.</span>
-
-<span class="sd">        reference_policy:</span>
-<span class="sd">            Deprecated, see ``merge_policy`` instead.</span>
-
 <span class="sd">        nn_parameters:</span>
 <span class="sd">            The nearest-neighbor algorithm to use.</span>
 
@@ -332,9 +307,6 @@
 
     <span class="n">blocklev</span><span class="p">,</span> <span class="n">blockind</span> <span class="o">=</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">fail_missing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">reference_policy</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">merge_policy</span> <span class="o">=</span> <span class="n">reference_policy</span>
-
     <span class="n">builder</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">knncolle</span><span class="o">.</span><span class="n">define_builder</span><span class="p">(</span><span class="n">nn_parameters</span><span class="p">)</span>
     <span class="n">corrected</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">correct_mnn</span><span class="p">(</span>
         <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"F"</span><span class="p">),</span> 
@@ -348,6 +320,18 @@
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">biocutils</span><span class="o">.</span><span class="n">NamedList</span><span class="p">([</span><span class="n">corrected</span><span class="p">[</span><span class="s2">"corrected"</span><span class="p">]],</span> <span class="p">[</span><span class="s2">"corrected"</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="correct_mnn_defaults"><a class="viewcode-back" href="../../api/scranpy.html#scranpy.correct_mnn_defaults">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">correct_mnn_defaults</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Dictionary of default values for optional arguments in :py:func:`~correct_mnn`.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; import scranpy</span>
+<span class="sd">        &gt;&gt;&gt; scranpy.correct_mnn_defaults()</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">correct_mnn_defaults</span><span class="p">()</span></div>
 </pre></div>
         </article>
       </div>
