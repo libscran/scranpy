@@ -3,7 +3,7 @@ import numpy
 import knncolle
 
 
-def _same_graph(x, y):
+def _check_same_graph(x, y):
     assert x["vertices"] == y["vertices"]
     assert (x["edges"] == y["edges"]).all()
     assert (x["weights"] == y["weights"]).all()
