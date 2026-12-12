@@ -14,7 +14,7 @@ def scale_by_neighbors(
     block_weight_policy: Optional[str] = None,
     variable_block_weight: Optional[Tuple] = None,
     num_threads: Optional[int] = None,
-    weights: Optional[Sequence] = None,
+    modality_weights: Optional[Sequence] = None,
     nn_parameters: knncolle.Parameters = knncolle.AnnoyParameters()
 ) -> biocutils.NamedList:
     """
@@ -50,13 +50,13 @@ def scale_by_neighbors(
         num_threads
             Number of threads to use.
 
-        nn_parameters:
-            Algorithm for the nearest-neighbor search.
-
-        weights:
+        modality_weights:
             Array of length equal to ``x``, specifying the weights to apply to each modality.
             Each value represents a multiplier of the within-population variance of its modality, i.e., larger values increase the contribution of that modality in the combined output matrix.
             The default of ``None`` is equivalent to an all-1 vector, i.e., all modalities are scaled to have the same within-population variance.
+
+        nn_parameters:
+            Algorithm for the nearest-neighbor search.
 
     Returns:
         A :py:class:`~biocutils.NamedList.NamedList` containing the following entries.
@@ -104,11 +104,12 @@ def scale_by_neighbors(
         builder.ptr
     )
 
-    if weights is not None:
-        if len(weights) != len(x):
-            raise ValueError("'weights' should have the same length as 'x'")
-        for i, w in enumerate(weights):
-            scaling[i] *= w
+    if modality_weights is not None:
+        if len(modality_weights) != len(x):
+            raise ValueError("'modality_weights' should have the same length as 'x'")
+        import math
+        for i, w in enumerate(modality_weights):
+            scaling[i] *= math.sqrt(w)
 
     copies = []
     for i, m in enumerate(x):

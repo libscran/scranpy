@@ -50,3 +50,25 @@ def test_scale_by_neighbors_blocked():
     defs = scranpy.scale_by_neighbors(embeddings, block=block, nn_parameters=knncolle.VptreeParameters(), **scranpy.scale_by_neighbors_defaults())
     assert (out["scaling"] == defs["scaling"]).all()
     assert (out["combined"] == defs["combined"]).all()
+
+
+def test_scale_by_neighbors_custom():
+    embeddings = [
+        numpy.random.randn(50, 200),
+        numpy.random.randn(5, 200) * 3,
+        numpy.random.randn(10, 200) * 5
+    ]
+
+    copy = [
+        embeddings[0] / 3,
+        embeddings[1] / 2,
+        embeddings[2]
+    ]
+    out = scranpy.scale_by_neighbors(copy, nn_parameters=knncolle.VptreeParameters())
+
+    # Weights are interpreted as scaling factors on the variances,
+    # so we need to square them to match the scaling of the raw distances.
+    ref = scranpy.scale_by_neighbors(embeddings, modality_weights = [9, 4, 1], nn_parameters=knncolle.VptreeParameters())
+
+    comp = ref["scaling"] / ref["scaling"][0]
+    assert numpy.allclose(comp, out["scaling"])
