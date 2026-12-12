@@ -1,4 +1,4 @@
-name: Test the library
+name: Test package
 
 on:
   push:
@@ -58,13 +58,12 @@ jobs:
 
       - name: Install the package
         if: ${{ matrix.python-version != 'latest' }}
-        run: python3 -m pip install --group test .[extra]
+        run: python3 -m pip install --group test .[all]
 
       - name: Install the package
         if: ${{ matrix.python-version == 'latest' }} # no h5py support for 3.15 yet, so we'll just skip this.
         run: |
-            python3 -m pip install --group test .
-            python3 -m pip install singlecellexperiment scipy
+            python3 -m pip install --group test .[se]
 
       - name: Extract examples from docstrings
         if: ${{ matrix.python-version != 'latest' }} # no h5py support for 3.15 yet, so we'll just skip this.
