@@ -4,6 +4,7 @@ import summarizedexperiment
 
 from ._crispr_quality_control import *
 from . import _utils_general as gutils
+from . import _utils_qc as _qcutils
 
 
 def quick_crispr_qc_se(
@@ -36,7 +37,24 @@ def quick_crispr_qc_se(
 
         thresholds:
             Dictionary or :py:class:`~biocutils.NamedList.NamedList` of pre-defined thresholds for each QC metric.
-            This should have the same entries as the output of :py:func:`~scranpy.suggest_crispr_qc_thresholds`.
+            This should contain zero, one or more of:
+
+            - ``max_value``, a number specifying the lower bound on the maximum count. 
+
+            If any element is missing, it will be filled in using the corresponding value from :py:func:`~scranpy.suggest_crispr_qc_thresholds`.
+            Additional dictionary keys or list elements with different names will be ignored.
+
+            If ``block`` is provided, the thresholds for each metric may be represented by:
+
+            - A dictionary or a named :py:class:`~biocutils.NamedList`.
+              Each dictionary key or element of the ``NamedList`` should be named after a block and specifies the threshold to be used in that block.
+              For any block that is not present in this dictionary or ``NamedList``, its threshold will be computed by :py:func:`~scranpy.suggest_crispr_qc_thresholds`.
+            - A single number, which will be used as the threshold for all blocks.
+
+            If ``None``, thresholds for all metrics are computed by :py:func:`~suggest_crispr_qc_thresholds`.
+
+            If ``thresholds`` is a ``NamedList`` with a ``verbatim`` attribute, it will be used verbatim. 
+            Thus, it should have the same structure as the return value of :py:func:`~scranpy.suggest_crispr_qc_thresholds`.
 
         block:
             Blocking factor specifying the block of origin (e.g., batch, sample) for each cell in ``metrics``.
@@ -55,7 +73,7 @@ def quick_crispr_qc_se(
             If ``None``, additional outputs are not reported.
 
     Returns:
-        ``x``, with additional columns added to its column data.
+        A copy of ``x`` with additional columns added to its column data.
         Each column contains per-cell values for one of the ADT-related QC metrics, see :py:func:`~scranpy.compute_crispr_qc_metrics` for details.
         The suggested thresholds are stored as a list in the metadata.
         The column data also contains a ``keep`` column, specifying which cells are to be retained.
@@ -71,10 +89,9 @@ def quick_crispr_qc_se(
 
     metrics = compute_crispr_qc_metrics(x.get_assay(assay_type), num_threads=num_threads)
 
-    if thresholds is None:
-        thresholds = suggest_crispr_qc_thresholds(metrics, block=block, **more_suggest_args)
-    else:
-        thresholds = gutils.to_NamedList(thresholds)
+    if not hasattr(thresholds, "verbatim"):
+        defaults = suggest_crispr_qc_thresholds(metrics, block=block, **more_suggest_args)
+        thresholds = _qcutils._reconcile_thresholds(defaults, thresholds)
 
     keep = filter_crispr_qc_metrics(thresholds, metrics, block=block)
 

@@ -36,3 +36,11 @@ def test_quick_crispr_qc_predefined():
 
     out = scranpy.quick_crispr_qc_se(se, thresholds={ "max_value": 1 })
     assert out.get_metadata()["qc"]["thresholds"]["max_value"] == 1
+
+    # Respects the verbatim indicator.
+    import copy
+    thresh = copy.copy(out.get_metadata()["qc"]["thresholds"])
+    thresh.verbatim = True
+    out2 = scranpy.quick_crispr_qc_se(se, thresholds=thresh)
+    assert thresh == out2.get_metadata()["qc"]["thresholds"]
+    assert out2.get_metadata()["qc"]["thresholds"].verbatim

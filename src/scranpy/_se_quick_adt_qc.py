@@ -5,7 +5,7 @@ import summarizedexperiment
 
 from ._adt_quality_control import *
 from . import _utils_se as seutils
-from . import _utils_qc as qcutils
+from . import _utils_qc as _qcutils
 from . import _utils_general as gutils
 
 
@@ -38,7 +38,25 @@ def quick_adt_qc_se(
 
         thresholds:
             Dictionary or :py:class:`~biocutils.NamedList.NamedList` of pre-defined thresholds for each QC metric.
-            This should have the same entries as the output of :py:func:`~scranpy.suggest_adt_qc_thresholds`.
+            This should contain zero, one or more of:
+
+            - ``detected``, a number specifying the lower bound on the number of detected tags. 
+            - ``subset_sum``, a dictionary or ``NamedList`` of numbers specifying the upper bound on the sum of counts in each control subset. 
+
+            If any element is missing, it will be filled in using the corresponding value from :py:func:`~scranpy.suggest_adt_qc_thresholds`.
+            Additional dictionary keys or list elements with different names will be ignored.
+
+            If ``block`` is provided, the thresholds for each metric may be represented by:
+
+            - A dictionary or a named :py:class:`~biocutils.NamedList`.
+              Each dictionary key or element of the ``NamedList`` should be named after a block and specifies the threshold to be used in that block.
+              For any block that is not present in this dictionary or ``NamedList``, its threshold will be computed by :py:func:`~scranpy.suggest_adt_qc_thresholds`.
+            - A single number, which will be used as the threshold for all blocks.
+
+            If ``None``, thresholds for all metrics are computed by :py:func:`~suggest_adt_qc_thresholds`.
+
+            If ``thresholds`` is a ``NamedList`` with a ``verbatim`` attribute, it will be used verbatim. 
+            Thus, it should have the same structure as the return value of :py:func:`~scranpy.suggest_adt_qc_thresholds`.
 
         more_suggest_args:
             Additional arguments to pass to :py:func:`~scranpy.suggest_adt_qc_thresholds`.
@@ -82,10 +100,9 @@ def quick_adt_qc_se(
 
     metrics = compute_adt_qc_metrics(x.get_assay(assay_type), subsets, row_names=x.get_row_names(), num_threads=num_threads)
 
-    if thresholds is None:
-        thresholds = suggest_adt_qc_thresholds(metrics, block=block, **more_suggest_args)
-    else:
-        thresholds = qcutils._populate_subset_thresholds(thresholds, "subset_sum", block is not None)
+    if not hasattr(thresholds, "verbatim"):
+        defaults = suggest_adt_qc_thresholds(metrics, block=block, **more_suggest_args)
+        thresholds = _qcutils._reconcile_thresholds(defaults, thresholds)
 
     keep = filter_adt_qc_metrics(thresholds, metrics, block=block)
 

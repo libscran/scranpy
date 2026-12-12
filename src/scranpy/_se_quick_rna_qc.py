@@ -122,8 +122,28 @@ def quick_rna_qc_se(
             Number of threads, passed to :py:func:`~compute_rna_qc_metrics_with_altexps`.
 
         thresholds:
-            Dictionary or :py:class:`~biocutils.NamedList.NamedList` of pre-defined thresholds for each QC metric.
-            This should have the same entries as the output of :py:func:`~scranpy.suggest_rna_qc_thresholds`.
+            Dictionary or named :py:class:`~biocutils.NamedList` containing pre-defined thresholds for each QC metric.
+            This should contain zero, one or more of:
+
+            - ``sum``, a number specifying the lower bound on the sum.
+            - ``detected``, a number specifying the lower bound on the number of detected genes. 
+            - ``subset_proportion``, a dictionary or ``NamedList`` of numbers containing the upper bound on the proportion of counts in each feature subset. 
+              Each entry should be named after its subset in ``subsets`` and specifies the threshold for that subset.
+
+            If any element is missing, it will be filled in using the corresponding value from :py:func:`~scranpy.suggest_rna_qc_thresholds`.
+            Additional dictionary keys or list elements with different names will be ignored.
+
+            If ``block`` is provided, the thresholds for each metric may be represented by:
+
+            - A dictionary or a named :py:class:`~biocutils.NamedList`.
+              Each dictionary key or element of the ``NamedList`` should be named after a block and specifies the threshold to be used in that block.
+              For any block that is not present in this dictionary or ``NamedList``, its threshold will be computed by :py:func:`~scranpy.suggest_rna_qc_thresholds`.
+            - A single number, which will be used as the threshold for all blocks.
+
+            If ``None``, thresholds for all metrics are computed by :py:func:`~suggest_rna_qc_thresholds`.
+
+            If ``thresholds`` is a ``NamedList`` with a ``verbatim`` attribute, it will be used verbatim. 
+            Thus, it should have the same structure as the return value of :py:func:`~scranpy.suggest_rna_qc_thresholds`.
 
         more_suggest_args:
             Additional arguments to pass to :py:func:`~scranpy.suggest_rna_qc_thresholds`.
@@ -149,7 +169,7 @@ def quick_rna_qc_se(
             If ``False``, the subset proportions are stored in a nested :py:class:`~biocframe.BiocFrame.BiocFrame`.
 
     Returns:
-        ``x``, with additional columns added to its column data.
+        A copy of ``x`` with additional columns added to its column data.
         Each column contains per-cell values for one of the RNA-related QC metrics, see :py:func:`~scranpy.compute_rna_qc_metrics` for details.
         The suggested thresholds are stored as a list in the metadata.
         The column data also contains a ``keep`` column, specifying which cells are to be retained.
@@ -174,10 +194,9 @@ def quick_rna_qc_se(
     metrics = compute_rna_qc_metrics_with_altexps(x, subsets, altexp_proportions=altexp_proportions, num_threads=num_threads, assay_type=assay_type)
     main_metrics = metrics["main"]
 
-    if thresholds is None:
-        thresholds = suggest_rna_qc_thresholds(main_metrics, block=block, **more_suggest_args)
-    else:
-        thresholds = _qcutils._populate_subset_thresholds(thresholds, "subset_proportion", block is not None)
+    if not hasattr(thresholds, "verbatim"):
+        defaults = suggest_rna_qc_thresholds(main_metrics, block=block, **more_suggest_args)
+        thresholds = _qcutils._reconcile_thresholds(defaults, thresholds)
 
     keep = filter_rna_qc_metrics(thresholds, main_metrics, block=block)
 

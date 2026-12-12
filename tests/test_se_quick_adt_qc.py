@@ -31,7 +31,15 @@ def test_quick_adt_qc_predefined():
     mat = numpy.reshape(numpy.random.poisson(size=1000, lam=1), (100, 10))
     se = summarizedexperiment.SummarizedExperiment({ "counts": mat })
 
-    out = scranpy.quick_adt_qc_se(se, subsets=[], thresholds={ "sum": 1, "detected": 1 })
-    assert out.get_metadata()["qc"]["thresholds"]["sum"] == 1
-    assert out.get_metadata()["qc"]["thresholds"]["detected"] == 1
-    assert len(out.get_metadata()["qc"]["thresholds"]["subset_sum"]) == 0
+    subsets = { "IgG": [1,3,6,10] }
+    out = scranpy.quick_adt_qc_se(se, subsets=subsets, thresholds={ "detected": 5, "subset_sum": { "IgG": 20 } })
+    assert out.get_metadata()["qc"]["thresholds"]["detected"] == 5
+    assert out.get_metadata()["qc"]["thresholds"]["subset_sum"]["IgG"] == 20
+
+    # Respects the verbatim indicator.
+    import copy
+    thresh = copy.copy(out.get_metadata()["qc"]["thresholds"])
+    thresh.verbatim = True
+    out2 = scranpy.quick_adt_qc_se(se, subsets=subsets, thresholds=thresh)
+    assert thresh == out2.get_metadata()["qc"]["thresholds"]
+    assert out2.get_metadata()["qc"]["thresholds"].verbatim

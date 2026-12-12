@@ -1,4 +1,4 @@
-from typing import Sequence, Tuple, Union, Optional
+from typing import Sequence, Tuple, Union, Optional, Any
 from collections.abc import Mapping
 
 import numpy
@@ -97,15 +97,29 @@ def _to_logical(selection: Sequence, length: int, cached_mapping: dict, row_name
     return output
 
 
-def _populate_subset_thresholds(thresholds: Union[dict, biocutils.NamedList], subset_field: str, has_block: bool) -> biocutils.NamedList: 
-    thresholds = gutils.to_NamedList(thresholds)
-    if subset_field not in thresholds.get_names(): 
-        if has_block:
-            CON = biocutils.NamedList
-        else:
-            CON = biocutils.FloatList
-        thresholds = thresholds.set_value(subset_field, CON([], []))
-    return thresholds
+def _reconcile_thresholds(defaults: biocutils.NamedList, replacements: Any) -> biocutils.NamedList:
+    if replacements is None:
+        return defaults
+    output = defaults[:] 
+    if isinstance(defaults, biocutils.FloatList) and isinstance(replacements, (float, int, numpy.integer, numpy.floating)):
+        output[:] = [replacements] * len(output)
+    else:
+        for nm in output.get_names():
+            if isinstance(replacements, dict):
+                if nm not in replacements:
+                    continue
+            elif isinstance(replacements, biocutils.NamedList):
+                if nm not in replacements.get_names():
+                    continue
+            else:
+                continue
+            exp = output[nm]
+            rep = replacements[nm]
+            if isinstance(exp, biocutils.NamedList):
+                output[nm] = _reconcile_thresholds(exp, rep)
+            else:
+                output[nm] = rep
+    return output
 
 
 def _check_block_names(threshold_names: biocutils.Names, expected_names: biocutils.Names, message: str):
